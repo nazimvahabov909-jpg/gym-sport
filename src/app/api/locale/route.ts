@@ -24,13 +24,18 @@ export async function GET(request: NextRequest) {
   const rest = segments[0] && isLocale(segments[0]) ? segments.slice(1) : segments;
 
   const translated = await translatePath(rest, from, target);
-  const url = new URL(`/${target}${translated}`, request.nextUrl.origin);
   // Preserve filters and pagination across the switch.
+  const query = new URLSearchParams();
   for (const [key, value] of searchParams) {
-    if (key !== "to" && key !== "path") url.searchParams.set(key, value);
+    if (key !== "to" && key !== "path") query.set(key, value);
   }
+  const location = `/${target}${translated}${query.size ? `?${query}` : ""}`;
 
-  return NextResponse.redirect(url, 307);
+  // A relative Location on purpose: behind the host's reverse proxy the
+  // request URL is the internal bind address (https://0.0.0.0:3000), so an
+  // absolute redirect built from it sent visitors there. The browser resolves
+  // a relative one against the domain it is actually on.
+  return new NextResponse(null, { status: 307, headers: { Location: location } });
 }
 
 async function translatePath(rest: string[], from: Locale, to: Locale): Promise<string> {
