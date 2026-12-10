@@ -29,8 +29,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   instagram: null,
   facebook: null,
   youtube: null,
-  heroVideo: null,
-  heroVideoMobile: null,
+  heroVideo: "/media/hero/hero.mp4",
+  heroVideoMobile: "/media/hero/hero-mobile.mp4",
 };
 
 /**

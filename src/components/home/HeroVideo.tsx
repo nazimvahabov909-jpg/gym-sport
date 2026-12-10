@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { Pause, Play } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClass } from "@/components/ui/Button";
@@ -32,6 +32,8 @@ const PHONE_QUERY = "(max-width: 767px)";
 export function HeroVideo({
   video,
   videoMobile,
+  poster: posterDesktop,
+  posterMobile,
   slides,
   headline,
   subheadline,
@@ -42,6 +44,9 @@ export function HeroVideo({
 }: {
   video: string | null;
   videoMobile: string | null;
+  /** First frames of the two cuts, shown until the footage starts. */
+  poster?: string | null;
+  posterMobile?: string | null;
   slides: HeroSlide[];
   headline: string;
   subheadline: string;
@@ -56,7 +61,10 @@ export function HeroVideo({
   const [index, setIndex] = useState(0);
 
   const hasVideo = Boolean(video || videoMobile);
-  const poster = slides[0]?.image ?? null;
+  const desktopStill = posterDesktop ?? slides[0]?.image ?? null;
+  const mobileStill = posterMobile ?? desktopStill;
+  // The poster attribute should match whichever cut is playing.
+  const videoPoster = src && src === videoMobile && src !== video ? mobileStill : desktopStill;
 
   useEffect(() => {
     if (!hasVideo) return;
@@ -96,15 +104,15 @@ export function HeroVideo({
       <div aria-hidden className="absolute inset-0 -z-10">
         {hasVideo ? (
           <>
-            {poster ? (
-              <Image src={poster} alt="" fill priority sizes="100vw" className="object-cover" />
+            {desktopStill ? (
+              <HeroPoster desktop={desktopStill} mobile={mobileStill ?? desktopStill} />
             ) : null}
             {src ? (
               <video
                 ref={ref}
                 key={src}
                 src={src}
-                poster={poster ?? undefined}
+                poster={videoPoster ?? undefined}
                 autoPlay
                 muted
                 loop
@@ -186,5 +194,28 @@ export function HeroVideo({
         </button>
       ) : null}
     </section>
+  );
+}
+
+/**
+ * Art-directed still: phones download only the portrait frame, wider screens
+ * only the landscape one — two <Image priority> would preload both.
+ */
+function HeroPoster({ desktop, mobile }: { desktop: string; mobile: string }) {
+  const common = { alt: "", sizes: "100vw", quality: 70, priority: true };
+  const {
+    props: { srcSet: desktopSet },
+  } = getImageProps({ ...common, src: desktop, width: 1920, height: 1080 });
+  const {
+    props: { srcSet: mobileSet, ...rest },
+  } = getImageProps({ ...common, src: mobile, width: 1080, height: 1920 });
+
+  return (
+    <picture>
+      <source media="(min-width: 768px)" srcSet={desktopSet} />
+      <source srcSet={mobileSet} />
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt="" comes from `rest` */}
+      <img {...rest} className="absolute inset-0 size-full object-cover" />
+    </picture>
   );
 }

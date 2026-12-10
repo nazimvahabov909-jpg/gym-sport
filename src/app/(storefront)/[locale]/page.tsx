@@ -44,6 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/**
+ * The bundled hero clips ship with a first-frame JPEG beside them
+ * (hero.mp4 → hero.jpg). Other videos set in admin fall back to a slide.
+ */
+function stillFor(video: string | null) {
+  return video && /^\/media\/hero\/[\w-]+\.mp4$/.test(video) ? video.replace(/\.mp4$/, ".jpg") : null;
+}
+
 // Literal class names so Tailwind sees them; picked by how many tiles there are.
 const TILE_COLUMNS: Record<number, string> = {
   3: "lg:grid-cols-3",
@@ -99,6 +107,8 @@ export default async function HomePage({ params }: Props) {
       <HeroVideo
         video={settings.heroVideo}
         videoMobile={settings.heroVideoMobile}
+        poster={stillFor(settings.heroVideo)}
+        posterMobile={stillFor(settings.heroVideoMobile)}
         slides={slides}
         headline={t("home.heroTitle")}
         subheadline={t("home.heroSubtitle")}
