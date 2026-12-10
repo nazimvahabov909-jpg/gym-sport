@@ -24,7 +24,11 @@ function poolConfig(url: string) {
     user: decodeURIComponent(parsed.username),
     password: decodeURIComponent(parsed.password),
     database: decodeURIComponent(parsed.pathname.replace(/^\//, "")),
-    connectionLimit: Number(process.env.DATABASE_POOL_SIZE ?? 10),
+    // Every build worker opens its own pool, so builds use a smaller one.
+    connectionLimit: Number(
+      process.env.DATABASE_POOL_SIZE ??
+        (process.env.NEXT_PHASE === "phase-production-build" ? 5 : 10),
+    ),
     acquireTimeout: 15_000,
     connectTimeout: 10_000,
     // Reconnect rather than serve an error after an idle disconnect.

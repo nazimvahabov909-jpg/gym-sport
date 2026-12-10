@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    // Prerendering opens database connections from every build worker. On a
+    // big build host Next starts one worker per core (52 on the deploy box),
+    // which multiplied by the pool size outran the shared MySQL connection cap
+    // and the server reset the sockets (EPIPE). A few workers keep the total
+    // under the cap; BUILD_CPUS overrides it where the database allows more.
+    cpus: Number(process.env.BUILD_CPUS ?? 4),
+    staticGenerationMaxConcurrency: 8,
+    // A dropped connection fails one page, not the whole build.
+    staticGenerationRetryCount: 2,
   },
   // The site is a catalogue with enquiries, not a shop: there is no online
   // checkout, so the old cart and checkout addresses land on the catalogue.

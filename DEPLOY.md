@@ -85,5 +85,6 @@ davamlı (persistent) saxlanmalıdır. Deploy hər dəfə qovluğu təmizləyirs
 | `TurbopackInternalError … globals.css` | Build konteynerində Turbopack-ın PostCSS alt-prosesi ölür. `build` əmri artıq `--webpack` istifadə edir |
 | `pool timeout` və ya `database unavailable` | Layihə kökündə `.env.production` faylı varsa, Next onu `.env`-dən üstün tutur. Production konfiqurasiyasını **`.env`** adı ilə saxlayın |
 | Build keçir, amma sayt boşdur | Baza import olunmayıb; build loglarında `[build] … database unavailable` sətirləri olur |
+| `write EPIPE` / `read ECONNRESET` build zamanı | Build worker-ləri MySQL qoşulma limitini aşır. Build 4 worker × 5 qoşulma ilə işləyir; yenə olarsa `.env`-də `BUILD_CPUS=2` yazın (`DATABASE_POOL_SIZE` ilə pool ölçüsünü də azaltmaq olar) |
 | `Access denied for user` | `DATABASE_URL`-də parol səhv və ya URL-encode edilməyib |
 | Şəkillər açılmır | `public/media/` qovluğu deploy-a daxil olmayıb |
