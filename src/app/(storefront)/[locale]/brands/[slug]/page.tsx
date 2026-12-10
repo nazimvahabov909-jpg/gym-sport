@@ -69,7 +69,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
           </div>
         ) : null}
         <div>
-          <h1 className="text-2xl font-extrabold md:text-4xl">{brand.name}</h1>
+          <h1 className="text-2xl h-display md:text-4xl">{brand.name}</h1>
           {description ? (
             <p className="mt-2 max-w-2xl text-sm text-ink-600">{description}</p>
           ) : null}

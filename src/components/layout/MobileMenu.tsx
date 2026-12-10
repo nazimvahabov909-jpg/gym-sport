@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { CategoryNode } from "@/lib/queries/catalog";
 import { SearchForm } from "./SearchForm";
@@ -10,6 +10,7 @@ import { SearchForm } from "./SearchForm";
 type Labels = {
   menu: string;
   close: string;
+  back: string;
   search: string;
   searchPlaceholder: string;
   catalog: string;
@@ -18,19 +19,32 @@ type Labels = {
   about: string;
   contacts: string;
   account: string;
+  wishlist: string;
+  viewAll: string;
 };
 
+const ROW =
+  "flex w-full items-center justify-between gap-3 border-b border-ink-100 px-5 py-4 " +
+  "font-display text-[15px] font-semibold uppercase tracking-[0.04em] transition hover:text-brand-600";
+
+/**
+ * Core's phone menu: a panel from the right, top-level sections as large
+ * upper-case rows, and sub-sections that slide in as their own panel with a
+ * "Back" row — rather than accordions that push everything down.
+ */
 export function MobileMenu({
   categories,
   labels,
   phone,
+  email,
 }: {
   categories: CategoryNode[];
   labels: Labels;
   phone: string;
+  email: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<number | null>(null);
+  const [section, setSection] = useState<CategoryNode | null>(null);
 
   // A drawer that scrolls the page behind it feels broken on iOS.
   useEffect(() => {
@@ -45,111 +59,89 @@ export function MobileMenu({
     };
   }, [open]);
 
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    setSection(null);
+  };
 
-  // The header sets `backdrop-filter`, which makes it the containing block for
-  // any `position: fixed` descendant — the drawer was being clipped to the
-  // header's own 120px box. A portal lifts it out to <body>, where `inset-0`
-  // means the viewport again.
-  const drawer = (
-    open ? (
-        <div className="fixed inset-0 z-[70] lg:hidden">
-          <div
-            className="absolute inset-0 bg-ink-900/45 backdrop-blur-[2px]"
+  const pages = [
+    { href: "/brands", label: labels.brands },
+    { href: "/blog", label: labels.blog },
+    { href: "/info/about", label: labels.about },
+    { href: "/contacts", label: labels.contacts },
+  ];
+
+  // The header is sticky with its own stacking context; a portal lifts the
+  // drawer out to <body>, where `inset-0` means the viewport again.
+  const drawer = open ? (
+    <div className="fixed inset-0 z-[70] lg:hidden">
+      <div className="absolute inset-0 bg-black/50" onClick={close} aria-hidden />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={labels.menu}
+        className="absolute inset-y-0 right-0 flex w-[min(24rem,92vw)] flex-col overflow-hidden bg-white shadow-pop"
+      >
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-100 px-5">
+          <span className="font-display text-sm font-bold uppercase tracking-[0.16em] text-ink-900">
+            {labels.menu}
+          </span>
+          <button
+            type="button"
             onClick={close}
-            aria-hidden
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={labels.menu}
-            className="absolute inset-y-0 left-0 flex w-[min(21rem,88vw)] flex-col bg-white shadow-pop"
+            aria-label={labels.close}
+            className="-mr-2 grid size-10 place-items-center text-brand-600"
           >
-            <div className="flex items-center justify-between border-b border-ink-100 px-4 py-3">
-              <span className="font-display text-sm font-bold uppercase tracking-[0.2em] text-ink-500">
-                {labels.menu}
-              </span>
-              <button
-                type="button"
-                onClick={close}
-                aria-label={labels.close}
-                className="grid size-10 place-items-center rounded-full text-ink-700 transition hover:bg-ink-100"
-              >
-                <X className="size-5" aria-hidden />
-              </button>
-            </div>
+            <X className="size-6" aria-hidden />
+          </button>
+        </div>
 
-            <div className="border-b border-ink-100 px-4 py-3">
-              <SearchForm
-                label={labels.search}
-                placeholder={labels.searchPlaceholder}
-                onDone={close}
-              />
-            </div>
+        <div className="shrink-0 border-b border-ink-100 px-5 py-4">
+          <SearchForm label={labels.search} placeholder={labels.searchPlaceholder} onDone={close} />
+        </div>
 
-            <nav className="flex-1 overflow-y-auto overscroll-contain px-2 py-2">
-              <ul>
+        {/* Two panels side by side; the track slides to show the sub-menu. */}
+        <div className="relative min-h-0 flex-1 overflow-hidden">
+          <div
+            className={`flex h-full w-[200%] transition-transform duration-300 ease-out ${
+              section ? "-translate-x-1/2" : ""
+            }`}
+          >
+            <nav className="h-full w-1/2 overflow-y-auto overscroll-contain" aria-label={labels.catalog}>
+              <ul className="text-ink-900">
                 {categories.map((category) => (
-                  <li key={category.id} className="border-b border-ink-50 last:border-0">
-                    <div className="flex items-center">
-                      <Link
-                        href={`/catalog/${category.slug}`}
-                        onClick={close}
-                        className="flex-1 px-3 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-ink-900"
-                      >
+                  <li key={category.id}>
+                    {category.children.length ? (
+                      <button type="button" onClick={() => setSection(category)} className={ROW}>
+                        {category.name}
+                        <ChevronRight className="size-5 text-brand-600" aria-hidden />
+                      </button>
+                    ) : (
+                      <Link href={`/catalog/${category.slug}`} onClick={close} className={ROW}>
                         {category.name}
                       </Link>
-                      {category.children.length ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setExpanded((v) => (v === category.id ? null : category.id))
-                          }
-                          aria-expanded={expanded === category.id}
-                          aria-label={category.name}
-                          className="grid size-10 place-items-center rounded-full text-ink-500 transition hover:bg-ink-100"
-                        >
-                          <ChevronDown
-                            className={`size-4 transition ${expanded === category.id ? "rotate-180" : ""}`}
-                            aria-hidden
-                          />
-                        </button>
-                      ) : null}
-                    </div>
-                    {expanded === category.id ? (
-                      <ul className="pb-2 pl-3">
-                        {category.children.map((child) => (
-                          <li key={child.id}>
-                            <Link
-                              href={`/catalog/${child.slug}`}
-                              onClick={close}
-                              className="flex items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-sm text-ink-600 transition hover:bg-ink-50"
-                            >
-                              {child.name}
-                              <span className="text-xs text-ink-400">{child.productCount}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
+                    )}
+                  </li>
+                ))}
+                {pages.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} onClick={close} className={ROW}>
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
 
-              <ul className="mt-4 border-t border-ink-100 pt-2">
+              <ul className="px-5 py-4">
                 {[
-                  { href: "/catalog", label: labels.catalog },
-                  { href: "/brands", label: labels.brands },
-                  { href: "/blog", label: labels.blog },
-                  { href: "/info/about", label: labels.about },
-                  { href: "/contacts", label: labels.contacts },
                   { href: "/account", label: labels.account },
+                  { href: "/account/wishlist", label: labels.wishlist },
                 ].map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       onClick={close}
-                      className="block rounded-lg px-3 py-2.5 text-sm text-ink-700 transition hover:bg-ink-50"
+                      className="block py-2 text-sm font-medium uppercase tracking-wide text-ink-600 transition hover:text-brand-600"
                     >
                       {item.label}
                     </Link>
@@ -158,17 +150,63 @@ export function MobileMenu({
               </ul>
             </nav>
 
-            <a
-              href={`tel:${phone.replace(/[^+\d]/g, "")}`}
-              className="flex items-center justify-center gap-2 border-t border-ink-100 bg-brand-600 px-4 py-4 font-semibold text-white"
-            >
-              <Phone className="size-4" aria-hidden />
-              {phone}
-            </a>
+            <div className="h-full w-1/2 overflow-y-auto overscroll-contain" aria-hidden={!section}>
+              {section ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSection(null)}
+                    className="flex w-full items-center gap-2 border-b border-ink-100 bg-ink-50 px-5 py-4 font-display text-sm font-semibold uppercase tracking-[0.06em] text-ink-700"
+                  >
+                    <ChevronLeft className="size-5 text-brand-600" aria-hidden />
+                    {labels.back}
+                  </button>
+                  <Link
+                    href={`/catalog/${section.slug}`}
+                    onClick={close}
+                    className={`${ROW} text-brand-700`}
+                  >
+                    {section.name} — {labels.viewAll}
+                  </Link>
+                  <ul>
+                    {section.children.map((child) => (
+                      <li key={child.id}>
+                        <Link
+                          href={`/catalog/${child.slug}`}
+                          onClick={close}
+                          className="flex items-center justify-between gap-3 border-b border-ink-100 px-5 py-3.5 text-sm font-medium uppercase tracking-wide text-ink-800 transition hover:text-brand-600"
+                        >
+                          {child.name}
+                          <span className="text-xs text-ink-400">{child.productCount}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+            </div>
           </div>
         </div>
-      ) : null
-  );
+
+        <div className="grid shrink-0 grid-cols-2 border-t border-ink-100">
+          <a
+            href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+            className="flex items-center justify-center gap-2 bg-brand-600 px-3 py-4 text-sm font-semibold text-white"
+          >
+            <Phone className="size-4 shrink-0" aria-hidden />
+            <span className="truncate">{phone}</span>
+          </a>
+          <a
+            href={`mailto:${email}`}
+            className="flex items-center justify-center gap-2 bg-navy-800 px-3 py-4 text-sm font-semibold text-white"
+          >
+            <Mail className="size-4 shrink-0" aria-hidden />
+            <span className="truncate">{email}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <>
@@ -176,9 +214,10 @@ export function MobileMenu({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={labels.menu}
-        className="grid size-10 place-items-center rounded-full text-ink-900 transition hover:bg-ink-100 lg:hidden"
+        aria-expanded={open}
+        className="-mr-2 grid size-11 place-items-center text-brand-600 lg:hidden"
       >
-        <Menu className="size-5" aria-hidden />
+        <Menu className="size-7" strokeWidth={2} aria-hidden />
       </button>
 
       {typeof document === "undefined" ? null : createPortal(drawer, document.body)}

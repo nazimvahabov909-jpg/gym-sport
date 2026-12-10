@@ -91,6 +91,33 @@ export function SettingsForm({ initial }: { initial: SettingsInput }) {
         </div>
       </Card>
 
+      <Card className="p-5">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
+          Видео на главной
+        </h2>
+        <p className="mt-1 text-xs text-ink-400">
+          MP4 (H.264), без звука, до ~10 МБ. Путь к файлу в /public (например
+          /media/hero/hero.mp4) или полная ссылка. Пока поле пустое, в шапке
+          главной показываются слайды.
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Field label="Видео для компьютера" hint="Горизонтальное, 16:9">
+            <Input
+              value={value.heroVideo ?? ""}
+              placeholder="/media/hero/hero.mp4"
+              onChange={(e) => patch({ heroVideo: e.target.value })}
+            />
+          </Field>
+          <Field label="Видео для телефона" hint="Вертикальное, 9:16 — необязательно">
+            <Input
+              value={value.heroVideoMobile ?? ""}
+              placeholder="/media/hero/hero-mobile.mp4"
+              onChange={(e) => patch({ heroVideoMobile: e.target.value })}
+            />
+          </Field>
+        </div>
+      </Card>
+
       <div className="flex items-center gap-4">
         <button
           type="button"

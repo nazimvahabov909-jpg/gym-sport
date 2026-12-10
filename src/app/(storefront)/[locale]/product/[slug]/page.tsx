@@ -26,7 +26,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/Section";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductGrid } from "@/components/catalog/ProductCard";
-import { BuyBox } from "@/components/catalog/BuyBox";
 import { WishlistButton } from "@/components/catalog/WishlistButton";
 import { LeadDialog } from "@/components/catalog/LeadDialog";
 
@@ -178,30 +177,17 @@ export default async function ProductPage({ params }: Props) {
             )}
 
             <div className="mt-5 flex flex-col gap-3">
-              <BuyBox
-                productId={product.id}
-                labels={{
-                  quantity: t("product.quantity"),
-                  add: t("product.addToCart"),
-                  added: t("product.inCart"),
-                  error: t("common.somethingWrong"),
-                }}
-              />
-
+              {/* No online checkout: every enquiry goes to the sales team. */}
               <div className="flex gap-3">
-                <WishlistButton
-                  productId={product.id}
-                  labels={{ add: t("nav.wishlist"), signIn: t("account.login") }}
-                />
                 <LeadDialog
                 locale={locale}
                 productId={product.id}
                 productName={translation.name}
-                variant="outline"
+                variant="primary"
                 size="lg"
                 className="flex-1"
                 labels={{
-                  trigger: priceOnRequest ? t("product.requestPrice") : t("lead.callback"),
+                  trigger: t("product.requestPrice"),
                   title: t("lead.title"),
                   text: t("lead.text"),
                   name: t("lead.name"),
@@ -216,7 +202,35 @@ export default async function ProductPage({ params }: Props) {
                   error: t("common.somethingWrong"),
                 }}
               />
+                <WishlistButton
+                  productId={product.id}
+                  labels={{ add: t("nav.wishlist"), signIn: t("account.login") }}
+                />
               </div>
+              <LeadDialog
+                locale={locale}
+                productId={product.id}
+                productName={translation.name}
+                type="CALLBACK"
+                variant="outline"
+                size="lg"
+                className="w-full"
+                labels={{
+                  trigger: t("lead.callback"),
+                  title: t("lead.callback"),
+                  text: t("lead.text"),
+                  name: t("lead.name"),
+                  phone: t("common.phone"),
+                  message: t("lead.message"),
+                  send: t("common.send"),
+                  sending: t("common.sending"),
+                  sent: t("lead.sent"),
+                  sentText: t("lead.sentText"),
+                  close: t("common.close"),
+                  required: t("common.required"),
+                  error: t("common.somethingWrong"),
+                }}
+              />
             </div>
           </div>
 

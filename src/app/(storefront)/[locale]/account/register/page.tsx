@@ -24,7 +24,7 @@ export default async function RegisterPage({ params }: Props) {
   return (
     <div className="container-page flex min-h-[70vh] items-center justify-center py-12">
       <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-extrabold">{t("account.register")}</h1>
+        <h1 className="text-2xl h-display">{t("account.register")}</h1>
         <p className="mt-2 text-sm text-ink-500">{t("common.tagline")}</p>
 
         <div className="mt-6">

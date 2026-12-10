@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { localeLabels, locales, type Locale } from "@/i18n/routing";
 
-const SHORT: Record<Locale, string> = { ru: "RU", uz: "UZ", en: "EN", az: "AZ" };
+const SHORT: Record<Locale, string> = { ru: "RU", uz: "UZ", en: "EN" };
 
 /**
  * Slugs differ per language, so each option links to /api/locale, which looks
@@ -35,9 +35,9 @@ export function LocaleSwitcher({ current }: { current: Locale }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={localeLabels[current]}
-        className="flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-ink-600 transition hover:bg-ink-50 hover:text-ink-900"
+        className="flex h-9 items-center gap-1 px-1.5 font-display text-xs font-semibold tracking-wide text-ink-700 transition hover:text-brand-600 sm:gap-1.5 sm:px-2.5"
       >
-        <Globe className="size-4" aria-hidden />
+        <Globe className="hidden size-4 sm:block" aria-hidden />
         {SHORT[current]}
         <ChevronDown className={`size-3.5 transition ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
@@ -45,7 +45,7 @@ export function LocaleSwitcher({ current }: { current: Locale }) {
       {open ? (
         <ul
           role="menu"
-          className="absolute right-0 top-full z-50 mt-1 min-w-44 overflow-hidden rounded-xl border border-ink-100 bg-white py-1 shadow-pop"
+          className="absolute right-0 top-full z-50 mt-1 min-w-44 overflow-hidden border-t-2 border-brand-600 bg-white py-1 shadow-pop"
         >
           {locales.map((locale) => (
             <li key={locale} role="none">

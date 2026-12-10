@@ -26,7 +26,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
   return (
     <div className="container-page pb-16">
       <Breadcrumbs items={[{ name: t("search.title") }]} />
-      <h1 className="text-2xl font-extrabold md:text-4xl">
+      <h1 className="text-2xl h-display md:text-4xl">
         {query ? `${t("search.resultsFor")}: “${query}”` : t("search.title")}
       </h1>
 

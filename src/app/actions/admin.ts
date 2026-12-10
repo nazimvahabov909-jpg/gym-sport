@@ -750,6 +750,8 @@ const settingsSchema = z.object({
   instagram: z.string().trim().max(512).optional(),
   facebook: z.string().trim().max(512).optional(),
   youtube: z.string().trim().max(512).optional(),
+  heroVideo: z.string().trim().max(512).optional(),
+  heroVideoMobile: z.string().trim().max(512).optional(),
 });
 
 export type SettingsInput = z.input<typeof settingsSchema>;
@@ -767,6 +769,8 @@ export async function saveSettings(input: SettingsInput): Promise<ActionResult> 
       instagram: parsed.data.instagram || null,
       facebook: parsed.data.facebook || null,
       youtube: parsed.data.youtube || null,
+      heroVideo: parsed.data.heroVideo || null,
+      heroVideoMobile: parsed.data.heroVideoMobile || null,
     };
 
     await db.setting.upsert({

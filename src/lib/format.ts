@@ -11,7 +11,6 @@ const INTL_LOCALE: Record<Locale, string> = {
   ru: "ru-UZ",
   uz: "uz-UZ",
   en: "en-US",
-  az: "az-AZ",
 };
 
 export function formatMoney(value: unknown, locale: Locale, currency = "UZS") {

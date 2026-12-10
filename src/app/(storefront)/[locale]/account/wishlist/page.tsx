@@ -66,7 +66,7 @@ export default async function WishlistPage({ params }: Props) {
   return (
     <div className="container-page pb-16">
       <Breadcrumbs items={[{ name: t("account.title"), href: "/account" }, { name: t("nav.wishlist") }]} />
-      <h1 className="mb-6 text-2xl font-extrabold md:text-4xl">{t("nav.wishlist")}</h1>
+      <h1 className="mb-6 text-2xl h-display md:text-4xl">{t("nav.wishlist")}</h1>
 
       {products.length === 0 ? (
         <div className="rounded-card border border-dashed border-ink-200 px-6 py-16 text-center">

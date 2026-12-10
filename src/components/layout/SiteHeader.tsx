@@ -1,16 +1,23 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Heart, Mail, Phone } from "lucide-react";
+import { ChevronDown, Heart, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
-import { getCategoryTree } from "@/lib/queries/catalog";
-import { CartButton, AccountButton } from "./HeaderActions";
+import { getBrands, getCategoryTree } from "@/lib/queries/catalog";
+import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { AccountButton } from "./HeaderActions";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { SearchForm } from "./SearchForm";
 
+/**
+ * Laid out like Core Health & Fitness: the logo holds the left edge across two
+ * rows; to its right a row of brand logos with search and the cart, and below
+ * them the upper-case grey navigation. On phones it is logo + cyan search and
+ * menu icons, with the brand logos running in a slim strip above.
+ */
 export async function SiteHeader({
   locale,
   settings,
@@ -21,153 +28,173 @@ export async function SiteHeader({
   // Nothing here touches cookies: the header must stay cacheable so the pages
   // that embed it can be statically rendered. Visitor state arrives from
   // <SessionProvider> on the client.
-  const [t, categories] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
+  const [t, categories, brands] = await Promise.all([
+    getTranslations(),
+    getCategoryTree(locale),
+    getBrands(),
+  ]);
 
-  const telHref = `tel:${settings.phone.replace(/[^+\d]/g, "")}`;
+  const headerBrands = brands.filter((b) => b.logo).slice(0, 7);
+
+  const secondary = [
+    { href: "/brands", label: t("nav.brands") },
+    { href: "/blog", label: t("nav.blog") },
+    { href: "/contacts", label: t("nav.contacts") },
+  ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      {/* Utility strip — desktop only, it is noise on a phone. */}
-      <div className="hidden bg-ink-900 text-ink-100 lg:block">
-        <div className="container-page flex h-9 items-center justify-between text-xs">
-          <p className="text-ink-300">{t("common.tagline")}</p>
-          <div className="flex items-center gap-5">
-            <a href={telHref} className="flex items-center gap-1.5 transition hover:text-white">
-              <Phone className="size-3.5" aria-hidden />
-              {settings.phone}
-            </a>
-            <a
-              href={`mailto:${settings.email}`}
-              className="flex items-center gap-1.5 transition hover:text-white"
-            >
-              <Mail className="size-3.5" aria-hidden />
-              {settings.email}
-            </a>
-          </div>
+    <header className="sticky top-0 z-50 border-b border-ink-100 bg-white">
+      {/* Phone-width brand strip. */}
+      {brands.length ? (
+        <div className="border-b border-ink-100 lg:hidden">
+          <BrandMarquee brands={brands} compact />
         </div>
-      </div>
+      ) : null}
 
-      <div className="container-page flex h-16 items-center gap-2 md:h-20 md:gap-4">
-        <MobileMenu
-          categories={categories}
-          phone={settings.phone}
-          labels={{
-            menu: t("common.menu"),
-            close: t("common.close"),
-            search: t("common.search"),
-            searchPlaceholder: t("common.searchPlaceholder"),
-            catalog: t("nav.catalog"),
-            brands: t("nav.brands"),
-            blog: t("nav.blog"),
-            about: t("nav.about"),
-            contacts: t("nav.contacts"),
-            account: t("nav.account"),
-          }}
-        />
-
-        <Link href="/" className="shrink-0" aria-label={t("common.siteName")}>
+      <div className="container-page flex h-[4.25rem] items-center gap-3 lg:h-auto lg:items-stretch lg:gap-10 xl:gap-14">
+        <Link
+          href="/"
+          className="shrink-0 lg:flex lg:items-center lg:py-4"
+          aria-label={t("common.siteName")}
+        >
           <Image
             src="/media/site/logo.png"
             alt="United Sport"
             width={299}
             height={63}
             priority
-            className="h-7 w-auto md:h-9"
+            className="h-8 w-auto sm:h-9 lg:h-12"
           />
         </Link>
 
-        <div className="ml-auto hidden max-w-lg flex-1 lg:ml-8 lg:block">
-          <SearchForm
-            label={t("common.search")}
-            placeholder={t("common.searchPlaceholder")}
-          />
-        </div>
-
-        <div className="ml-auto flex items-center gap-0.5 lg:ml-4 lg:gap-1">
-          <div className="hidden lg:block">
-            {/* Suspense because the switcher reads the query string, which would
-                otherwise opt every catalogue page out of static rendering. */}
-            <Suspense fallback={<div className="size-9" />}>
-              <LocaleSwitcher current={locale} />
-            </Suspense>
-          </div>
-
-          <Link
-            href="/account/wishlist"
-            aria-label={t("nav.wishlist")}
-            className="hidden size-10 place-items-center rounded-full text-ink-700 transition hover:bg-ink-100 hover:text-ink-900 sm:grid"
-          >
-            <Heart className="size-5" aria-hidden />
-          </Link>
-
-          <AccountButton
-            labels={{ account: t("account.title"), signIn: t("account.login") }}
-          />
-
-          <CartButton label={t("nav.cart")} />
-
-          <div className="lg:hidden">
-            <Suspense fallback={<div className="size-9" />}>
-              <LocaleSwitcher current={locale} />
-            </Suspense>
-          </div>
-        </div>
-      </div>
-
-      {/* Primary categories — desktop navigation bar with hover panels. */}
-      <nav aria-label={t("nav.catalog")} className="hidden border-t border-ink-100 lg:block">
-        <div className="container-page">
-          <ul className="flex items-stretch gap-1">
-            {categories.map((category) => (
-              <li key={category.id} className="group relative">
-                <Link
-                  href={`/catalog/${category.slug}`}
-                  className="flex h-12 items-center px-4 font-display text-[13px] font-bold uppercase tracking-[0.08em] text-ink-800 transition group-hover:text-brand-600"
-                >
-                  {category.name}
-                </Link>
-                {category.children.length ? (
-                  <div className="invisible absolute left-0 top-full z-40 w-64 translate-y-1 rounded-b-xl border border-t-0 border-ink-100 bg-white p-2 opacity-0 shadow-pop transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                    <ul>
-                      {category.children.map((child) => (
-                        <li key={child.id}>
-                          <Link
-                            href={`/catalog/${child.slug}`}
-                            className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-ink-700 transition hover:bg-ink-50 hover:text-brand-600"
-                          >
-                            {child.name}
-                            <span className="text-xs text-ink-400">{child.productCount}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ) : null}
-              </li>
-            ))}
-            <li className="ml-auto flex items-center gap-1">
-              {[
-                { href: "/brands", label: t("nav.brands") },
-                { href: "/blog", label: t("nav.blog") },
-                { href: "/contacts", label: t("nav.contacts") },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="flex h-12 items-center px-3 text-[13px] font-semibold text-ink-500 transition hover:text-ink-900"
-                >
-                  {item.label}
-                </Link>
+        {/* ── Desktop: two stacked rows ───────────────────────────────── */}
+        <div className="hidden min-w-0 flex-1 flex-col lg:flex">
+          <div className="flex h-[4.25rem] items-center gap-6 border-b border-ink-100">
+            <ul className="flex min-w-0 flex-1 items-center gap-7 overflow-hidden xl:gap-9">
+              {headerBrands.map((brand) => (
+                <li key={brand.id} className="shrink-0">
+                  <Link
+                    href={`/brands/${brand.slug}`}
+                    className="block opacity-85 transition hover:opacity-100"
+                  >
+                    <Image
+                      src={brand.logo!}
+                      alt={brand.name}
+                      width={120}
+                      height={40}
+                      sizes="110px"
+                      className="h-7 w-auto max-w-[6.5rem] object-contain"
+                    />
+                  </Link>
+                </li>
               ))}
-            </li>
-          </ul>
-        </div>
-      </nav>
+            </ul>
 
-      {/* Phone-width search lives under the bar so the logo keeps its room. */}
-      <div className="container-page pb-3 lg:hidden">
-        <SearchForm label={t("common.search")} placeholder={t("common.searchPlaceholder")} />
+            <div className="w-60 shrink-0 xl:w-72">
+              <SearchForm label={t("common.search")} placeholder={t("common.searchPlaceholder")} />
+            </div>
+
+            <div className="flex shrink-0 items-center gap-0.5">
+              <Suspense fallback={<div className="size-9" />}>
+                <LocaleSwitcher current={locale} />
+              </Suspense>
+              <Link
+                href="/account/wishlist"
+                aria-label={t("nav.wishlist")}
+                className="grid size-10 place-items-center rounded-full text-ink-800 transition hover:text-brand-600"
+              >
+                <Heart className="size-5" aria-hidden />
+              </Link>
+              <AccountButton labels={{ account: t("account.title"), signIn: t("account.login") }} />
+            </div>
+          </div>
+
+          <nav aria-label={t("nav.catalog")} className="flex h-14 items-stretch">
+            <ul className="flex flex-1 items-stretch">
+              {categories.map((category) => (
+                <li key={category.id} className="group relative">
+                  <Link
+                    href={`/catalog/${category.slug}`}
+                    className="flex h-full items-center gap-1 whitespace-nowrap px-2.5 font-display text-sm font-semibold uppercase tracking-[0.02em] text-navy-400 transition group-hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
+                  >
+                    {category.name}
+                    {category.children.length ? (
+                      <ChevronDown
+                        className="size-3.5 transition group-hover:rotate-180"
+                        aria-hidden
+                      />
+                    ) : null}
+                  </Link>
+                  {category.children.length ? (
+                    <div className="invisible absolute left-0 top-full z-40 w-72 translate-y-1 border-t-2 border-brand-600 bg-white py-2 opacity-0 shadow-pop transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                      <ul>
+                        {category.children.map((child) => (
+                          <li key={child.id}>
+                            <Link
+                              href={`/catalog/${child.slug}`}
+                              className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-ink-700 transition hover:bg-ink-50 hover:text-brand-600"
+                            >
+                              {child.name}
+                              <span className="text-xs text-ink-400">{child.productCount}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <ul className="hidden shrink-0 items-stretch xl:flex">
+              {secondary.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="flex h-full items-center whitespace-nowrap px-2.5 font-display text-sm font-semibold uppercase tracking-[0.02em] text-navy-400 transition hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        {/* ── Phone / tablet actions ──────────────────────────────────── */}
+        <div className="ml-auto flex items-center gap-0.5 lg:hidden">
+          <Link
+            href="/search"
+            aria-label={t("common.search")}
+            className="grid size-10 place-items-center text-brand-600"
+          >
+            <Search className="size-6" strokeWidth={2.25} aria-hidden />
+          </Link>
+          <Suspense fallback={<div className="size-9" />}>
+            <LocaleSwitcher current={locale} />
+          </Suspense>
+          <MobileMenu
+            categories={categories}
+            phone={settings.phone}
+            email={settings.email}
+            labels={{
+              menu: t("common.menu"),
+              close: t("common.close"),
+              back: t("common.back"),
+              search: t("common.search"),
+              searchPlaceholder: t("common.searchPlaceholder"),
+              catalog: t("nav.catalog"),
+              brands: t("nav.brands"),
+              blog: t("nav.blog"),
+              about: t("nav.about"),
+              contacts: t("nav.contacts"),
+              account: t("nav.account"),
+              wishlist: t("nav.wishlist"),
+              viewAll: t("common.viewAll"),
+            }}
+          />
+        </div>
       </div>
+
     </header>
   );
 }

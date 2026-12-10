@@ -124,7 +124,7 @@ export function CatalogControls({
           <select
             value={sort}
             onChange={(e) => changeSort(e.target.value)}
-            className="h-9 appearance-none rounded-full border border-ink-200 bg-white pl-10 pr-8 text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
+            className="h-10 appearance-none rounded-none border border-ink-300 bg-white pl-10 pr-8 text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
           >
             {labels.sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -153,7 +153,7 @@ export function CatalogControls({
                   for (const s of activeBrands.filter((b) => b !== slug)) next.append("brand", s);
                   push(next);
                 }}
-                className="flex items-center gap-1.5 rounded-full bg-ink-100 py-1 pl-3 pr-2 text-xs font-semibold text-ink-700 transition hover:bg-ink-200"
+                className="flex items-center gap-1.5 bg-ink-100 py-1 pl-3 pr-2 text-xs font-semibold text-ink-700 transition hover:bg-ink-200"
               >
                 {brand?.name ?? slug}
                 <X className="size-3.5" aria-hidden />
@@ -168,7 +168,7 @@ export function CatalogControls({
                 next.delete("stock");
                 push(next);
               }}
-              className="flex items-center gap-1.5 rounded-full bg-ink-100 py-1 pl-3 pr-2 text-xs font-semibold text-ink-700 transition hover:bg-ink-200"
+              className="flex items-center gap-1.5 bg-ink-100 py-1 pl-3 pr-2 text-xs font-semibold text-ink-700 transition hover:bg-ink-200"
             >
               {labels.inStockOnly}
               <X className="size-3.5" aria-hidden />

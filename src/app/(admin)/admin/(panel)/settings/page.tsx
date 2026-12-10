@@ -15,6 +15,8 @@ export default async function AdminSettingsPage() {
     instagram: settings.instagram ?? "",
     facebook: settings.facebook ?? "",
     youtube: settings.youtube ?? "",
+    heroVideo: settings.heroVideo ?? "",
+    heroVideoMobile: settings.heroVideoMobile ?? "",
   };
 
   return (

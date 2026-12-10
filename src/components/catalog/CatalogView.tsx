@@ -73,7 +73,7 @@ export async function CatalogView({
             <Link
               key={child.id}
               href={`/catalog/${child.slug}`}
-              className="rounded-full border border-ink-200 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-brand-600 hover:text-brand-600"
+              className="border border-ink-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-ink-700 transition hover:border-brand-600 hover:text-brand-600"
             >
               {child.name}
               <span className="ml-1.5 text-xs text-ink-400">{child.productCount}</span>

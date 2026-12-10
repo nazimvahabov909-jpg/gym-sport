@@ -87,7 +87,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <Breadcrumbs items={crumbs} />
 
       <header className="mb-6">
-        <h1 className="text-2xl font-extrabold md:text-4xl">{translation.name}</h1>
+        <h1 className="text-2xl h-display md:text-4xl">{translation.name}</h1>
         {translation.description ? (
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
             {translation.description}

@@ -16,7 +16,7 @@ export function QuantityStepper({
   const clamp = (n: number) => Math.min(max, Math.max(1, n));
 
   return (
-    <div className="inline-flex h-11 items-center rounded-full border border-ink-200">
+    <div className="inline-flex h-11 items-center border border-ink-300">
       <button
         type="button"
         onClick={() => onChange(clamp(value - 1))}

@@ -36,7 +36,7 @@ export function WishlistButton({
           if (result.error === "auth") router.push("/account/login");
         })
       }
-      className={`grid size-11 shrink-0 place-items-center rounded-full border transition ${
+      className={`grid size-14 shrink-0 place-items-center border-2 transition ${
         active
           ? "border-brand-600 bg-brand-50 text-brand-600"
           : "border-ink-200 text-ink-500 hover:border-ink-900 hover:text-ink-900"

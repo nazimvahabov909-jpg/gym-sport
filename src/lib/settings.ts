@@ -12,6 +12,10 @@ export type SiteSettings = {
   instagram: string | null;
   facebook: string | null;
   youtube: string | null;
+  /** Hero background video (desktop) — a path under /public or a full URL. */
+  heroVideo: string | null;
+  /** Portrait cut for phones; falls back to heroVideo when empty. */
+  heroVideoMobile: string | null;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -25,6 +29,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   instagram: null,
   facebook: null,
   youtube: null,
+  heroVideo: null,
+  heroVideoMobile: null,
 };
 
 /**

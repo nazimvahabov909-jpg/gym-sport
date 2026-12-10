@@ -4,47 +4,73 @@ import { Link } from "@/i18n/navigation";
 export type MarqueeBrand = { id: number; name: string; slug: string; logo: string | null };
 
 /**
- * Seamless logo ribbon. The list is rendered twice and the track slides exactly
- * half its width, so the loop has no visible seam and needs no JavaScript.
+ * Seamless logo ribbon, plain logos on white as in Core's header strip. The
+ * list is rendered twice and the track slides exactly half its width, so the
+ * loop has no visible seam and needs no JavaScript.
+ *
+ * `compact` is the slim strip that runs along the top of the header on phones.
  */
-export function BrandMarquee({ brands }: { brands: MarqueeBrand[] }) {
+export function BrandMarquee({
+  brands,
+  compact = false,
+}: {
+  brands: MarqueeBrand[];
+  compact?: boolean;
+}) {
   if (brands.length === 0) return null;
-  const loop = [...brands, ...brands];
+  // Short lists would leave a gap before the loop repeats; pad them out.
+  const base = brands.length < 6 ? [...brands, ...brands, ...brands] : brands;
+  const loop = [...base, ...base];
 
   return (
-    <div className="relative overflow-hidden py-2">
+    <div className="relative overflow-hidden">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent md:w-16"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent md:w-16"
       />
 
-      <ul className="flex w-max gap-4 animate-[var(--animate-marquee)] hover:[animation-play-state:paused]">
-        {loop.map((brand, i) => (
-          <li key={`${brand.id}-${i}`} aria-hidden={i >= brands.length}>
-            <Link
-              href={`/brands/${brand.slug}`}
-              tabIndex={i >= brands.length ? -1 : undefined}
-              className="flex h-20 w-40 items-center justify-center rounded-xl border border-ink-100 bg-white px-5 grayscale transition hover:border-ink-300 hover:grayscale-0 sm:w-48"
-            >
-              {brand.logo ? (
-                <Image
-                  src={brand.logo}
-                  alt={brand.name}
-                  width={150}
-                  height={150}
-                  sizes="192px"
-                  className="max-h-12 w-auto object-contain"
-                />
-              ) : (
-                <span className="font-display font-bold text-ink-700">{brand.name}</span>
-              )}
-            </Link>
-          </li>
-        ))}
+      <ul
+        className={`flex w-max items-center animate-[var(--animate-marquee)] hover:[animation-play-state:paused] ${
+          compact ? "gap-7" : "gap-10 md:gap-16"
+        }`}
+      >
+        {loop.map((brand, i) => {
+          const copy = i >= brands.length;
+          return (
+            <li key={`${brand.id}-${i}`} aria-hidden={copy}>
+              <Link
+                href={`/brands/${brand.slug}`}
+                tabIndex={copy ? -1 : undefined}
+                className={`flex items-center justify-center opacity-90 transition hover:opacity-100 ${
+                  compact ? "h-9 w-24" : "h-16 w-32 md:h-20 md:w-40"
+                }`}
+              >
+                {brand.logo ? (
+                  <Image
+                    src={brand.logo}
+                    alt={brand.name}
+                    width={160}
+                    height={80}
+                    sizes={compact ? "96px" : "160px"}
+                    className={`w-auto object-contain ${compact ? "max-h-6" : "max-h-10 md:max-h-12"}`}
+                  />
+                ) : (
+                  <span
+                    className={`font-display font-bold uppercase tracking-wide text-ink-900 ${
+                      compact ? "text-[11px]" : "text-sm"
+                    }`}
+                  >
+                    {brand.name}
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

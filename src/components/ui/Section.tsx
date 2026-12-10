@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
 /** Section header used across the home page: eyebrow + title + optional link. */
@@ -15,16 +16,17 @@ export function SectionHeading({
 }) {
   return (
     <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">
-      <div>
+      <div className="min-w-0">
         {eyebrow ? <p className="eyebrow mb-2">{eyebrow}</p> : null}
-        <h2 className="text-2xl font-extrabold md:text-3xl">{title}</h2>
+        <h2 className="h-display text-[1.375rem] sm:text-2xl md:text-[2rem]">{title}</h2>
       </div>
       {href && linkLabel ? (
         <Link
           href={href}
-          className="shrink-0 border-b border-ink-300 pb-0.5 text-sm font-semibold text-ink-600 transition hover:border-brand-600 hover:text-brand-600"
+          className="link-more shrink-0 pb-1 text-xs text-ink-900 sm:text-sm transition hover:text-brand-700"
         >
           {linkLabel}
+          <ChevronRight className="size-4" aria-hidden />
         </Link>
       ) : null}
     </div>

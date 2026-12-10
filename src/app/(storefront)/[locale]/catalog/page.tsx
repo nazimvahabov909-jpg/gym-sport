@@ -29,7 +29,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   return (
     <div className="container-page pb-16">
       <Breadcrumbs items={[{ name: t("catalog.title") }]} />
-      <h1 className="mb-6 text-2xl font-extrabold md:text-4xl">{t("catalog.title")}</h1>
+      <h1 className="mb-6 text-2xl h-display md:text-4xl">{t("catalog.title")}</h1>
       <CatalogView locale={locale} searchParams={sp} basePath="/catalog" />
     </div>
   );

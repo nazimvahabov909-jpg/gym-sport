@@ -2,10 +2,9 @@
 const BASE = process.env.BASE ?? "http://localhost:3001";
 
 const PATHS = {
-  ru: ["", "/catalog", "/catalog/begovye-dorozhki", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts", "/cart"],
-  uz: ["", "/catalog", "/catalog/yugurish-yo-lkalari", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts", "/cart"],
-  en: ["", "/catalog", "/catalog/treadmills", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts", "/cart"],
-  az: ["", "/catalog", "/catalog/qacis-yollari", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts", "/cart"],
+  ru: ["", "/catalog", "/catalog/begovye-dorozhki", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts"],
+  uz: ["", "/catalog", "/catalog/yugurish-yo-lkalari", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts"],
+  en: ["", "/catalog", "/catalog/treadmills", "/product/ferro-f-86plus", "/brands", "/blog", "/contacts"],
 };
 
 let bad = 0;

@@ -4,8 +4,13 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { formatMoney } from "@/lib/format";
 import type { ProductCardData } from "@/lib/queries/catalog";
-import { AddToCartButton } from "./AddToCartButton";
 
+/**
+ * Core-style product card: white, softly shadowed, the machine on a clean
+ * field, centred name and brand, and a framed "View product" button. There is
+ * no cart — the site takes enquiries — so the card only ever leads to the
+ * product page.
+ */
 export async function ProductCard({
   product,
   locale,
@@ -20,10 +25,10 @@ export async function ProductCard({
   const t = await getTranslations();
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-card border border-ink-100 bg-white transition hover:border-ink-200 hover:shadow-card">
+    <article className="group flex h-full flex-col overflow-hidden rounded-card bg-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-pop">
       <Link
         href={`/product/${product.slug}`}
-        className="relative block aspect-square overflow-hidden bg-ink-50/60"
+        className="relative block aspect-square overflow-hidden bg-white"
         tabIndex={-1}
         aria-hidden
       >
@@ -34,45 +39,43 @@ export async function ProductCard({
             fill
             priority={priority}
             sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-contain p-3 transition duration-500 group-hover:scale-[1.04] md:p-5"
+            className="object-contain p-4 transition duration-500 group-hover:scale-[1.04] md:p-6"
           />
         ) : (
           <div className="grid size-full place-items-center text-xs text-ink-300">—</div>
         )}
 
-        <div className="absolute left-2.5 top-2.5 flex flex-col gap-1.5">
+        <div className="absolute left-3 top-3 flex flex-col gap-1.5">
           {product.isNew ? (
-            <span className="rounded-full bg-navy-800 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            <span className="bg-brand-600 px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-white">
               new
             </span>
           ) : null}
           {!product.inStock ? (
-            <span className="rounded-full bg-ink-900/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+            <span className="bg-navy-800 px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-white">
               {t("product.outOfStock")}
             </span>
           ) : null}
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-2 p-3 md:p-4">
-        {product.brand ? (
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-400">
-            {product.brand}
-          </p>
-        ) : null}
-
-        <h3 className="clamp-2 text-sm font-semibold leading-snug text-ink-900 md:text-[15px]">
+      <div className="flex flex-1 flex-col items-center px-3 pb-4 pt-2 text-center md:px-5 md:pb-6">
+        <h3 className="clamp-2 text-sm font-medium leading-snug text-ink-900 md:text-[15px]">
           <Link href={`/product/${product.slug}`} className="transition hover:text-brand-600">
             {product.name}
           </Link>
         </h3>
 
-        <div className="mt-auto pt-2">
-          {product.priceOnRequest ? (
-            <p className="text-sm font-bold text-navy-800">{t("product.priceOnRequest")}</p>
-          ) : (
-            <p className="flex flex-wrap items-baseline gap-2">
-              <span className="text-base font-extrabold text-ink-900 md:text-lg">
+        {product.brand ? (
+          <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-400">
+            {product.brand}
+          </p>
+        ) : null}
+
+        <div className="mt-auto w-full pt-3">
+          {product.priceOnRequest ? null : (
+            <p className="mb-3 flex flex-wrap items-baseline justify-center gap-2">
+              <span className="text-sm font-bold text-ink-900 md:text-base">
                 {formatMoney(product.price, locale, currency)}
               </span>
               {product.oldPrice && product.oldPrice > product.price ? (
@@ -83,16 +86,12 @@ export async function ProductCard({
             </p>
           )}
 
-          <AddToCartButton
-            productId={product.id}
-            size="sm"
-            className="mt-3 w-full"
-            labels={{
-              add: t("product.addToCart"),
-              added: t("product.inCart"),
-              error: t("common.somethingWrong"),
-            }}
-          />
+          <Link
+            href={`/product/${product.slug}`}
+            className="flex h-10 w-full items-center justify-center border border-ink-900 px-2 font-display text-[11px] font-medium uppercase tracking-[0.08em] text-ink-900 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white md:h-11 md:text-[13px]"
+          >
+            {t("product.view")}
+          </Link>
         </div>
       </div>
     </article>
@@ -116,7 +115,7 @@ export async function ProductGrid({
   const layout =
     variant === "rail"
       ? "rail"
-      : "grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:gap-5";
+      : "grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 xl:gap-6";
 
   return (
     <div className={layout}>

@@ -84,7 +84,17 @@
     "turnkeyTitle": "We plan, deliver and build the whole floor",
     "turnkeyText": "From equipment layout and flooring to on-site assembly and ongoing service. We work with clubs, hotels and corporate gyms across Uzbekistan.",
     "scroll": "Scroll",
-    "popularEyebrow": "Customer favourites"
+    "popularEyebrow": "Customer favourites",
+    "heroFormTitle": "Get started today",
+    "heroFormText": "Leave your details and an equipment expert will get in touch.",
+    "heroFormSubmit": "Submit request",
+    "statsTitle": "Equipping gyms that are built for results",
+    "brandsText": "We are the official distributor of Core Health & Fitness and other leading manufacturers. We match equipment to your space, budget and members — from layout and delivery to installation and service. One partner, all the way from idea to opening day.",
+    "brandsCta": "All brands",
+    "ctaTitle": "Let’s design your next gym",
+    "ctaButton": "Request a consultation",
+    "videoPause": "Pause video",
+    "videoPlay": "Play video"
   },
   "catalog": {
     "title": "Catalogue",
@@ -111,6 +121,7 @@
     "outOfStock": "Out of stock",
     "preOrder": "Pre-order",
     "onOrder": "On order",
+    "view": "View product",
     "addToCart": "Add to cart",
     "inCart": "In cart",
     "priceOnRequest": "Price on request",

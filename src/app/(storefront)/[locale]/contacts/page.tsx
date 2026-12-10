@@ -42,7 +42,7 @@ export default async function ContactsPage({ params }: Props) {
   return (
     <div className="container-page pb-16">
       <Breadcrumbs items={[{ name: t("contacts.title") }]} />
-      <h1 className="text-2xl font-extrabold md:text-4xl">{t("contacts.title")}</h1>
+      <h1 className="text-2xl h-display md:text-4xl">{t("contacts.title")}</h1>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ul className="space-y-6">

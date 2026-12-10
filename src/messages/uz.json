@@ -84,7 +84,17 @@
     "turnkeyTitle": "Zalni to‘liq loyihalab yig‘amiz",
     "turnkeyText": "Trenajyorlarni joylashtirish va pol qoplamalaridan tortib, joyida yig‘ish va servisgacha. O‘zbekiston bo‘ylab klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz.",
     "scroll": "Pastga suring",
-    "popularEyebrow": "Mijozlar tanlovi"
+    "popularEyebrow": "Mijozlar tanlovi",
+    "heroFormTitle": "Hoziroq boshlang",
+    "heroFormText": "Kontaktlaringizni qoldiring — jihozlar bo‘yicha mutaxassis siz bilan bog‘lanadi.",
+    "heroFormSubmit": "So‘rov yuborish",
+    "statsTitle": "Natija uchun ishlaydigan zallarni jihozlaymiz",
+    "brandsText": "Biz Core Health & Fitness va boshqa yetakchi ishlab chiqaruvchilarning rasmiy distribyutorimiz. Jihozlarni zalingiz, byudjetingiz va auditoriyangizga moslab tanlaymiz: rejalashtirish va yetkazib berishdan montaj va servisgacha. Bitta hamkor — g‘oyadan ochilishgacha.",
+    "brandsCta": "Barcha brendlar",
+    "ctaTitle": "Kelajakdagi zalingizni loyihalashtiramiz",
+    "ctaButton": "Maslahat olish",
+    "videoPause": "Videoni to‘xtatish",
+    "videoPlay": "Videoni yoqish"
   },
   "catalog": {
     "title": "Katalog",
@@ -111,6 +121,7 @@
     "outOfStock": "Mavjud emas",
     "preOrder": "Oldindan buyurtma",
     "onOrder": "Buyurtma asosida",
+    "view": "Mahsulotni ko‘rish",
     "addToCart": "Savatga",
     "inCart": "Savatda",
     "priceOnRequest": "Narx so‘rov bo‘yicha",

@@ -28,7 +28,7 @@ export default async function BlogPage({ params }: Props) {
   return (
     <div className="container-page pb-16">
       <Breadcrumbs items={[{ name: t("blog.title") }]} />
-      <h1 className="text-2xl font-extrabold md:text-4xl">{t("blog.title")}</h1>
+      <h1 className="text-2xl h-display md:text-4xl">{t("blog.title")}</h1>
 
       {posts.length === 0 ? (
         <p className="mt-8 rounded-card border border-dashed border-ink-200 px-6 py-16 text-center text-sm text-ink-500">

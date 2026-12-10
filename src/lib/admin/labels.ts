@@ -55,5 +55,4 @@ export const LOCALE_LABELS: Record<string, string> = {
   ru: "Русский",
   uz: "O‘zbekcha",
   en: "English",
-  az: "Azərbaycan",
 };

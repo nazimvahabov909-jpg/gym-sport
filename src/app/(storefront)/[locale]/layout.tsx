@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, Montserrat } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { htmlLang, routing, type Locale } from "@/i18n/routing";
@@ -11,21 +11,17 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "@/app/globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  display: "swap",
-});
-
+// Core Health & Fitness sets everything — headings, copy, buttons — in
+// Montserrat, from the light 300 of its body text to the 700 of its titles.
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#db1b25",
+  themeColor: "#0aadf0",
   colorScheme: "light",
 };
 
@@ -68,7 +64,7 @@ export default async function StorefrontLayout({
   const [settings, t] = await Promise.all([getSettings(), getTranslations()]);
 
   return (
-    <html lang={htmlLang[locale as Locale]} className={`${inter.variable} ${montserrat.variable}`}>
+    <html lang={htmlLang[locale as Locale]} className={montserrat.variable}>
       {/* Extensions such as Grammarly add their own attributes to <body> before
           React hydrates, which React would otherwise report as a mismatch. The
           suppression is one level deep, so real mismatches inside the page are
@@ -81,7 +77,7 @@ export default async function StorefrontLayout({
           <SessionProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
           >
             {t("common.skipToContent")}
           </a>
