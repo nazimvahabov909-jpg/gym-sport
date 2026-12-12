@@ -247,6 +247,20 @@ export const POSTS: {
   },
 ];
 
+/**
+ * The Core Health & Fitness family shown in the home-page brand carousel.
+ * Mirrors prisma/sql/core-brands.sql, which adds them to an existing database.
+ */
+export const CORE_BRANDS: { slug: string; name: string; logo: string; sortOrder: number }[] = [
+  { slug: "stairmaster", name: "StairMaster", logo: "/media/brands/core/stairmaster.png", sortOrder: -70 },
+  { slug: "schwinn", name: "Schwinn", logo: "/media/brands/core/schwinn.png", sortOrder: -60 },
+  { slug: "nautilus", name: "Nautilus", logo: "/media/brands/core/nautilus.png", sortOrder: -50 },
+  { slug: "star-trac", name: "Star Trac", logo: "/media/brands/core/star-trac.png", sortOrder: -40 },
+  { slug: "throwdown", name: "Throwdown", logo: "/media/brands/core/throwdown.png", sortOrder: -30 },
+  { slug: "wexer", name: "Wexer", logo: "/media/brands/core/wexer.png", sortOrder: -20 },
+  { slug: "gym-rax", name: "Gym Rax", logo: "/media/brands/core/gymrax.png", sortOrder: -10 },
+];
+
 export const BRAND_LOGOS: Record<string, string> = {
   ferro: "/media/brands/ferro.jpg",
   volksgym: "/media/brands/volksgym.jpg",

@@ -11,6 +11,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { LOCALES, type Locale } from "../scripts/data/catalog-i18n";
 import {
   BRAND_LOGOS,
+  CORE_BRANDS,
   CATEGORY_IMAGES,
   PAGES,
   POSTS,
@@ -64,6 +65,14 @@ async function seedBrandLogos() {
     await db.brand.updateMany({ where: { slug }, data: { logo } });
   }
   console.log("✓ brand logos");
+}
+
+async function seedCoreBrands() {
+  // Create only: an admin's later edits to these brands are never overwritten.
+  for (const brand of CORE_BRANDS) {
+    await db.brand.upsert({ where: { slug: brand.slug }, create: brand, update: {} });
+  }
+  console.log(`✓ core brands: ${CORE_BRANDS.length}`);
 }
 
 async function seedCategoryImages() {
@@ -186,6 +195,7 @@ async function main() {
   await seedSettings();
   await seedAdmin();
   await seedBrandLogos();
+  await seedCoreBrands();
   await seedCategoryImages();
   await seedPages();
   await seedSlides();

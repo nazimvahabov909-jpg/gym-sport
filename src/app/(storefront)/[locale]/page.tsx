@@ -127,7 +127,7 @@ export default async function HomePage({ params }: Props) {
         }}
       />
 
-      <BrandCarousel label={t("home.brandsTitle")} />
+      <BrandCarousel brands={brands} label={t("home.brandsTitle")} />
 
       {/* ── Category tiles ───────────────────────────────────────────── */}
       {tiles.length ? (

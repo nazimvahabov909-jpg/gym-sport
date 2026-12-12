@@ -47,6 +47,16 @@ tətbiq olunmuş sayacaq və təkrar işə salmağa ehtiyac qalmayacaq.
 
 ---
 
+### Core Health & Fitness brendləri
+
+Ana səhifədəki brend karuseli bazadakı brendləri göstərir. Core brendlərini
+(StairMaster, Schwinn, Nautilus, Star Trac, Throwdown, Wexer, Gym Rax) əlavə
+etmək üçün `prisma/sql/core-brands.sql` faylını phpMyAdmin-də **SQL** tabında
+bir dəfə işlədin. Təkrar işlətmək təhlükəsizdir — mövcud brendə toxunmur.
+Sonra sıranı, loqonu və görünməni Admin → Бренды bölməsindən idarə edin.
+
+---
+
 ## 3. Build və başlatma
 
 Hostinger `npm install` → `npm run build` → `npm start` ardıcıllığını özü

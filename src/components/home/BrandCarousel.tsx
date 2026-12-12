@@ -1,36 +1,33 @@
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+
+export type CarouselBrand = { id: number; name: string; slug: string; logo: string | null };
+
+/** Below this many logos one pass is narrower than a wide screen; repeat it. */
+const MIN_PER_PASS = 8;
 
 /**
- * The Core Health & Fitness family, as in the logo strip on corehandf.com.
- * Files live in /public/media/brands/core; width/height are the files' own.
+ * Endless logo carousel under the hero, fed by the brands in the database —
+ * add, reorder or hide one in Admin → Бренды and the carousel follows.
+ *
+ * Logos come in any shape, so each is drawn at one height with a capped width:
+ * compact marks fill the height, long thin wordmarks hit the cap and come out
+ * shorter, which keeps their visual weight roughly even. The pass is rendered
+ * twice and the track slides half its width, so the loop has no seam and
+ * needs no JavaScript.
  */
-const CORE_BRANDS = [
-  { name: "StairMaster", src: "/media/brands/core/stairmaster.png", width: 348, height: 79 },
-  { name: "Schwinn", src: "/media/brands/core/schwinn.png", width: 579, height: 120 },
-  { name: "Nautilus", src: "/media/brands/core/nautilus.png", width: 824, height: 120 },
-  { name: "Star Trac", src: "/media/brands/core/star-trac.png", width: 300, height: 34 },
-  { name: "Throwdown", src: "/media/brands/core/throwdown.png", width: 194, height: 31 },
-  { name: "Wexer", src: "/media/brands/core/wexer.png", width: 544, height: 120 },
-  { name: "Gym Rax", src: "/media/brands/core/gymrax.png", width: 377, height: 120 },
-];
+export function BrandCarousel({ brands, label }: { brands: CarouselBrand[]; label: string }) {
+  const withLogos = brands.filter((b): b is CarouselBrand & { logo: string } => Boolean(b.logo));
+  if (withLogos.length === 0) return null;
 
-/** Aspect ratio that gets the base height; wider logos shrink, squarer ones grow. */
-const REFERENCE_ASPECT = 4.5;
-
-/**
- * Endless logo carousel under the hero. Equal heights would let the long,
- * thin wordmarks (Star Trac) dwarf the compact ones (Gym Rax), so each logo is
- * scaled by the square root of its aspect ratio to give them similar visual
- * weight. The set is rendered twice and the track slides half its width, so
- * the loop has no seam and needs no JavaScript.
- */
-export function BrandCarousel({ label }: { label: string }) {
-  const loop = [...CORE_BRANDS, ...CORE_BRANDS];
+  const repeat = Math.ceil(MIN_PER_PASS / withLogos.length);
+  const pass = Array.from({ length: repeat }, () => withLogos).flat();
+  const loop = [...pass, ...pass];
 
   return (
     <section
       aria-label={label}
-      className="relative overflow-hidden border-b border-ink-100 bg-white py-7 [--logo-h:2.25rem] md:py-10 md:[--logo-h:3.75rem]"
+      className="relative overflow-hidden border-b border-ink-100 bg-white py-7 md:py-10"
     >
       <div
         aria-hidden
@@ -43,18 +40,24 @@ export function BrandCarousel({ label }: { label: string }) {
 
       <ul className="flex w-max items-center gap-10 animate-[var(--animate-marquee)] hover:[animation-play-state:paused] md:gap-20">
         {loop.map((brand, i) => {
-          const scale = Math.sqrt(REFERENCE_ASPECT / (brand.width / brand.height));
+          // Only the first copy of each brand is exposed to assistive tech and Tab.
+          const copy = i >= withLogos.length;
           return (
-            <li key={`${brand.name}-${i}`} aria-hidden={i >= CORE_BRANDS.length} className="shrink-0">
-              <Image
-                src={brand.src}
-                alt={i >= CORE_BRANDS.length ? "" : brand.name}
-                width={brand.width}
-                height={brand.height}
-                sizes="320px"
-                className="w-auto max-w-none"
-                style={{ height: `calc(var(--logo-h) * ${scale.toFixed(3)})` }}
-              />
+            <li key={`${brand.id}-${i}`} aria-hidden={copy} className="shrink-0">
+              <Link
+                href={`/brands/${brand.slug}`}
+                tabIndex={copy ? -1 : undefined}
+                className="flex h-9 items-center opacity-90 transition hover:opacity-100 md:h-[3.75rem]"
+              >
+                <Image
+                  src={brand.logo}
+                  alt={copy ? "" : brand.name}
+                  width={320}
+                  height={120}
+                  sizes="(min-width: 768px) 240px, 160px"
+                  className="h-full w-auto max-w-[9rem] object-contain md:max-w-[15rem]"
+                />
+              </Link>
             </li>
           );
         })}
