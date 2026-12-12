@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { ChevronDown, Heart, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -9,7 +10,6 @@ import { AccountButton } from "./HeaderActions";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { SearchForm } from "./SearchForm";
-import { SiteLogo } from "./SiteLogo";
 import { SocialLinks, socialLinks } from "./SocialLinks";
 
 /**
@@ -46,7 +46,14 @@ export async function SiteHeader({
           className="shrink-0 lg:flex lg:items-center lg:py-4"
           aria-label={t("common.siteName")}
         >
-          <SiteLogo src={settings.logo} priority className="h-8 w-auto sm:h-9 lg:h-12" />
+          <Image
+            src="/media/site/logo.png"
+            alt="United Sport"
+            width={299}
+            height={63}
+            priority
+            className="h-8 w-auto sm:h-9 lg:h-12"
+          />
         </Link>
 
         {/* ── Desktop: two stacked rows ───────────────────────────────── */}

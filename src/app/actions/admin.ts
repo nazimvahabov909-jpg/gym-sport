@@ -754,9 +754,6 @@ const settingsSchema = z.object({
   whatsapp: z.string().trim().max(512).optional(),
   heroVideo: z.string().trim().max(512).optional(),
   heroVideoMobile: z.string().trim().max(512).optional(),
-  logo: z.string().trim().max(512).optional(),
-  logoFooter: z.string().trim().max(512).optional(),
-  favicon: z.string().trim().max(512).optional(),
 });
 
 export type SettingsInput = z.input<typeof settingsSchema>;
@@ -778,9 +775,6 @@ export async function saveSettings(input: SettingsInput): Promise<ActionResult> 
       whatsapp: parsed.data.whatsapp || null,
       heroVideo: parsed.data.heroVideo || null,
       heroVideoMobile: parsed.data.heroVideoMobile || null,
-      logo: parsed.data.logo || null,
-      logoFooter: parsed.data.logoFooter || null,
-      favicon: parsed.data.favicon || null,
     };
 
     await db.setting.upsert({
