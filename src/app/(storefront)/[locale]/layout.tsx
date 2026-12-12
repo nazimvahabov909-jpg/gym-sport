@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { htmlLang, routing, type Locale } from "@/i18n/routing";
 import { getSettings } from "@/lib/settings";
+import { getBrands } from "@/lib/queries/catalog";
 import { jsonLdScript, organizationJsonLd, siteUrl } from "@/lib/seo";
 import { SessionProvider } from "@/components/layout/SessionProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -61,7 +62,7 @@ export default async function StorefrontLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [settings, t] = await Promise.all([getSettings(), getTranslations()]);
+  const [settings, t, brands] = await Promise.all([getSettings(), getTranslations(), getBrands()]);
 
   return (
     <html lang={htmlLang[locale as Locale]} className={montserrat.variable}>
@@ -90,7 +91,7 @@ export default async function StorefrontLayout({
         </NextIntlClientProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings, brands.map((b) => b.name))) }}
         />
       </body>
     </html>

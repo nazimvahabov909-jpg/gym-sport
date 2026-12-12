@@ -298,6 +298,7 @@ export default async function ProductPage({ params }: Props) {
               priceOnRequest,
               inStock,
               currency: settings.currency,
+              specs: product.specs.map((spec) => ({ name: spec.name, value: spec.value })),
             }),
           ),
         }}

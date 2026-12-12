@@ -65,7 +65,26 @@ export function openGraph({ title, description, locale, path, images, type = "we
 
 // ─── JSON-LD ────────────────────────────────────────────────────────────────
 
-export function organizationJsonLd(settings: { phone: string; email: string; address: string }) {
+type OrganizationLdInput = {
+  phone: string;
+  email: string;
+  address: string;
+  telegram?: string | null;
+  instagram?: string | null;
+  facebook?: string | null;
+  youtube?: string | null;
+};
+
+/**
+ * Who the company is, in the form search engines and AI answer engines build
+ * their entity graph from: the brands it carries and the profiles that are it
+ * (`sameAs`) are what let them connect "United Sport" to those brands and to
+ * Uzbekistan when someone asks where to buy one.
+ */
+export function organizationJsonLd(settings: OrganizationLdInput, brands: string[] = []) {
+  const sameAs = [settings.telegram, settings.instagram, settings.facebook, settings.youtube].filter(
+    (url): url is string => Boolean(url),
+  );
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -75,6 +94,17 @@ export function organizationJsonLd(settings: { phone: string; email: string; add
     email: settings.email,
     telephone: settings.phone,
     address: { "@type": "PostalAddress", addressCountry: "UZ", streetAddress: settings.address },
+    areaServed: { "@type": "Country", name: "Uzbekistan" },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: settings.phone,
+      email: settings.email,
+      areaServed: "UZ",
+      availableLanguage: ["ru", "uz", "en"],
+    },
+    ...(brands.length ? { brand: brands.map((name) => ({ "@type": "Brand", name })) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
@@ -102,6 +132,8 @@ type ProductLd = {
   priceOnRequest: boolean;
   inStock: boolean;
   currency: string;
+  /** The specification table, as name/value pairs. */
+  specs?: { name: string; value: string }[];
 };
 
 export function productJsonLd(p: ProductLd) {
@@ -112,6 +144,11 @@ export function productJsonLd(p: ProductLd) {
     description: p.description ?? undefined,
     sku: p.sku ?? undefined,
     brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
+    // Dimensions, weights and limits as data, not prose — what lets an answer
+    // engine compare this machine with another without guessing.
+    additionalProperty: p.specs?.length
+      ? p.specs.map((s) => ({ "@type": "PropertyValue", name: s.name, value: s.value }))
+      : undefined,
     image: p.images.map((i) => (i.startsWith("http") ? i : absolute(i))),
     offers: {
       "@type": "Offer",
