@@ -6,6 +6,7 @@ export function siteUrl() {
 }
 
 export function absolute(path: string) {
+  if (/^https?:\/\//i.test(path)) return path;
   return `${siteUrl()}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
@@ -73,6 +74,7 @@ type OrganizationLdInput = {
   instagram?: string | null;
   facebook?: string | null;
   youtube?: string | null;
+  logo?: string | null;
 };
 
 /**
@@ -90,7 +92,7 @@ export function organizationJsonLd(settings: OrganizationLdInput, brands: string
     "@type": "Organization",
     name: "United Sport",
     url: siteUrl(),
-    logo: absolute("/media/site/logo.png"),
+    logo: absolute(settings.logo || "/media/site/united-sport.png"),
     email: settings.email,
     telephone: settings.phone,
     address: { "@type": "PostalAddress", addressCountry: "UZ", streetAddress: settings.address },

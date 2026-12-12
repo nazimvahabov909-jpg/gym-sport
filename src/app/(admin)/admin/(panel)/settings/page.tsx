@@ -17,13 +17,16 @@ export default async function AdminSettingsPage() {
     youtube: settings.youtube ?? "",
     heroVideo: settings.heroVideo ?? "",
     heroVideoMobile: settings.heroVideoMobile ?? "",
+    logo: settings.logo ?? "",
+    logoFooter: settings.logoFooter ?? "",
+    favicon: settings.favicon ?? "",
   };
 
   return (
     <>
       <PageHeader
         title="Настройки сайта"
-        description="Контакты и валюта, которые показываются на всех четырёх языках"
+        description="Логотип, контакты, видео и валюта — общие для всех языков сайта"
       />
       <SettingsForm initial={initial} />
     </>

@@ -29,6 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const { favicon } = await getSettings();
   return {
     metadataBase: new URL(siteUrl()),
     title: {
@@ -36,7 +37,9 @@ export async function generateMetadata({
       template: "%s | United Sport",
     },
     applicationName: "United Sport",
-    icons: { icon: "/favicon.ico", apple: "/media/site/logo.png" },
+    // Managed in Admin → Настройки; /favicon.ico stays as the fallback that
+    // browsers request on their own.
+    icons: { icon: [{ url: favicon ?? "/favicon.ico" }], apple: favicon ?? undefined },
     robots: { index: true, follow: true },
     openGraph: { siteName: "United Sport", locale: htmlLang[safe].replace("-", "_") },
     formatDetection: { telephone: true },

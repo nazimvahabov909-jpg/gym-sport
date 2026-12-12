@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Facebook, Instagram, Mail, MapPin, Phone, Send, Youtube } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -6,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
 import { getCategoryTree } from "@/lib/queries/catalog";
 import { db } from "@/lib/db";
+import { SiteLogo } from "./SiteLogo";
 
 async function getFooterPages(locale: Locale) {
   try {
@@ -49,13 +49,7 @@ export async function SiteFooter({
     <footer className="mt-16 border-t border-ink-100 bg-white">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.3fr] lg:gap-8 lg:py-16">
         <div>
-          <Image
-            src="/media/site/logo.png"
-            alt="United Sport"
-            width={299}
-            height={63}
-            className="h-11 w-auto"
-          />
+          <SiteLogo src={settings.logoFooter || settings.logo} className="h-11 w-auto" />
           <p className="mt-5 max-w-xs text-sm font-light leading-relaxed text-ink-600">
             {t("common.tagline")}
           </p>

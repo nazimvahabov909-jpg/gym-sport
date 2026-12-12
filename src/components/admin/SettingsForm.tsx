@@ -7,6 +7,7 @@ import { saveSettings, type SettingsInput } from "@/app/actions/admin";
 import { buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/admin/ui";
 import { Field, Input } from "@/components/admin/fields";
+import { SingleImageField } from "@/components/admin/ImageUploader";
 
 export function SettingsForm({ initial }: { initial: SettingsInput }) {
   const router = useRouter();
@@ -18,6 +19,34 @@ export function SettingsForm({ initial }: { initial: SettingsInput }) {
 
   return (
     <div className="max-w-2xl space-y-6">
+      <Card className="p-5">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
+          Логотип и иконка
+        </h2>
+        <p className="mt-1 text-xs text-ink-400">
+          PNG с прозрачным фоном или SVG. Логотип показывается в шапке и подвале,
+          иконка — во вкладке браузера и на экране телефона. Если поле пустое,
+          используется стандартный логотип United Sport.
+        </p>
+        <div className="mt-4 grid gap-5">
+          <SingleImageField
+            label="Логотип (шапка сайта)"
+            value={value.logo ?? ""}
+            onChange={(url) => patch({ logo: url })}
+          />
+          <SingleImageField
+            label="Логотип в подвале — необязательно, по умолчанию как в шапке"
+            value={value.logoFooter ?? ""}
+            onChange={(url) => patch({ logoFooter: url })}
+          />
+          <SingleImageField
+            label="Иконка сайта (квадратная, от 180×180)"
+            value={value.favicon ?? ""}
+            onChange={(url) => patch({ favicon: url })}
+          />
+        </div>
+      </Card>
+
       <Card className="p-5">
         <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
           Контакты
