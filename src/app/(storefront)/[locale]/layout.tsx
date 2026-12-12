@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Montserrat } from "next/font/google";
+import { preload } from "react-dom";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { htmlLang, routing, type Locale } from "@/i18n/routing";
@@ -12,14 +12,6 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "@/app/globals.css";
 
-// Core Health & Fitness sets everything — headings, copy, buttons — in
-// Montserrat, from the light 300 of its body text to the 700 of its titles.
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   themeColor: "#0aadf0",
@@ -62,10 +54,20 @@ export default async function StorefrontLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
+  // The two Montserrat subsets almost every page needs (Latin for EN/UZ,
+  // Cyrillic for RU); the rest load on demand through unicode-range.
+  for (const subset of ["latin", "cyrillic"]) {
+    preload(`/fonts/montserrat/montserrat-${subset}.woff2`, {
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous",
+    });
+  }
+
   const [settings, t, brands] = await Promise.all([getSettings(), getTranslations(), getBrands()]);
 
   return (
-    <html lang={htmlLang[locale as Locale]} className={montserrat.variable}>
+    <html lang={htmlLang[locale as Locale]}>
       {/* Extensions such as Grammarly add their own attributes to <body> before
           React hydrates, which React would otherwise report as a mismatch. The
           suppression is one level deep, so real mismatches inside the page are

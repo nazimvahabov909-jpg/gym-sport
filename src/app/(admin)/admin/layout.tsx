@@ -1,12 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import "@/app/globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: { default: "Панель управления", template: "%s · United Sport" },
@@ -21,7 +14,7 @@ export const viewport: Viewport = { themeColor: "#16171c" };
  */
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${inter.variable} ${inter.variable}`}>
+    <html lang="ru">
       {/* See the storefront layout: browser extensions mutate <body> attributes
           before hydration. */}
       <body

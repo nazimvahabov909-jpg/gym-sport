@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",
-    "build": "prisma generate && next build --webpack",
+    "build": "prisma generate && node scripts/apply-sql.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "scrape": "tsx scripts/scrape-source.ts",
@@ -22,7 +22,8 @@
     "postinstall": "prisma generate",
     "build:turbo": "prisma generate && next build",
     "check:overlays": "node scripts/dev/check-overlays.mjs",
-    "check:drawer": "node scripts/dev/check-drawer-behavior.mjs"
+    "check:drawer": "node scripts/dev/check-drawer-behavior.mjs",
+    "db:sql": "node scripts/apply-sql.mjs"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.10.0",
@@ -31,6 +32,7 @@
     "dotenv": "^18.0.2",
     "jose": "^6.2.12",
     "lucide-react": "^0.545.0",
+    "mariadb": "^3.4.5",
     "next": "16.3.5",
     "next-intl": "^4.14.6",
     "prisma": "^7.10.0",
