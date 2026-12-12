@@ -122,11 +122,6 @@ M = {
  "Оснащаем залы, которые работают на результат",
  "Natija uchun ishlaydigan zallarni jihozlaymiz",
  "Equipping gyms that are built for results"),
-"home.brandsText": (
- "Мы — официальный дистрибьютор Core Health & Fitness и других ведущих производителей. Подбираем оборудование под ваш зал, бюджет и аудиторию: от планировки и поставки до монтажа и сервиса. Один партнёр — весь путь от идеи до открытия.",
- "Biz Core Health & Fitness va boshqa yetakchi ishlab chiqaruvchilarning rasmiy distribyutorimiz. Jihozlarni zalingiz, byudjetingiz va auditoriyangizga moslab tanlaymiz: rejalashtirish va yetkazib berishdan montaj va servisgacha. Bitta hamkor — g‘oyadan ochilishgacha.",
- "We are the official distributor of Core Health & Fitness and other leading manufacturers. We match equipment to your space, budget and members — from layout and delivery to installation and service. One partner, all the way from idea to opening day."),
-"home.brandsCta": ("Все бренды", "Barcha brendlar", "All brands"),
 "home.ctaTitle": (
  "Спроектируем ваш будущий зал",
  "Kelajakdagi zalingizni loyihalashtiramiz",

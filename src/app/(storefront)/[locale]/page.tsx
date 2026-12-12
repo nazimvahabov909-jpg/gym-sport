@@ -64,7 +64,7 @@ const TILE_COLUMNS: Record<number, string> = {
 /**
  * The home page follows Core Health & Fitness section for section: video hero
  * with a "get started" card, category tiles, the orange-figure stats band,
- * "our brands", a charcoal split block with a diagonal photo, product cards,
+ * a charcoal split block with a diagonal photo, product cards,
  * a dark list of articles, and a closing call to action.
  */
 export default async function HomePage({ params }: Props) {
@@ -101,7 +101,6 @@ export default async function HomePage({ params }: Props) {
   const highlightImage =
     categories.find((c) => c.image)?.image ?? slides[2]?.image ?? slides[0]?.image ?? null;
   const tiles = categories.slice(0, 6);
-  const logoBrands = brands.filter((b) => b.logo).slice(0, 6);
 
   return (
     <>
@@ -220,45 +219,6 @@ export default async function HomePage({ params }: Props) {
           <ButtonLink href="/contacts" variant="light" size="lg" className="mt-12">
             {t("home.ctaButton")}
           </ButtonLink>
-        </div>
-      </section>
-
-      {/* ── Our brands ───────────────────────────────────────────────── */}
-      <section className="py-16 md:py-24">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <h2 className="h-display text-[1.75rem] md:text-[2rem]">{t("home.brandsTitle")}</h2>
-            <p className="mt-5 text-base font-light leading-[1.85] text-ink-700">
-              {t("home.brandsText")}
-            </p>
-            <ButtonLink href="/brands" variant="outline" size="md" className="mt-8">
-              {t("home.brandsCta")}
-            </ButtonLink>
-          </Reveal>
-
-          {logoBrands.length ? (
-            <Reveal delay={90}>
-              <ul className="grid grid-cols-2 gap-4 md:gap-6">
-                {logoBrands.map((brand) => (
-                  <li key={brand.id}>
-                    <Link
-                      href={`/brands/${brand.slug}`}
-                      className="flex h-24 items-center justify-center bg-white px-6 shadow-card transition hover:shadow-pop md:h-28"
-                    >
-                      <Image
-                        src={brand.logo!}
-                        alt={brand.name}
-                        width={200}
-                        height={80}
-                        sizes="200px"
-                        className="max-h-12 w-auto object-contain"
-                      />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ) : null}
         </div>
       </section>
 
