@@ -10,6 +10,7 @@ import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { SearchForm } from "./SearchForm";
 import { SiteLogo } from "./SiteLogo";
+import { SocialLinks, socialLinks } from "./SocialLinks";
 
 /**
  * Laid out like Core Health & Fitness: the logo holds the left edge across two
@@ -28,6 +29,8 @@ export async function SiteHeader({
   // that embed it can be statically rendered. Visitor state arrives from
   // <SessionProvider> on the client.
   const [t, categories] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
+
+  const socials = socialLinks(settings);
 
   const secondary = [
     { href: "/brands", label: t("nav.brands") },
@@ -49,7 +52,8 @@ export async function SiteHeader({
         {/* ── Desktop: two stacked rows ───────────────────────────────── */}
         <div className="hidden min-w-0 flex-1 flex-col lg:flex">
           <div className="flex h-[4.25rem] items-center gap-6 border-b border-ink-100">
-            <div className="ml-auto w-72 shrink-0 xl:w-96">
+            <SocialLinks links={socials} variant="header" className="ml-auto shrink-0" />
+            <div className={`${socials.length ? "" : "ml-auto "}w-60 shrink-0 xl:w-96`}>
               <SearchForm label={t("common.search")} placeholder={t("common.searchPlaceholder")} />
             </div>
 
@@ -135,6 +139,7 @@ export async function SiteHeader({
             categories={categories}
             phone={settings.phone}
             email={settings.email}
+            socials={<SocialLinks links={socials} variant="menu" />}
             labels={{
               menu: t("common.menu"),
               close: t("common.close"),

@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
-import { Facebook, Instagram, Mail, MapPin, Phone, Send, Youtube } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
 import { getCategoryTree } from "@/lib/queries/catalog";
 import { db } from "@/lib/db";
 import { SiteLogo } from "./SiteLogo";
+import { SocialLinks, socialLinks } from "./SocialLinks";
 
 async function getFooterPages(locale: Locale) {
   try {
@@ -32,12 +33,7 @@ export async function SiteFooter({
     getFooterPages(locale),
   ]);
 
-  const socials = [
-    { href: settings.telegram, Icon: Send, label: "Telegram" },
-    { href: settings.instagram, Icon: Instagram, label: "Instagram" },
-    { href: settings.facebook, Icon: Facebook, label: "Facebook" },
-    { href: settings.youtube, Icon: Youtube, label: "YouTube" },
-  ].filter((s): s is { href: string; Icon: typeof Send; label: string } => Boolean(s.href));
+  const socials = socialLinks(settings);
 
   const heading = "font-display text-[15px] font-bold uppercase tracking-[0.04em] text-ink-900";
   const link =
@@ -124,20 +120,7 @@ export async function SiteFooter({
           {socials.length ? (
             <>
               <h2 className={`${heading} mt-8`}>{t("footer.followUs")}</h2>
-              <div className="mt-4 flex gap-3">
-                {socials.map(({ href, Icon, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="grid size-9 place-items-center rounded-full bg-ink-900 text-white transition hover:bg-brand-600"
-                  >
-                    <Icon className="size-4" aria-hidden />
-                  </a>
-                ))}
-              </div>
+              <SocialLinks links={socials} variant="footer" className="mt-4" />
             </>
           ) : null}
         </div>

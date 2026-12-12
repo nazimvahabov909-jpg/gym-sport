@@ -74,6 +74,7 @@ type OrganizationLdInput = {
   instagram?: string | null;
   facebook?: string | null;
   youtube?: string | null;
+  tiktok?: string | null;
   logo?: string | null;
 };
 
@@ -84,7 +85,7 @@ type OrganizationLdInput = {
  * Uzbekistan when someone asks where to buy one.
  */
 export function organizationJsonLd(settings: OrganizationLdInput, brands: string[] = []) {
-  const sameAs = [settings.telegram, settings.instagram, settings.facebook, settings.youtube].filter(
+  const sameAs = [settings.telegram, settings.instagram, settings.facebook, settings.youtube, settings.tiktok].filter(
     (url): url is string => Boolean(url),
   );
   return {

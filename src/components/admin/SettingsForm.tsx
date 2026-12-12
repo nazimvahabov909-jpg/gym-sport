@@ -87,7 +87,9 @@ export function SettingsForm({ initial }: { initial: SettingsInput }) {
         <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
           Социальные сети
         </h2>
-        <p className="mt-1 text-xs text-ink-400">Пустые поля не показываются в подвале сайта</p>
+        <p className="mt-1 text-xs text-ink-400">
+          Заполненные сети показываются в шапке, в мобильном меню и в подвале сайта; пустые скрываются
+        </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="Telegram">
             <Input
@@ -115,6 +117,20 @@ export function SettingsForm({ initial }: { initial: SettingsInput }) {
               value={value.youtube ?? ""}
               placeholder="https://youtube.com/…"
               onChange={(e) => patch({ youtube: e.target.value })}
+            />
+          </Field>
+          <Field label="TikTok">
+            <Input
+              value={value.tiktok ?? ""}
+              placeholder="https://tiktok.com/@…"
+              onChange={(e) => patch({ tiktok: e.target.value })}
+            />
+          </Field>
+          <Field label="WhatsApp" hint="Ссылка или просто номер телефона">
+            <Input
+              value={value.whatsapp ?? ""}
+              placeholder="+998 90 123 45 67"
+              onChange={(e) => patch({ whatsapp: e.target.value })}
             />
           </Field>
         </div>

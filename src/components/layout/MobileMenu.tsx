@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -37,11 +37,14 @@ export function MobileMenu({
   labels,
   phone,
   email,
+  socials,
 }: {
   categories: CategoryNode[];
   labels: Labels;
   phone: string;
   email: string;
+  /** Rendered on the server (SocialLinks) and dropped in above the contact buttons. */
+  socials?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<CategoryNode | null>(null);
@@ -187,6 +190,8 @@ export function MobileMenu({
             </div>
           </div>
         </div>
+
+        {socials ? <div className="shrink-0 border-t border-ink-100 px-4 py-3">{socials}</div> : null}
 
         <div className="grid shrink-0 grid-cols-2 border-t border-ink-100">
           <a

@@ -43,6 +43,7 @@ export async function GET() {
     ["Instagram", settings.instagram],
     ["Facebook", settings.facebook],
     ["YouTube", settings.youtube],
+    ["TikTok", settings.tiktok],
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
 
   const lines = [

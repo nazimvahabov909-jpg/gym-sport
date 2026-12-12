@@ -12,6 +12,9 @@ export type SiteSettings = {
   instagram: string | null;
   facebook: string | null;
   youtube: string | null;
+  tiktok: string | null;
+  /** A wa.me link or just the phone number. */
+  whatsapp: string | null;
   /** Hero background video (desktop) — a path under /public or a full URL. */
   heroVideo: string | null;
   /** Portrait cut for phones; falls back to heroVideo when empty. */
@@ -38,6 +41,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   instagram: null,
   facebook: null,
   youtube: null,
+  tiktok: null,
+  whatsapp: null,
   heroVideo: "/media/hero/hero.mp4",
   heroVideoMobile: "/media/hero/hero-mobile.mp4",
   logo: DEFAULT_LOGO,
