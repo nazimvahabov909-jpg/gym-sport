@@ -5,8 +5,7 @@ import { ChevronDown, Heart, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
-import { getBrands, getCategoryTree } from "@/lib/queries/catalog";
-import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { getCategoryTree } from "@/lib/queries/catalog";
 import { AccountButton } from "./HeaderActions";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
@@ -14,9 +13,9 @@ import { SearchForm } from "./SearchForm";
 
 /**
  * Laid out like Core Health & Fitness: the logo holds the left edge across two
- * rows; to its right a row of brand logos with search and the cart, and below
- * them the upper-case grey navigation. On phones it is logo + cyan search and
- * menu icons, with the brand logos running in a slim strip above.
+ * rows; to its right search and account icons, and below them the upper-case
+ * grey navigation. On phones it is logo + cyan search and menu icons. The
+ * brand logos live in their own carousel under the home hero.
  */
 export async function SiteHeader({
   locale,
@@ -28,13 +27,7 @@ export async function SiteHeader({
   // Nothing here touches cookies: the header must stay cacheable so the pages
   // that embed it can be statically rendered. Visitor state arrives from
   // <SessionProvider> on the client.
-  const [t, categories, brands] = await Promise.all([
-    getTranslations(),
-    getCategoryTree(locale),
-    getBrands(),
-  ]);
-
-  const headerBrands = brands.filter((b) => b.logo).slice(0, 7);
+  const [t, categories] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
 
   const secondary = [
     { href: "/brands", label: t("nav.brands") },
@@ -44,13 +37,6 @@ export async function SiteHeader({
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-100 bg-white">
-      {/* Phone-width brand strip. */}
-      {brands.length ? (
-        <div className="border-b border-ink-100 lg:hidden">
-          <BrandMarquee brands={brands} compact />
-        </div>
-      ) : null}
-
       <div className="container-page flex h-[4.25rem] items-center gap-3 lg:h-auto lg:items-stretch lg:gap-10 xl:gap-14">
         <Link
           href="/"
@@ -70,27 +56,7 @@ export async function SiteHeader({
         {/* ── Desktop: two stacked rows ───────────────────────────────── */}
         <div className="hidden min-w-0 flex-1 flex-col lg:flex">
           <div className="flex h-[4.25rem] items-center gap-6 border-b border-ink-100">
-            <ul className="flex min-w-0 flex-1 items-center gap-7 overflow-hidden xl:gap-9">
-              {headerBrands.map((brand) => (
-                <li key={brand.id} className="shrink-0">
-                  <Link
-                    href={`/brands/${brand.slug}`}
-                    className="block opacity-85 transition hover:opacity-100"
-                  >
-                    <Image
-                      src={brand.logo!}
-                      alt={brand.name}
-                      width={120}
-                      height={40}
-                      sizes="110px"
-                      className="h-7 w-auto max-w-[6.5rem] object-contain"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <div className="w-60 shrink-0 xl:w-72">
+            <div className="ml-auto w-72 shrink-0 xl:w-96">
               <SearchForm label={t("common.search")} placeholder={t("common.searchPlaceholder")} />
             </div>
 

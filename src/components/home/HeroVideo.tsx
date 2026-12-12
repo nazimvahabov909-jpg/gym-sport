@@ -36,9 +36,7 @@ export function HeroVideo({
   posterMobile,
   slides,
   headline,
-  subheadline,
   primaryCta,
-  secondaryCta,
   form,
   videoLabels,
 }: {
@@ -49,9 +47,7 @@ export function HeroVideo({
   posterMobile?: string | null;
   slides: HeroSlide[];
   headline: string;
-  subheadline: string;
   primaryCta: { href: string; label: string };
-  secondaryCta: { href: string; label: string };
   form: HeroLeadLabels;
   videoLabels: { pause: string; play: string };
 }) {
@@ -148,15 +144,9 @@ export function HeroVideo({
           <h1 className="h-display hyphens-auto text-[1.75rem] leading-[1.1] sm:text-5xl lg:text-[3.25rem] xl:text-[3.6rem]">
             {headline}
           </h1>
-          <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-white/85 md:text-lg">
-            {subheadline}
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href={primaryCta.href} className={buttonClass("primary", "lg")}>
+          <div className="mt-8">
+            <Link href={primaryCta.href} className={buttonClass("primary", "lg", "w-full sm:w-auto")}>
               {primaryCta.label}
-            </Link>
-            <Link href={secondaryCta.href} className={buttonClass("light", "lg", "lg:hidden")}>
-              {secondaryCta.label}
             </Link>
           </div>
 

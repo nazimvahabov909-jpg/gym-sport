@@ -17,6 +17,7 @@ import {
 } from "@/lib/queries/catalog";
 import { getPosts, getSlides } from "@/lib/queries/content";
 import { HeroVideo } from "@/components/home/HeroVideo";
+import { BrandCarousel } from "@/components/home/BrandCarousel";
 import { Reveal } from "@/components/home/Reveal";
 import { ProductGrid } from "@/components/catalog/ProductCard";
 import { SectionHeading } from "@/components/ui/Section";
@@ -111,9 +112,7 @@ export default async function HomePage({ params }: Props) {
         posterMobile={stillFor(settings.heroVideoMobile)}
         slides={slides}
         headline={t("home.heroTitle")}
-        subheadline={t("home.heroSubtitle")}
         primaryCta={{ href: "/catalog", label: t("home.exploreCatalog") }}
-        secondaryCta={{ href: "/contacts", label: t("home.talkToUs") }}
         videoLabels={{ pause: t("home.videoPause"), play: t("home.videoPlay") }}
         form={{
           title: t("home.heroFormTitle"),
@@ -128,6 +127,8 @@ export default async function HomePage({ params }: Props) {
           error: t("common.somethingWrong"),
         }}
       />
+
+      <BrandCarousel label={t("home.brandsTitle")} />
 
       {/* ── Category tiles ───────────────────────────────────────────── */}
       {tiles.length ? (
