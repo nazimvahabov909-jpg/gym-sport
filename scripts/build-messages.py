@@ -80,7 +80,6 @@ M = {
 "home.stats.models": ("моделей в каталоге", "katalogdagi model", "models in stock"),
 "home.stats.brands": ("официальных бренда", "rasmiy brend", "official brands"),
 "home.stats.years": ("лет на рынке", "yil bozorda", "years in business"),
-"home.exploreCatalog": ("Открыть каталог", "Katalogni ochish", "Explore the catalogue"),
 "home.talkToUs": ("Подобрать оборудование", "Jihozlarni tanlash", "Plan your gym"),
 "home.turnkeyEyebrow": ("Под ключ", "Kalit topshirish", "Turn-key"),
 "home.turnkeyTitle": (

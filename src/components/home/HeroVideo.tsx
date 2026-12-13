@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image, { getImageProps } from "next/image";
 import { Pause, Play } from "lucide-react";
-import { Link } from "@/i18n/navigation";
-import { buttonClass } from "@/components/ui/Button";
 import { HeroLeadForm, type HeroLeadLabels } from "./HeroLeadForm";
 
 export type HeroSlide = {
@@ -36,7 +34,6 @@ export function HeroVideo({
   posterMobile,
   slides,
   headline,
-  primaryCta,
   form,
   videoLabels,
 }: {
@@ -47,7 +44,6 @@ export function HeroVideo({
   posterMobile?: string | null;
   slides: HeroSlide[];
   headline: string;
-  primaryCta: { href: string; label: string };
   form: HeroLeadLabels;
   videoLabels: { pause: string; play: string };
 }) {
@@ -144,11 +140,6 @@ export function HeroVideo({
           <h1 className="h-display hyphens-auto text-[1.75rem] leading-[1.1] sm:text-5xl lg:text-[3.25rem] xl:text-[3.6rem]">
             {headline}
           </h1>
-          <div className="mt-8">
-            <Link href={primaryCta.href} className={buttonClass("primary", "lg", "w-full sm:w-auto")}>
-              {primaryCta.label}
-            </Link>
-          </div>
 
           {!hasVideo && slides.length > 1 ? (
             <div className="mt-10 flex gap-2">

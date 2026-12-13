@@ -115,7 +115,6 @@ export default async function HomePage({ params }: Props) {
         posterMobile={settings.heroPosterMobile || stillFor(settings.heroVideoMobile)}
         slides={slides}
         headline={t("home.heroTitle")}
-        primaryCta={{ href: "/catalog", label: t("home.exploreCatalog") }}
         videoLabels={{ pause: t("home.videoPause"), play: t("home.videoPlay") }}
         form={{
           title: t("home.heroFormTitle"),
