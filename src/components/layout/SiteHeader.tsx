@@ -40,6 +40,20 @@ export async function SiteHeader({
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-100 bg-white">
+      {/* Phones: the header row has no room, so socials get a strip of their own. */}
+      {socials.length ? (
+        <div className="border-b border-ink-100 bg-ink-50 lg:hidden">
+          <div className="container-page flex h-9 items-center justify-between gap-3">
+            <SocialLinks links={socials} variant="strip" className="-ml-1.5" />
+            <a
+              href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}
+              className="hidden shrink-0 text-xs font-semibold tracking-wide text-ink-700 min-[360px]:block"
+            >
+              {settings.phone}
+            </a>
+          </div>
+        </div>
+      ) : null}
       <div className="container-page flex h-[4.25rem] items-center gap-3 lg:h-auto lg:items-stretch lg:gap-10 xl:gap-14">
         <Link
           href="/"

@@ -9,7 +9,11 @@ export default async function AdminSettingsPage() {
 
   // The stored shape uses null for "not set"; the form inputs want "".
   const initial = {
-    ...settings,
+    phone: settings.phone,
+    email: settings.email,
+    address: settings.address,
+    workingHours: settings.workingHours,
+    currency: settings.currency,
     phoneSecondary: settings.phoneSecondary ?? "",
     telegram: settings.telegram ?? "",
     instagram: settings.instagram ?? "",
@@ -17,15 +21,13 @@ export default async function AdminSettingsPage() {
     youtube: settings.youtube ?? "",
     tiktok: settings.tiktok ?? "",
     whatsapp: settings.whatsapp ?? "",
-    heroVideo: settings.heroVideo ?? "",
-    heroVideoMobile: settings.heroVideoMobile ?? "",
   };
 
   return (
     <>
       <PageHeader
         title="Настройки сайта"
-        description="Контакты и валюта, которые показываются на всех четырёх языках"
+        description="Контакты, соцсети и валюта — общие для всех языков сайта"
       />
       <SettingsForm initial={initial} />
     </>

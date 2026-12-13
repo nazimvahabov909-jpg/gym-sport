@@ -14,9 +14,11 @@ import {
   MessageSquare,
   Newspaper,
   Package,
+  Home,
+  Languages,
   Settings,
-  ShoppingCart,
   Tags,
+  UserCog,
   Users,
   X,
 } from "lucide-react";
@@ -24,7 +26,6 @@ import { adminLogout } from "@/app/actions/admin-auth";
 
 const NAV = [
   { href: "/admin", label: "Обзор", Icon: LayoutDashboard, exact: true },
-  { href: "/admin/orders", label: "Заказы", Icon: ShoppingCart },
   { href: "/admin/leads", label: "Заявки", Icon: MessageSquare },
   { href: "/admin/products", label: "Товары", Icon: Package },
   { href: "/admin/categories", label: "Категории", Icon: ListTree },
@@ -33,7 +34,10 @@ const NAV = [
   { href: "/admin/posts", label: "Блог", Icon: Newspaper },
   { href: "/admin/pages", label: "Страницы", Icon: Newspaper },
   { href: "/admin/slides", label: "Слайдер", Icon: ImageIcon },
+  { href: "/admin/home", label: "Главная страница", Icon: Home },
+  { href: "/admin/texts", label: "Тексты сайта", Icon: Languages },
   { href: "/admin/settings", label: "Настройки", Icon: Settings },
+  { href: "/admin/profile", label: "Профиль", Icon: UserCog },
 ];
 
 export function AdminShell({
@@ -42,7 +46,7 @@ export function AdminShell({
   children,
 }: {
   admin: { name: string; email: string; role: string };
-  badges: { orders: number; leads: number };
+  badges: { leads: number };
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -54,7 +58,7 @@ export function AdminShell({
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
   const badgeFor = (href: string) =>
-    href === "/admin/orders" ? badges.orders : href === "/admin/leads" ? badges.leads : 0;
+    href === "/admin/leads" ? badges.leads : 0;
 
   const nav = (
     <nav className="flex-1 overflow-y-auto px-3 py-4">

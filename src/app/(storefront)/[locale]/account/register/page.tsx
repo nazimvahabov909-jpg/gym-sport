@@ -34,8 +34,8 @@ export default async function RegisterPage({ params }: Props) {
             labels={{
               email: t("common.email"),
               password: t("account.password"),
-              firstName: t("checkout.firstName"),
-              lastName: t("checkout.lastName"),
+              firstName: t("account.firstName"),
+              lastName: t("account.lastName"),
               phone: t("common.phone"),
               submit: t("account.register"),
               sending: t("common.sending"),

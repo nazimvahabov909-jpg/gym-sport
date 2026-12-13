@@ -73,7 +73,7 @@ export default async function WishlistPage({ params }: Props) {
           <Heart className="mx-auto size-10 text-ink-300" aria-hidden />
           <p className="mt-4 text-sm text-ink-500">{t("catalog.nothingFound")}</p>
           <ButtonLink href="/catalog" size="lg" className="mt-6">
-            {t("cart.continue")}
+            {t("common.continueShopping")}
           </ButtonLink>
         </div>
       ) : (

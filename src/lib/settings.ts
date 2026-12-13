@@ -19,6 +19,19 @@ export type SiteSettings = {
   heroVideo: string | null;
   /** Portrait cut for phones; falls back to heroVideo when empty. */
   heroVideoMobile: string | null;
+  /** First frame shown while the video loads; empty = bundled still or a slide. */
+  heroPoster: string | null;
+  heroPosterMobile: string | null;
+  /** Stats band. Empty models/brands = counted from the catalogue. */
+  statsModels: string | null;
+  statsBrands: string | null;
+  statsYears: string | null;
+  /** Background of the stats band; empty = the second slide. */
+  statsImage: string | null;
+  /** Photo of the "turnkey" block; empty = the first category image. */
+  turnkeyImage: string | null;
+  /** Picture shown when the home page is shared in Telegram, Facebook… */
+  ogImage: string | null;
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -36,6 +49,14 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   whatsapp: null,
   heroVideo: "/media/hero/hero.mp4",
   heroVideoMobile: "/media/hero/hero-mobile.mp4",
+  heroPoster: null,
+  heroPosterMobile: null,
+  statsModels: null,
+  statsBrands: null,
+  statsYears: "10+",
+  statsImage: null,
+  turnkeyImage: null,
+  ogImage: null,
 };
 
 /**

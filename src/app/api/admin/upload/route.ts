@@ -4,18 +4,14 @@ import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { isAdmin } from "@/lib/admin/guard";
 import { slugify } from "@/lib/slug";
-
-const MAX_BYTES = 8 * 1024 * 1024;
-const ALLOWED = new Map([
-  ["image/jpeg", "jpg"],
-  ["image/png", "png"],
-  ["image/webp", "webp"],
-  ["image/avif", "avif"],
-  ["image/gif", "gif"],
-  ["image/svg+xml", "svg"],
-]);
-
-const UPLOAD_DIR = path.join(process.cwd(), "public", "media", "uploads");
+import {
+  IMAGE_TYPES,
+  MAX_IMAGE_BYTES,
+  MAX_VIDEO_BYTES,
+  UPLOAD_DIR,
+  UPLOAD_URL_PREFIX,
+  VIDEO_TYPES,
+} from "@/lib/uploads";
 
 export async function POST(request: NextRequest) {
   if (!(await isAdmin())) {
@@ -28,21 +24,23 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "no_file" }, { status: 400 });
   }
 
-  const extension = ALLOWED.get(file.type);
+  // ?kind=video opens the video slot; every other caller gets images only.
+  const wantsVideo = request.nextUrl.searchParams.get("kind") === "video";
+  const extension = (wantsVideo ? VIDEO_TYPES : IMAGE_TYPES).get(file.type);
   if (!extension) {
     return NextResponse.json({ error: "unsupported_type" }, { status: 415 });
   }
-  if (file.size > MAX_BYTES) {
+  if (file.size > (wantsVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES)) {
     return NextResponse.json({ error: "too_large" }, { status: 413 });
   }
 
   // Never trust the client-supplied filename: rebuild it from a slug plus
   // random bytes so nothing can escape the uploads directory or be guessed.
-  const base = slugify(file.name.replace(/\.[^.]+$/, "")).slice(0, 60) || "image";
+  const base = slugify(file.name.replace(/\.[^.]+$/, "")).slice(0, 60) || "file";
   const fileName = `${base}-${randomBytes(6).toString("hex")}.${extension}`;
 
   await mkdir(UPLOAD_DIR, { recursive: true });
   await writeFile(path.join(UPLOAD_DIR, fileName), Buffer.from(await file.arrayBuffer()));
 
-  return NextResponse.json({ url: `/media/uploads/${fileName}` });
+  return NextResponse.json({ url: `${UPLOAD_URL_PREFIX}/${fileName}` });
 }

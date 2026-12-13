@@ -72,19 +72,29 @@ Başlanğıc əmri: **`npm start`** (portu Hostinger `PORT` dəyişəni ilə ver
 ## 4. İlk girişdən sonra
 
 1. **Admin parolunu dəyişin.** Dump-dakı hesab: `admin@unitedsport.uz` /
-   `admin123` — bu parol sənədlərdə açıq yazılıb, dərhal dəyişdirin.
-2. Admin → Параметры bölməsində telefon, e-poçt, ünvan və sosial şəbəkələri
-   doldurun.
-3. Məhsul qiymətlərini təyin edin (hamısı «qiymət sorğu ilə» rejimindədir).
+   `admin123` — bu parol sənədlərdə açıq yazılıb. Admin → **Профиль**
+   bölməsindən dərhal dəyişdirin.
+2. Admin → **Настройки**: telefon, e-poçt, ünvan və sosial şəbəkələr
+   (doldurulanlar header-də, mobil menyuda və footer-də görünür).
+3. Admin → **Главная страница**: hero videosu (yükləmə, 80 MB-a qədər),
+   statistika rəqəmləri, blok şəkilləri.
+4. Admin → **Тексты сайта**: saytdakı bütün yazılar 3 dildə. Dəyişiklik
+   bazada saxlanır və JSON fayllarının üstünə yazılır.
+5. Məhsul qiymətlərini təyin edin (hamısı «qiymət sorğu ilə» rejimindədir).
 
 ---
 
 ## 5. Yüklənən şəkillər
 
 Admin paneldən yüklənən şəkillər `public/media/uploads/` qovluğuna düşür.
-Bu qovluq **git-ə getmir** — deploy zamanı silinməməsi üçün Hostinger-də
-davamlı (persistent) saxlanmalıdır. Deploy hər dəfə qovluğu təmizləyirsə,
-şəkilləri ayrıca saxlama (object storage) lazım olacaq.
+Bu qovluq **git-ə getmir**. Fayllar `/media/uploads/...` route-u ilə verilir,
+ona görə yeni yüklənən fayl serveri yenidən başlatmadan dərhal açılır
+(video üçün Range sorğuları da dəstəklənir).
+
+Deploy layihə qovluğunu təmizləyirsə, yüklənənlər itər. Onda `.env`-ə
+layihədən kənar bir qovluq yazın, məsələn
+`UPLOAD_DIR="/home/<istifadəçi>/uploads"`, və köhnə faylları ora köçürün —
+URL-lər dəyişmir.
 
 ---
 

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/lib/db";
+import type { Prisma } from "@/generated/prisma/client";
 import { locales } from "@/i18n/routing";
 import { requireAdmin } from "@/lib/admin/guard";
 import { slugify } from "@/lib/slug";
@@ -28,104 +29,6 @@ const translationSchema = z.object({
   metaTitle: z.string().trim().max(255).optional(),
   metaDescription: z.string().trim().max(500).optional(),
 });
-
-// ─── Orders ─────────────────────────────────────────────────────────────────
-
-const orderStatuses = [
-  "NEW",
-  "CONFIRMED",
-  "PROCESSING",
-  "SHIPPED",
-  "DELIVERED",
-  "CANCELLED",
-  "REFUNDED",
-] as const;
-
-export async function updateOrderStatus(input: {
-  orderId: number;
-  status: (typeof orderStatuses)[number];
-  paymentStatus?: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-  note?: string;
-}): Promise<ActionResult> {
-  try {
-    await requireAdmin();
-    const parsed = z
-      .object({
-        orderId: z.number().int().positive(),
-        status: z.enum(orderStatuses),
-        paymentStatus: z.enum(["PENDING", "PAID", "FAILED", "REFUNDED"]).optional(),
-        note: z.string().trim().max(500).optional(),
-      })
-      .safeParse(input);
-    if (!parsed.success) return fail("Проверьте данные");
-
-    await db.order.update({
-      where: { id: parsed.data.orderId },
-      data: {
-        status: parsed.data.status,
-        ...(parsed.data.paymentStatus ? { paymentStatus: parsed.data.paymentStatus } : {}),
-        history: { create: { status: parsed.data.status, note: parsed.data.note || null } },
-      },
-    });
-
-    revalidatePath("/admin/orders");
-    revalidatePath(`/admin/orders/${parsed.data.orderId}`);
-    return { ok: true };
-  } catch {
-    return fail("Не удалось сохранить");
-  }
-}
-
-export async function updateOrderTotals(input: {
-  orderId: number;
-  items: { id: number; price: number }[];
-  shippingCost: number;
-  discount: number;
-}): Promise<ActionResult> {
-  try {
-    await requireAdmin();
-    const parsed = z
-      .object({
-        orderId: z.number().int().positive(),
-        items: z.array(z.object({ id: z.number().int().positive(), price: z.number().min(0) })),
-        shippingCost: z.number().min(0),
-        discount: z.number().min(0),
-      })
-      .safeParse(input);
-    if (!parsed.success) return fail("Проверьте данные");
-
-    const existing = await db.orderItem.findMany({
-      where: { orderId: parsed.data.orderId },
-      select: { id: true, quantity: true },
-    });
-
-    let subtotal = 0;
-    for (const item of existing) {
-      const price = parsed.data.items.find((i) => i.id === item.id)?.price ?? 0;
-      const total = price * item.quantity;
-      subtotal += total;
-      await db.orderItem.update({ where: { id: item.id }, data: { price, total } });
-    }
-
-    const total = Math.max(0, subtotal + parsed.data.shippingCost - parsed.data.discount);
-    await db.order.update({
-      where: { id: parsed.data.orderId },
-      data: {
-        subtotal,
-        shippingCost: parsed.data.shippingCost,
-        discount: parsed.data.discount,
-        total,
-        // Prices are filled in — the order no longer waits for a quote.
-        needsQuote: subtotal <= 0,
-      },
-    });
-
-    revalidatePath(`/admin/orders/${parsed.data.orderId}`);
-    return { ok: true };
-  } catch {
-    return fail("Не удалось сохранить");
-  }
-}
 
 // ─── Leads ──────────────────────────────────────────────────────────────────
 
@@ -739,21 +642,43 @@ export async function deleteSlide(slideId: number): Promise<ActionResult> {
 
 // ─── Settings ───────────────────────────────────────────────────────────────
 
+/** Empty strings from the form mean "not set". */
+const optional = z
+  .string()
+  .trim()
+  .max(512)
+  .optional()
+  .transform((v) => v || null);
+
+/**
+ * The "site" row holds both the Settings and the Home page forms. Each form
+ * writes only its own keys and keeps the rest of the row.
+ */
+async function mergeSiteSettings(patch: Record<string, unknown>) {
+  const row = await db.setting.findUnique({ where: { key: "site" } });
+  const current = row && typeof row.value === "object" && row.value !== null ? row.value : {};
+  const value = { ...(current as Record<string, unknown>), ...patch } as Prisma.InputJsonObject;
+  await db.setting.upsert({
+    where: { key: "site" },
+    create: { key: "site", value },
+    update: { value },
+  });
+  revalidatePath("/", "layout");
+}
+
 const settingsSchema = z.object({
   phone: z.string().trim().min(3).max(40),
-  phoneSecondary: z.string().trim().max(40).optional(),
+  phoneSecondary: optional,
   email: z.string().trim().email().max(191),
   address: z.string().trim().max(300),
   workingHours: z.string().trim().max(120),
   currency: z.string().trim().length(3).toUpperCase(),
-  telegram: z.string().trim().max(512).optional(),
-  instagram: z.string().trim().max(512).optional(),
-  facebook: z.string().trim().max(512).optional(),
-  youtube: z.string().trim().max(512).optional(),
-  tiktok: z.string().trim().max(512).optional(),
-  whatsapp: z.string().trim().max(512).optional(),
-  heroVideo: z.string().trim().max(512).optional(),
-  heroVideoMobile: z.string().trim().max(512).optional(),
+  telegram: optional,
+  instagram: optional,
+  facebook: optional,
+  youtube: optional,
+  tiktok: optional,
+  whatsapp: optional,
 });
 
 export type SettingsInput = z.input<typeof settingsSchema>;
@@ -763,30 +688,38 @@ export async function saveSettings(input: SettingsInput): Promise<ActionResult> 
     await requireAdmin();
     const parsed = settingsSchema.safeParse(input);
     if (!parsed.success) return fail("Проверьте телефон, e-mail и код валюты (3 буквы)");
-
-    const value = {
-      ...parsed.data,
-      phoneSecondary: parsed.data.phoneSecondary || null,
-      telegram: parsed.data.telegram || null,
-      instagram: parsed.data.instagram || null,
-      facebook: parsed.data.facebook || null,
-      youtube: parsed.data.youtube || null,
-      tiktok: parsed.data.tiktok || null,
-      whatsapp: parsed.data.whatsapp || null,
-      heroVideo: parsed.data.heroVideo || null,
-      heroVideoMobile: parsed.data.heroVideoMobile || null,
-    };
-
-    await db.setting.upsert({
-      where: { key: "site" },
-      create: { key: "site", value },
-      update: { value },
-    });
-
-    revalidatePath("/", "layout");
+    await mergeSiteSettings(parsed.data);
     revalidatePath("/admin/settings");
     return { ok: true };
   } catch {
     return fail("Не удалось сохранить настройки");
+  }
+}
+
+const homeSchema = z.object({
+  heroVideo: optional,
+  heroVideoMobile: optional,
+  heroPoster: optional,
+  heroPosterMobile: optional,
+  statsModels: z.string().trim().max(20).optional().transform((v) => v || null),
+  statsBrands: z.string().trim().max(20).optional().transform((v) => v || null),
+  statsYears: z.string().trim().max(20).optional().transform((v) => v || null),
+  statsImage: optional,
+  turnkeyImage: optional,
+  ogImage: optional,
+});
+
+export type HomeSettingsInput = z.input<typeof homeSchema>;
+
+export async function saveHomeSettings(input: HomeSettingsInput): Promise<ActionResult> {
+  try {
+    await requireAdmin();
+    const parsed = homeSchema.safeParse(input);
+    if (!parsed.success) return fail("Проверьте поля: ссылки до 512 символов, цифры до 20");
+    await mergeSiteSettings(parsed.data);
+    revalidatePath("/admin/home");
+    return { ok: true };
+  } catch {
+    return fail("Не удалось сохранить главную страницу");
   }
 }

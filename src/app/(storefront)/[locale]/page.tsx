@@ -27,7 +27,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale });
+  const [t, settings] = await Promise.all([getTranslations({ locale }), getSettings()]);
   const title = `United Sport — ${t("common.tagline")}`;
   const description = t("home.seoText").slice(0, 300);
 
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       locale,
       path: "",
-      images: ["/media/slides/slide1.jpg"],
+      images: [settings.ogImage || "/media/slides/slide1.jpg"],
     }),
   };
 }
@@ -92,14 +92,18 @@ export default async function HomePage({ params }: Props) {
   ];
 
   const stats = [
-    { value: `${productCount}+`, label: t("home.stats.models") },
-    { value: String(brands.length), label: t("home.stats.brands") },
-    { value: "10+", label: t("home.stats.years") },
+    { value: settings.statsModels || `${productCount}+`, label: t("home.stats.models") },
+    { value: settings.statsBrands || String(brands.length), label: t("home.stats.brands") },
+    { value: settings.statsYears || "10+", label: t("home.stats.years") },
   ];
 
-  const statsImage = slides[1]?.image ?? slides[0]?.image ?? null;
+  const statsImage = settings.statsImage || slides[1]?.image || slides[0]?.image || null;
   const highlightImage =
-    categories.find((c) => c.image)?.image ?? slides[2]?.image ?? slides[0]?.image ?? null;
+    settings.turnkeyImage ||
+    categories.find((c) => c.image)?.image ||
+    slides[2]?.image ||
+    slides[0]?.image ||
+    null;
   const tiles = categories.slice(0, 6);
 
   return (
@@ -107,8 +111,8 @@ export default async function HomePage({ params }: Props) {
       <HeroVideo
         video={settings.heroVideo}
         videoMobile={settings.heroVideoMobile}
-        poster={stillFor(settings.heroVideo)}
-        posterMobile={stillFor(settings.heroVideoMobile)}
+        poster={settings.heroPoster || stillFor(settings.heroVideo)}
+        posterMobile={settings.heroPosterMobile || stillFor(settings.heroVideoMobile)}
         slides={slides}
         headline={t("home.heroTitle")}
         primaryCta={{ href: "/catalog", label: t("home.exploreCatalog") }}

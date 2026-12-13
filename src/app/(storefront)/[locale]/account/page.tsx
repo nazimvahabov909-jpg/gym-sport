@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Heart, Package, User } from "lucide-react";
+import { Heart, User } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { db } from "@/lib/db";
 import { getCurrentCustomer } from "@/lib/auth";
-import { getSettings } from "@/lib/settings";
-import { formatDateTime, formatMoney } from "@/lib/format";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LogoutButton } from "@/components/account/LogoutButton";
 
@@ -26,23 +24,8 @@ export default async function AccountPage({ params }: Props) {
   const customer = await getCurrentCustomer();
   if (!customer) redirect(`/${locale}/account/login`);
 
-  const [t, settings, orders, wishlistCount] = await Promise.all([
+  const [t, wishlistCount] = await Promise.all([
     getTranslations(),
-    getSettings(),
-    db.order.findMany({
-      where: { customerId: customer.id },
-      orderBy: { createdAt: "desc" },
-      take: 10,
-      select: {
-        id: true,
-        orderNumber: true,
-        status: true,
-        total: true,
-        needsQuote: true,
-        createdAt: true,
-        _count: { select: { items: true } },
-      },
-    }),
     db.wishlistItem.count({ where: { customerId: customer.id } }),
   ]);
 
@@ -60,9 +43,8 @@ export default async function AccountPage({ params }: Props) {
         <LogoutButton label={t("account.logout")} />
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {[
-          { Icon: Package, label: t("account.orders"), value: orders.length, href: "/account" },
           { Icon: Heart, label: t("nav.wishlist"), value: wishlistCount, href: "/account/wishlist" },
           { Icon: User, label: t("account.profile"), value: null, href: "/account" },
         ].map(({ Icon, label, value, href }) => (
@@ -84,30 +66,6 @@ export default async function AccountPage({ params }: Props) {
         ))}
       </div>
 
-      <section className="mt-10">
-        <h2 className="text-xl font-extrabold">{t("account.orders")}</h2>
-
-        {orders.length === 0 ? (
-          <p className="mt-4 rounded-card border border-dashed border-ink-200 px-6 py-12 text-center text-sm text-ink-500">
-            {t("account.noOrders")}
-          </p>
-        ) : (
-          <ul className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
-            {orders.map((order) => (
-              <li key={order.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
-                <span className="font-display text-sm font-bold">{order.orderNumber}</span>
-                <span className="text-xs text-ink-500">{formatDateTime(order.createdAt, locale)}</span>
-                <span className="rounded-full bg-ink-100 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-600">
-                  {order.status}
-                </span>
-                <span className="ml-auto text-sm font-extrabold">
-                  {order.needsQuote ? "—" : formatMoney(order.total, locale, settings.currency)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
     </div>
   );
 }

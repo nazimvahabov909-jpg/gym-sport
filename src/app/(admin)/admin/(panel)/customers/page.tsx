@@ -32,7 +32,7 @@ export default async function AdminCustomersPage({
       phone: true,
       locale: true,
       createdAt: true,
-      _count: { select: { orders: true } },
+      _count: { select: { wishlist: true } },
     },
   });
 
@@ -62,7 +62,7 @@ export default async function AdminCustomersPage({
               <th>E-mail</th>
               <th>Телефон</th>
               <th>Язык</th>
-              <th>Заказов</th>
+              <th>В избранном</th>
               <th>Регистрация</th>
             </>
           }
@@ -79,7 +79,7 @@ export default async function AdminCustomersPage({
               </td>
               <td className="text-ink-600">{customer.phone ?? "—"}</td>
               <td className="uppercase text-ink-500">{customer.locale}</td>
-              <td className="text-ink-600">{customer._count.orders}</td>
+              <td className="text-ink-600">{customer._count.wishlist}</td>
               <td className="whitespace-nowrap text-xs text-ink-400">
                 {formatDateTime(customer.createdAt)}
               </td>

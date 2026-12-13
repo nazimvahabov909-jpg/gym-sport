@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { GripVertical, ImagePlus, Loader2, X } from "lucide-react";
+import { Film, GripVertical, ImagePlus, Loader2, X } from "lucide-react";
 
 const ERRORS: Record<string, string> = {
   unauthorized: "Сессия истекла — войдите заново",
@@ -11,13 +11,106 @@ const ERRORS: Record<string, string> = {
   too_large: "Файл больше 8 МБ",
 };
 
-async function upload(file: File): Promise<{ url: string } | { error: string }> {
+const VIDEO_ERRORS: Record<string, string> = {
+  ...ERRORS,
+  unsupported_type: "Поддерживаются только MP4 и WebM",
+  too_large: "Видео больше 80 МБ — сожмите его (H.264, 1080p)",
+};
+
+async function upload(
+  file: File,
+  kind: "image" | "video" = "image",
+): Promise<{ url: string } | { error: string }> {
   const body = new FormData();
   body.append("file", file);
-  const res = await fetch("/api/admin/upload", { method: "POST", body });
-  const json = await res.json().catch(() => ({ error: "failed" }));
-  if (!res.ok) return { error: ERRORS[json.error] ?? "Не удалось загрузить файл" };
+  const res = await fetch(`/api/admin/upload${kind === "video" ? "?kind=video" : ""}`, {
+    method: "POST",
+    body,
+  });
+  const json = await res.json().catch(() => ({ error: res.status === 413 ? "too_large" : "failed" }));
+  const messages = kind === "video" ? VIDEO_ERRORS : ERRORS;
+  if (!res.ok) return { error: messages[json.error] ?? "Не удалось загрузить файл" };
   return json as { url: string };
+}
+
+/** Single video slot — the home-page hero. */
+export function VideoField({
+  value,
+  onChange,
+  label,
+  hint,
+}: {
+  value: string;
+  onChange: (url: string) => void;
+  label: string;
+  hint?: string;
+}) {
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  return (
+    <div>
+      <p className="mb-1.5 text-xs font-semibold text-ink-600">{label}</p>
+      <div className="flex items-start gap-3">
+        <div className="relative grid h-24 w-36 shrink-0 place-items-center overflow-hidden rounded-lg border border-ink-200 bg-ink-900">
+          {value ? (
+            <video src={value} muted playsInline preload="metadata" className="size-full object-cover" />
+          ) : (
+            <Film className="size-6 text-ink-500" aria-hidden />
+          )}
+        </div>
+        <div className="min-w-0 flex-1 space-y-2">
+          <input
+            ref={input}
+            type="file"
+            accept="video/mp4,video/webm"
+            className="hidden"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (!file) return;
+              setBusy(true);
+              setError(null);
+              const result = await upload(file, "video");
+              setBusy(false);
+              if ("error" in result) setError(result.error);
+              else onChange(result.url);
+            }}
+          />
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => input.current?.click()}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-ink-200 bg-white px-3 text-sm font-semibold transition hover:border-ink-400 disabled:opacity-50"
+            >
+              {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Film className="size-4" aria-hidden />}
+              {busy ? "Загрузка…" : "Загрузить видео"}
+            </button>
+            {value ? (
+              <button
+                type="button"
+                onClick={() => onChange("")}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold text-ink-500 transition hover:text-brand-600"
+              >
+                <X className="size-4" aria-hidden />
+                Убрать
+              </button>
+            ) : null}
+          </div>
+          <input
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder="/media/hero/hero.mp4"
+            className="h-9 w-full rounded-lg border border-ink-200 px-3 text-xs outline-none transition focus:border-brand-500"
+          />
+          {hint ? <p className="text-xs text-ink-400">{hint}</p> : null}
+          {error ? <p className="text-xs font-semibold text-brand-600">{error}</p> : null}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 /** Single image slot — used for logos, slides and post covers. */

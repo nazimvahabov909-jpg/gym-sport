@@ -55,7 +55,8 @@ export function openGraph({ title, description, locale, path, images, type = "we
     description: description ?? undefined,
     url: absolute(`/${locale}${path}`),
     siteName: "United Sport",
-    locale: htmlLang[locale].replace("-", "_"),
+    // An unknown segment (e.g. /package.json) reaches here before the layout 404s.
+    locale: (htmlLang[locale] ?? htmlLang.ru).replace("-", "_"),
     type,
     images: (images ?? ["/media/site/og-default.jpg"]).map((url) => ({
       url: url.startsWith("http") ? url : absolute(url),

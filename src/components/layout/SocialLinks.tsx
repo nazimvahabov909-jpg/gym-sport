@@ -47,6 +47,12 @@ const VARIANTS = {
     link: "grid size-9 place-items-center rounded-full bg-ink-900 text-white transition hover:bg-brand-600",
     icon: "size-4",
   },
+  /** The thin strip above the phone header. */
+  strip: {
+    list: "flex items-center gap-0.5",
+    link: "grid size-8 place-items-center rounded-full text-ink-600 transition hover:text-brand-600",
+    icon: "size-4",
+  },
   /** On the dark/white strip of the phone menu. */
   menu: {
     list: "flex flex-wrap items-center justify-center gap-2",
