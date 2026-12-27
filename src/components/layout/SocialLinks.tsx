@@ -41,10 +41,10 @@ const VARIANTS = {
     link: "grid size-8 place-items-center rounded-full text-ink-500 transition hover:text-brand-600",
     icon: "size-[1.125rem]",
   },
-  /** Core's footer: black round buttons. */
+  /** Round buttons on the dark footer. */
   footer: {
     list: "flex flex-wrap gap-3",
-    link: "grid size-9 place-items-center rounded-full bg-ink-900 text-white transition hover:bg-brand-600",
+    link: "grid size-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-brand-600",
     icon: "size-4",
   },
   /** The thin strip above the phone header. */

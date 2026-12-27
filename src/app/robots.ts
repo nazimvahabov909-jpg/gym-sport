@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/seo";
 
 // Personal, transactional and filtered URLs add nothing to any index.
-const PRIVATE = ["/admin", "/api/", "/*/cart", "/*/checkout", "/*/account", "/*/search"];
+const PRIVATE = ["/admin", "/api/", "/*/cart", "/*/checkout", "/*/search"];
 
 /**
  * Search engines and the crawlers behind AI answers (ChatGPT, Claude, Gemini,

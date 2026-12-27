@@ -43,7 +43,6 @@ try {
   });
 
   const sections = [
-    ["/admin/orders", "Заказы"],
     ["/admin/leads", "Заявки"],
     ["/admin/products", "Товары"],
     ["/admin/products/new", "Новый товар"],
@@ -51,7 +50,6 @@ try {
     ["/admin/categories/new", "Новая категория"],
     ["/admin/brands", "Бренды"],
     ["/admin/brands/new", "Новый бренд"],
-    ["/admin/customers", "Клиенты"],
     ["/admin/pages", "Страницы"],
     ["/admin/posts", "Блог"],
     ["/admin/posts/new", "Новая статья"],
@@ -70,15 +68,6 @@ try {
     });
   }
 
-  await step("open first order", async () => {
-    await page.goto(`${BASE}/admin/orders`, { waitUntil: "networkidle2" });
-    const link = await page.$("tbody a[href^='/admin/orders/']");
-    if (!link) return "no orders yet";
-    await Promise.all([page.waitForNavigation({ waitUntil: "networkidle2" }), link.click()]);
-    await page.waitForSelector('input[type="number"]', { timeout: 15000 });
-    return page.url().replace(BASE, "");
-  });
-
   await step("open first product", async () => {
     await page.goto(`${BASE}/admin/products`, { waitUntil: "networkidle2" });
     const link = await page.$("tbody a[href^='/admin/products/']");
@@ -86,9 +75,9 @@ try {
     await Promise.all([page.waitForNavigation({ waitUntil: "networkidle2" }), link.click()]);
     await page.waitForSelector("input", { timeout: 15000 });
     const tabs = await page.$$eval("button", (els) =>
-      els.filter((e) => /Русский|English|Azərbaycan|O‘zbekcha/.test(e.textContent ?? "")).length,
+      els.filter((e) => /Русский|English|O‘zbekcha/.test(e.textContent ?? "")).length,
     );
-    if (tabs < 4) throw new Error(`expected 4 locale tabs, found ${tabs}`);
+    if (tabs < 3) throw new Error(`expected 3 locale tabs, found ${tabs}`);
     return `${tabs} locale tabs`;
   });
 } finally {

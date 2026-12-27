@@ -47,8 +47,6 @@ M = {
 "nav.blog": ("Блог", "Blog", "Blog"),
 "nav.contacts": ("Контакты", "Kontaktlar", "Contacts"),
 "nav.about": ("О нас", "Biz haqimizda", "About us"),
-"nav.account": ("Кабинет", "Kabinet", "Account"),
-"nav.wishlist": ("Избранное", "Saralangan", "Wishlist"),
 
 "home.heroTitle": (
  "Профессиональные тренажёры для зала и дома",
@@ -148,10 +146,7 @@ M = {
 "product.related": ("Похожие товары", "O‘xshash mahsulotlar", "You may also like"),
 "product.gallery": ("Фотографии товара", "Mahsulot rasmlari", "Product photos"),
 
-"common.continueShopping": ("Продолжить покупки", "Xaridni davom ettirish", "Continue shopping"),
 
-"account.firstName": ("Имя", "Ism", "First name"),
-"account.lastName": ("Фамилия", "Familiya", "Last name"),
 
 "lead.title": ("Узнать цену", "Narxni bilish", "Request a price"),
 "lead.text": (
@@ -167,26 +162,6 @@ M = {
  "We will get back to you during business hours."),
 "lead.callback": ("Заказать звонок", "Qo‘ng‘iroq buyurtma qilish", "Request a call"),
 
-"account.login": ("Войти", "Kirish", "Sign in"),
-"account.register": ("Регистрация", "Ro‘yxatdan o‘tish", "Create account"),
-"account.logout": ("Выйти", "Chiqish", "Sign out"),
-"account.title": ("Личный кабинет", "Shaxsiy kabinet", "My account"),
-"account.profile": ("Профиль", "Profil", "Profile"),
-"account.password": ("Пароль", "Parol", "Password"),
-"account.noAccount": ("Нет аккаунта?", "Akkaunt yo‘qmi?", "No account yet?"),
-"account.haveAccount": ("Уже есть аккаунт?", "Akkaunt bormi?", "Already registered?"),
-"account.invalidCredentials": (
- "Неверный e-mail или пароль",
- "E-pochta yoki parol noto‘g‘ri",
- "Wrong email or password"),
-"account.emailTaken": (
- "Этот e-mail уже зарегистрирован",
- "Bu e-pochta allaqachon ro‘yxatdan o‘tgan",
- "That email is already registered"),
-"account.passwordTooShort": (
- "Пароль должен быть не короче 8 символов",
- "Parol kamida 8 belgidan iborat bo‘lsin",
- "Password must be at least 8 characters"),
 
 "search.title": ("Поиск", "Qidiruv", "Search"),
 "search.resultsFor": ("Результаты по запросу", "So‘rov natijalari", "Results for"),

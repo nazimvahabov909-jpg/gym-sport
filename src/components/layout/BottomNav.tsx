@@ -1,26 +1,18 @@
 "use client";
 
-import { Building2, House, LayoutGrid, Phone, User } from "lucide-react";
+import { Building2, House, LayoutGrid, Phone } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { useSession } from "./SessionProvider";
 
-type Labels = { nav: string; home: string; catalog: string; brands: string; account: string; contacts: string };
+type Labels = { nav: string; home: string; catalog: string; brands: string; contacts: string };
 
 /** Fixed tab bar on phones and tablets: the main sections are one tap away. */
 export function BottomNav({ labels }: { labels: Labels }) {
   const pathname = usePathname();
-  const { signedIn } = useSession();
 
   const items = [
     { href: "/", match: ["/"], label: labels.home, Icon: House },
     { href: "/catalog", match: ["/catalog", "/product"], label: labels.catalog, Icon: LayoutGrid },
     { href: "/brands", match: ["/brands"], label: labels.brands, Icon: Building2 },
-    {
-      href: signedIn ? "/account" : "/account/login",
-      match: ["/account"],
-      label: labels.account,
-      Icon: User,
-    },
     { href: "/contacts", match: ["/contacts"], label: labels.contacts, Icon: Phone },
   ];
 
@@ -29,7 +21,7 @@ export function BottomNav({ labels }: { labels: Labels }) {
       aria-label={labels.nav}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto grid h-[var(--bottom-nav)] max-w-xl grid-cols-5">
+      <ul className="mx-auto grid h-[var(--bottom-nav)] max-w-xl grid-cols-4">
         {items.map(({ href, match, label, Icon }) => {
           const active = match.some(
             (path) => pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)),

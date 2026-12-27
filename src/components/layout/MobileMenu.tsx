@@ -20,8 +20,6 @@ type Labels = {
   blog: string;
   about: string;
   contacts: string;
-  account: string;
-  wishlist: string;
   viewAll: string;
 };
 
@@ -159,23 +157,6 @@ export function MobileMenu({
                 {pages.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} onClick={close} className={ROW}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <ul className="px-5 py-4">
-                {[
-                  { href: "/account", label: labels.account },
-                  { href: "/account/wishlist", label: labels.wishlist },
-                ].map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={close}
-                      className="block py-2 text-sm font-medium uppercase tracking-wide text-ink-600 transition hover:text-brand-600"
-                    >
                       {item.label}
                     </Link>
                   </li>

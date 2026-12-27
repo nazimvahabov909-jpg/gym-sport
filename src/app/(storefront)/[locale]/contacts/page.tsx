@@ -55,7 +55,7 @@ export default async function ContactsPage({ params }: Props) {
       <Breadcrumbs items={[{ name: t("contacts.title") }]} />
       <h1 className="text-2xl h-display md:text-4xl">{t("contacts.title")}</h1>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
         <ul className="space-y-6">
           {rows.map(({ Icon, label, value, href }) => (
             <li key={value} className="flex gap-4">
@@ -88,7 +88,7 @@ export default async function ContactsPage({ params }: Props) {
             locale={locale}
             type="CONTACT"
             size="lg"
-            className="mt-6 w-full"
+            className="mt-6 w-full whitespace-normal!"
             labels={{
               trigger: t("lead.callback"),
               title: t("contacts.writeUs"),

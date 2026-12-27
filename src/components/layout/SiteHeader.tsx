@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ChevronDown, Heart, Phone, Search } from "lucide-react";
+import { ChevronDown, Phone, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
 import { getCategoryTree } from "@/lib/queries/catalog";
-import { AccountButton } from "./HeaderActions";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { SearchForm } from "./SearchForm";
@@ -14,7 +13,7 @@ import { SocialLinks, socialLinks } from "./SocialLinks";
 
 /**
  * Laid out like Core Health & Fitness: the logo holds the left edge across two
- * rows; to its right search and account icons, and below them the upper-case
+ * rows; to its right search and language, and below them the upper-case
  * grey navigation. On phones: menu, logo, then call,
  * search and language. The
  * brand logos live in their own carousel under the home hero.
@@ -27,8 +26,7 @@ export async function SiteHeader({
   settings: SiteSettings;
 }) {
   // Nothing here touches cookies: the header must stay cacheable so the pages
-  // that embed it can be statically rendered. Visitor state arrives from
-  // <SessionProvider> on the client.
+  // that embed it can be statically rendered.
   const [t, tree] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
   // "Показывать в меню" in admin.
   const categories = tree
@@ -76,8 +74,6 @@ export async function SiteHeader({
             blog: t("nav.blog"),
             about: t("nav.about"),
             contacts: t("nav.contacts"),
-            account: t("nav.account"),
-            wishlist: t("nav.wishlist"),
             viewAll: t("common.viewAll"),
           }}
         />
@@ -108,14 +104,6 @@ export async function SiteHeader({
               <Suspense fallback={<div className="size-9" />}>
                 <LocaleSwitcher current={locale} />
               </Suspense>
-              <Link
-                href="/account/wishlist"
-                aria-label={t("nav.wishlist")}
-                className="grid size-10 place-items-center rounded-full text-ink-800 transition hover:text-brand-600"
-              >
-                <Heart className="size-5" aria-hidden />
-              </Link>
-              <AccountButton labels={{ account: t("account.title"), signIn: t("account.login") }} />
             </div>
           </div>
 

@@ -29,7 +29,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/Section";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductGrid } from "@/components/catalog/ProductCard";
-import { WishlistButton } from "@/components/catalog/WishlistButton";
 import { LeadDialog } from "@/components/catalog/LeadDialog";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -242,10 +241,6 @@ export default async function ProductPage({ params }: Props) {
                   error: t("common.somethingWrong"),
                 }}
               />
-                <WishlistButton
-                  productId={product.id}
-                  labels={{ add: t("nav.wishlist"), signIn: t("account.login") }}
-                />
               </div>
               <LeadDialog
                 locale={locale}

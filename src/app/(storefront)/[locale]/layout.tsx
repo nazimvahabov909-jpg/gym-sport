@@ -7,7 +7,6 @@ import { htmlLang, routing, type Locale } from "@/i18n/routing";
 import { getLocalSettings, getSettings } from "@/lib/settings";
 import { getBrands } from "@/lib/queries/catalog";
 import { INDEXABLE, jsonLdScript, organizationJsonLd, SITE_NAME, siteUrl } from "@/lib/seo";
-import { SessionProvider } from "@/components/layout/SessionProvider";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { FloatingSocials } from "@/components/layout/FloatingSocials";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -93,7 +92,6 @@ export default async function StorefrontLayout({
         {/* Client components get their labels as props; only error.tsx reads
             messages itself, so the rest stays out of every page's HTML. */}
         <NextIntlClientProvider messages={{ errors: messages.errors }}>
-          <SessionProvider>
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
@@ -112,11 +110,9 @@ export default async function StorefrontLayout({
               home: t("nav.home"),
               catalog: t("nav.catalog"),
               brands: t("nav.brands"),
-              account: t("nav.account"),
               contacts: t("nav.contacts"),
             }}
           />
-          </SessionProvider>
         </NextIntlClientProvider>
         <script
           type="application/ld+json"

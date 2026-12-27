@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
       { source: "/az", destination: "/ru", permanent: false },
       { source: "/az/:path*", destination: "/ru", permanent: false },
       { source: "/:locale(ru|uz|en)/cart", destination: "/:locale/catalog", permanent: false },
+      // Visitor accounts were removed.
+      { source: "/:locale(ru|uz|en)/account/:path*", destination: "/:locale", permanent: false },
       {
         source: "/:locale(ru|uz|en)/checkout/:path*",
         destination: "/:locale/catalog",

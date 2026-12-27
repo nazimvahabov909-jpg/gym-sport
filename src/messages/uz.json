@@ -21,8 +21,7 @@
     "prev": "Oldingi",
     "next": "Keyingi",
     "skipToContent": "Kontentga o‘tish",
-    "page": "Sahifa",
-    "continueShopping": "Xaridni davom ettirish"
+    "page": "Sahifa"
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -30,9 +29,7 @@
     "brands": "Brendlar",
     "blog": "Blog",
     "contacts": "Kontaktlar",
-    "about": "Biz haqimizda",
-    "account": "Kabinet",
-    "wishlist": "Saralangan"
+    "about": "Biz haqimizda"
   },
   "home": {
     "heroTitle": "Zal va uy uchun professional trenajyorlar",
@@ -112,21 +109,6 @@
     "gallery": "Mahsulot rasmlari",
     "brand": "Brend",
     "category": "Kategoriya"
-  },
-  "account": {
-    "firstName": "Ism",
-    "lastName": "Familiya",
-    "login": "Kirish",
-    "register": "Ro‘yxatdan o‘tish",
-    "logout": "Chiqish",
-    "title": "Shaxsiy kabinet",
-    "profile": "Profil",
-    "password": "Parol",
-    "noAccount": "Akkaunt yo‘qmi?",
-    "haveAccount": "Akkaunt bormi?",
-    "invalidCredentials": "E-pochta yoki parol noto‘g‘ri",
-    "emailTaken": "Bu e-pochta allaqachon ro‘yxatdan o‘tgan",
-    "passwordTooShort": "Parol kamida 8 belgidan iborat bo‘lsin"
   },
   "lead": {
     "title": "Narxni bilish",

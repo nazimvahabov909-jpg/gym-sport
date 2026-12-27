@@ -33,7 +33,6 @@ const GROUPS: Record<string, string> = {
   blog: "Блог",
   contacts: "Контакты",
   search: "Поиск",
-  account: "Кабинет",
   errors: "Ошибки",
   faq: "Вопросы и ответы",
   seo: "SEO-шаблоны",

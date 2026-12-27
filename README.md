@@ -105,15 +105,14 @@ npm run messages
 - Admində slug dəyişəndə köhnə ünvan yenisinə 308 ilə yönlənir
   (`src/lib/slug-redirects.ts`)
 - `sitemap.xml` — bütün aktiv səhifələr, dil alternativləri və məhsul şəkilləri
-- `robots.txt` — kabinet, axtarış və admin indekslənmir; AI botları adla açıqdır
+- `robots.txt` — axtarış və admin indekslənmir; AI botları adla açıqdır
 - `llms.txt` — AI axtarışı üçün şirkət, kataloq, brend və sual-cavab xülasəsi
 - JSON-LD: SportingGoodsStore, WebSite, BreadcrumbList, Product, ItemList,
   FAQPage, BlogPosting
 - Admin → **Обзор**-da «SEO и готовность сайта» bloku çatışmayanları göstərir
 - Məhsul, bloq, info və əlaqə səhifələri **statik** render olunur
 
-Ziyarətçiyə aid vəziyyət (səbət sayı, giriş, seçilmişlər) `/api/session`-dan
-client tərəfdə gəlir — məhz buna görə kataloq səhifələri statik qala bilir.
+Saytda müştəri qeydiyyatı və kabinet yoxdur; giriş yalnız admin paneli üçündür.
 
 ---
 

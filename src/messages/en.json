@@ -21,8 +21,7 @@
     "prev": "Previous",
     "next": "Next",
     "skipToContent": "Skip to content",
-    "page": "Page",
-    "continueShopping": "Continue shopping"
+    "page": "Page"
   },
   "nav": {
     "home": "Home",
@@ -30,9 +29,7 @@
     "brands": "Brands",
     "blog": "Blog",
     "contacts": "Contacts",
-    "about": "About us",
-    "account": "Account",
-    "wishlist": "Wishlist"
+    "about": "About us"
   },
   "home": {
     "heroTitle": "Professional gym equipment for clubs and home",
@@ -112,21 +109,6 @@
     "gallery": "Product photos",
     "brand": "Brand",
     "category": "Category"
-  },
-  "account": {
-    "firstName": "First name",
-    "lastName": "Last name",
-    "login": "Sign in",
-    "register": "Create account",
-    "logout": "Sign out",
-    "title": "My account",
-    "profile": "Profile",
-    "password": "Password",
-    "noAccount": "No account yet?",
-    "haveAccount": "Already registered?",
-    "invalidCredentials": "Wrong email or password",
-    "emailTaken": "That email is already registered",
-    "passwordTooShort": "Password must be at least 8 characters"
   },
   "lead": {
     "title": "Request a price",

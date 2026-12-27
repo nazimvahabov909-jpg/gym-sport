@@ -21,8 +21,7 @@
     "prev": "Назад",
     "next": "Вперёд",
     "skipToContent": "Перейти к содержимому",
-    "page": "Страница",
-    "continueShopping": "Продолжить покупки"
+    "page": "Страница"
   },
   "nav": {
     "home": "Главная",
@@ -30,9 +29,7 @@
     "brands": "Бренды",
     "blog": "Блог",
     "contacts": "Контакты",
-    "about": "О нас",
-    "account": "Кабинет",
-    "wishlist": "Избранное"
+    "about": "О нас"
   },
   "home": {
     "heroTitle": "Профессиональные тренажёры для зала и дома",
@@ -112,21 +109,6 @@
     "gallery": "Фотографии товара",
     "brand": "Бренд",
     "category": "Категория"
-  },
-  "account": {
-    "firstName": "Имя",
-    "lastName": "Фамилия",
-    "login": "Войти",
-    "register": "Регистрация",
-    "logout": "Выйти",
-    "title": "Личный кабинет",
-    "profile": "Профиль",
-    "password": "Пароль",
-    "noAccount": "Нет аккаунта?",
-    "haveAccount": "Уже есть аккаунт?",
-    "invalidCredentials": "Неверный e-mail или пароль",
-    "emailTaken": "Этот e-mail уже зарегистрирован",
-    "passwordTooShort": "Пароль должен быть не короче 8 символов"
   },
   "lead": {
     "title": "Узнать цену",

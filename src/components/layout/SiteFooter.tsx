@@ -1,19 +1,23 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
 import { getCategoryTree } from "@/lib/queries/catalog";
 import { db } from "@/lib/db";
+import { buttonClass } from "@/components/ui/Button";
 import { SocialLinks, socialLinks } from "./SocialLinks";
+
+/** Small print: goes in the bottom bar instead of the information column. */
+const LEGAL = ["privacy", "terms"];
 
 async function getFooterPages(locale: Locale) {
   try {
     return await db.pageTranslation.findMany({
       where: { locale, page: { isActive: true } },
       orderBy: { page: { sortOrder: "asc" } },
-      select: { title: true, slug: true },
+      select: { title: true, slug: true, page: { select: { key: true } } },
     });
   } catch {
     return [];
@@ -35,31 +39,83 @@ export async function SiteFooter({
 
   const socials = socialLinks(settings);
 
-  const heading = "font-display text-[15px] font-bold uppercase tracking-[0.04em] text-ink-900";
-  const link =
-    "text-[13px] font-light uppercase tracking-[0.08em] text-ink-700 transition hover:text-brand-600";
+  const info = pages.filter(({ page }) => !LEGAL.includes(page.key));
+  const legal = pages.filter(({ page }) => LEGAL.includes(page.key));
 
-  // Core's footer: white, logo on the left, upper-case column titles and
-  // links, black round social icons under "join our community".
+  const heading = "text-base font-bold text-white";
+  const link =
+    "inline-block py-1.5 text-[15px] leading-snug text-navy-200 transition hover:text-brand-400";
+
+  const contacts = [
+    {
+      Icon: Phone,
+      label: settings.phone,
+      href: `tel:${settings.phone.replace(/[^+\d]/g, "")}`,
+      strong: true,
+    },
+    { Icon: Mail, label: settings.email, href: `mailto:${settings.email}` },
+    { Icon: MapPin, label: settings.address, href: settings.mapUrl },
+    { Icon: Clock, label: settings.workingHours, href: null },
+  ].filter((row) => row.label);
+
+  // Dark, sentence-case and readable. Phones: brand, contacts, then the two
+  // link lists side by side, so the whole footer stays about one screen tall.
   return (
-    <footer className="mt-16 border-t border-ink-100 bg-white">
-      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_1.3fr] lg:gap-8 lg:py-16">
-        <div>
-          <Image
-            src="/media/site/logo.png"
-            alt="United Sport"
-            width={299}
-            height={63}
-            className="h-11 w-auto"
-          />
-          <p className="mt-5 max-w-xs text-sm font-light leading-relaxed text-ink-600">
-            {t("common.tagline")}
-          </p>
+    <footer className="mt-16 bg-navy-900 text-navy-200">
+      <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:py-14 lg:grid-cols-[1.3fr_1fr_1fr_1.35fr] lg:gap-x-10">
+        <div className="col-span-2 md:col-span-1">
+          {/* The logo's navy half needs a light ground. */}
+          <span className="inline-block rounded bg-white px-3 py-2">
+            <Image
+              src="/media/site/logo.png"
+              alt="United Sport"
+              width={299}
+              height={63}
+              className="h-9 w-auto"
+            />
+          </span>
+          <p className="mt-4 max-w-xs text-[15px] leading-relaxed">{t("common.tagline")}</p>
+          <SocialLinks links={socials} variant="footer" className="mt-5" />
+        </div>
+
+        <div className="col-span-2 md:col-span-1 lg:order-last">
+          <h2 className={heading}>{t("footer.contacts")}</h2>
+          <ul className="mt-4 space-y-1">
+            {contacts.map(({ Icon, label, href, strong }) => {
+              const text = `min-w-0 [overflow-wrap:anywhere] ${
+                strong ? "text-lg font-bold text-white" : "text-[15px]"
+              }`;
+              return (
+                <li key={label} className="flex min-h-10 items-center gap-3">
+                  <Icon className="size-5 shrink-0 text-brand-500" strokeWidth={1.75} aria-hidden />
+                  {href ? (
+                    <a
+                      href={href}
+                      {...(href.startsWith("http")
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className={`${text} transition hover:text-brand-400`}
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <span className={text}>{label}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <Link
+            href="/contacts"
+            className={buttonClass("primary", "md", "mt-5 w-full whitespace-normal! text-center sm:w-auto")}
+          >
+            {t("lead.callback")}
+          </Link>
         </div>
 
         <nav aria-label={t("footer.catalogue")}>
           <h2 className={heading}>{t("footer.catalogue")}</h2>
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-3">
             {categories.map((category) => (
               <li key={category.id}>
                 <Link href={`/catalog/${category.slug}`} className={link}>
@@ -77,8 +133,8 @@ export async function SiteFooter({
 
         <nav aria-label={t("footer.info")}>
           <h2 className={heading}>{t("footer.info")}</h2>
-          <ul className="mt-5 space-y-3">
-            {pages.map((page) => (
+          <ul className="mt-3">
+            {info.map((page) => (
               <li key={page.slug}>
                 <Link href={`/info/${page.slug}`} className={link}>
                   {page.title}
@@ -90,57 +146,25 @@ export async function SiteFooter({
                 {t("nav.blog")}
               </Link>
             </li>
-            <li>
-              <Link href="/contacts" className={link}>
-                {t("nav.contacts")}
-              </Link>
-            </li>
           </ul>
         </nav>
-
-        <div>
-          <h2 className={heading}>{t("footer.contacts")}</h2>
-          <ul className="mt-5 space-y-3 text-sm font-light text-ink-700">
-            <li className="flex gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
-              <span>{settings.address}</span>
-            </li>
-            <li className="flex gap-2.5">
-              <Phone className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
-              <a
-                href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}
-                className="transition hover:text-brand-600"
-              >
-                {settings.phone}
-              </a>
-            </li>
-            <li className="flex gap-2.5">
-              <Mail className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
-              <a href={`mailto:${settings.email}`} className="transition hover:text-brand-600">
-                {settings.email}
-              </a>
-            </li>
-          </ul>
-          <p className="mt-3 pl-[1.625rem] text-xs font-light text-ink-500">{settings.workingHours}</p>
-
-          {socials.length ? (
-            <>
-              <h2 className={`${heading} mt-8`}>{t("footer.followUs")}</h2>
-              <SocialLinks links={socials} variant="footer" className="mt-4" />
-            </>
-          ) : null}
-        </div>
       </div>
 
-      <div className="border-t border-ink-100">
-        <div className="container-page flex flex-col items-center justify-center gap-2 py-5 text-center text-xs tracking-wide text-ink-600 sm:flex-row sm:gap-4">
-          <p>
-            ©{new Date().getFullYear()} United Sport. {t("footer.rights")}.
+      {/* Right padding keeps the small print clear of the floating buttons. */}
+      <div className="border-t border-white/10">
+        <div className="container-page flex flex-col gap-3 py-5 text-[13px] text-navy-300 md:flex-row md:items-center md:justify-between">
+          <p className="pr-16 md:pr-0">
+            © {new Date().getFullYear()} United Sport. {t("footer.rights")}.
           </p>
-          <span aria-hidden className="hidden text-ink-300 sm:inline">|</span>
-          <Link href="/contacts" className="transition hover:text-brand-600">
-            {t("nav.contacts")}
-          </Link>
+          <ul className="flex flex-col gap-x-6 gap-y-2 pr-16 sm:flex-row">
+            {legal.map((page) => (
+              <li key={page.slug}>
+                <Link href={`/info/${page.slug}`} className="transition hover:text-brand-400">
+                  {page.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

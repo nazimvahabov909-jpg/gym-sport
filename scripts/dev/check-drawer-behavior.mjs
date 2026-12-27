@@ -11,6 +11,7 @@ await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true
 
 const errs = [];
 page.on("pageerror", (e) => errs.push(String(e)));
+page.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url()}`));
 page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
 
 let bad = 0;

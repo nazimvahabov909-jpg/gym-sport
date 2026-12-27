@@ -19,7 +19,6 @@ import {
   Settings,
   Tags,
   UserCog,
-  Users,
   X,
 } from "lucide-react";
 import { adminLogout } from "@/app/actions/admin-auth";
@@ -30,7 +29,6 @@ const NAV = [
   { href: "/admin/products", label: "Товары", Icon: Package },
   { href: "/admin/categories", label: "Категории", Icon: ListTree },
   { href: "/admin/brands", label: "Бренды", Icon: Tags },
-  { href: "/admin/customers", label: "Клиенты", Icon: Users },
   { href: "/admin/posts", label: "Блог", Icon: Newspaper },
   { href: "/admin/pages", label: "Страницы", Icon: Newspaper },
   { href: "/admin/slides", label: "Слайдер", Icon: ImageIcon },
