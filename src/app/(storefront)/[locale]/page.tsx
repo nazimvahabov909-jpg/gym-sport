@@ -5,7 +5,16 @@ import { BadgeCheck, ChevronRight, Headset, ShieldCheck, Truck, Wrench } from "l
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getSettings } from "@/lib/settings";
-import { alternatesFor, jsonLdScript, openGraph, samePath, websiteJsonLd } from "@/lib/seo";
+import {
+  alternatesFor,
+  faqJsonLd,
+  jsonLdScript,
+  openGraph,
+  samePath,
+  SITE_NAME,
+  websiteJsonLd,
+} from "@/lib/seo";
+import { faqItems } from "@/lib/faq";
 import { formatDate } from "@/lib/format";
 import { db } from "@/lib/db";
 import { buildSafe } from "@/lib/safe-query";
@@ -28,8 +37,8 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const [t, settings] = await Promise.all([getTranslations({ locale }), getSettings()]);
-  const title = `United Sport — ${t("common.tagline")}`;
-  const description = t("home.seoText").slice(0, 300);
+  const title = `${t("seo.homeTitle")} | ${SITE_NAME}`;
+  const description = t("seo.homeDescription");
 
   return {
     title: { absolute: title },
@@ -40,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       locale,
       path: "",
-      images: [settings.ogImage || "/media/slides/slide1.jpg"],
+      images: settings.ogImage ? [settings.ogImage] : undefined,
     }),
   };
 }
@@ -91,9 +100,16 @@ export default async function HomePage({ params }: Props) {
     { Icon: Headset, title: t("home.benefits.support.title"), text: t("home.benefits.support.text") },
   ];
 
+  const faq = faqItems(t);
+
+  // The label agrees in number with the figure, which admin may type by hand.
+  const brandsValue = settings.statsBrands || String(brands.length);
   const stats = [
     { value: settings.statsModels || `${productCount}+`, label: t("home.stats.models") },
-    { value: settings.statsBrands || String(brands.length), label: t("home.stats.brands") },
+    {
+      value: brandsValue,
+      label: t("home.stats.brands", { count: parseInt(brandsValue, 10) || brands.length }),
+    },
     { value: settings.statsYears || "10+", label: t("home.stats.years") },
   ];
 
@@ -381,12 +397,34 @@ export default async function HomePage({ params }: Props) {
           <p className="mt-4 text-sm font-light leading-relaxed text-ink-600 md:text-[15px]">
             {t("home.seoText")}
           </p>
+
+          <h2 className="h-display mt-12 text-lg md:text-xl">{t("faq.title")}</h2>
+          <div className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
+            {faq.map((item) => (
+              <details key={item.question} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-ink-900 transition hover:text-brand-600 md:text-[15px] [&::-webkit-details-marker]:hidden">
+                  <h3>{item.question}</h3>
+                  <ChevronRight
+                    className="size-4 shrink-0 text-brand-600 transition group-open:rotate-90"
+                    aria-hidden
+                  />
+                </summary>
+                <p className="pb-5 pr-8 text-sm font-light leading-relaxed text-ink-600 md:text-[15px]">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(websiteJsonLd(locale)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd(faq)) }}
       />
     </>
   );

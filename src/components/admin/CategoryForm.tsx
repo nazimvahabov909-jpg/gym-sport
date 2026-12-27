@@ -9,6 +9,7 @@ import { LOCALE_LABELS } from "@/lib/admin/labels";
 import { buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/admin/ui";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/admin/fields";
+import { SeoFields } from "@/components/admin/SeoFields";
 import { LocaleTabs } from "@/components/admin/LocaleTabs";
 import { SingleImageField } from "@/components/admin/ImageUploader";
 
@@ -103,20 +104,16 @@ export function CategoryForm({
                       onChange={(e) => patchTranslation(locale, { description: e.target.value })}
                     />
                   </Field>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="SEO title">
-                      <Input
-                        value={t.metaTitle}
-                        onChange={(e) => patchTranslation(locale, { metaTitle: e.target.value })}
-                      />
-                    </Field>
-                    <Field label="SEO description">
-                      <Input
-                        value={t.metaDescription}
-                        onChange={(e) => patchTranslation(locale, { metaDescription: e.target.value })}
-                      />
-                    </Field>
-                  </div>
+                  <SeoFields
+                    locale={locale}
+                    section="catalog"
+                    slug={t.slug}
+                    name={t.name}
+                    text={t.description}
+                    metaTitle={t.metaTitle}
+                    metaDescription={t.metaDescription}
+                    onChange={(next) => patchTranslation(locale, next)}
+                  />
                 </div>
               );
             }}

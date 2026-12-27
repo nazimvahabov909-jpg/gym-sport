@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { alternatesFor, openGraph, samePath } from "@/lib/seo";
+import { alternatesFor, listing, openGraph, samePath } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CatalogView, type CatalogSearchParams } from "@/components/catalog/CatalogView";
 
@@ -10,14 +10,18 @@ type Props = {
   searchParams: Promise<CatalogSearchParams>;
 };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const [{ locale }, sp] = await Promise.all([params, searchParams]);
   const t = await getTranslations({ locale });
+  const { page, query, robots } = listing(sp);
+  const title = `${t("seo.catalogTitle")}${page > 1 ? ` — ${t("common.page")} ${page}` : ""}`;
+  const description = t("seo.catalogDescription");
   return {
-    title: t("catalog.title"),
-    description: t("home.seoText").slice(0, 300),
-    alternates: alternatesFor(locale, samePath("/catalog")),
-    openGraph: openGraph({ title: t("catalog.title"), locale, path: "/catalog" }),
+    title,
+    description,
+    robots,
+    alternates: alternatesFor(locale, samePath(`/catalog${query}`)),
+    openGraph: openGraph({ title, description, locale, path: `/catalog${query}` }),
   };
 }
 

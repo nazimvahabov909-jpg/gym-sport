@@ -28,7 +28,11 @@ export async function SiteHeader({
   // Nothing here touches cookies: the header must stay cacheable so the pages
   // that embed it can be statically rendered. Visitor state arrives from
   // <SessionProvider> on the client.
-  const [t, categories] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
+  const [t, tree] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
+  // "Показывать в меню" in admin.
+  const categories = tree
+    .filter((c) => c.showInMenu)
+    .map((c) => ({ ...c, children: c.children.filter((child) => child.showInMenu) }));
 
   const socials = socialLinks(settings);
 

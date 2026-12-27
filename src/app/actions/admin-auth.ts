@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { allow, allowVisitor } from "@/lib/rate-limit";
 import { endAdminSession, startAdminSession, verifyPassword } from "@/lib/auth";
 
 const schema = z.object({
@@ -9,11 +10,19 @@ const schema = z.object({
   password: z.string().min(1).max(200),
 });
 
-export type AdminLoginResult = { ok: true } | { ok: false; error: "credentials" | "failed" };
+export type AdminLoginResult = { ok: true } | { ok: false; error: "credentials" | "limited" | "failed" };
 
 export async function adminLogin(input: z.input<typeof schema>): Promise<AdminLoginResult> {
   const parsed = schema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "credentials" };
+
+  // Per visitor, plus a wider cap per account for guesses from many addresses.
+  if (
+    !(await allowVisitor("admin-login", 10, 15 * 60)) ||
+    !allow(`admin-login:${parsed.data.email}`, 50, 15 * 60)
+  ) {
+    return { ok: false, error: "limited" };
+  }
 
   try {
     const admin = await db.adminUser.findUnique({ where: { email: parsed.data.email } });

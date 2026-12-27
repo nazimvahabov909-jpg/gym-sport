@@ -63,7 +63,7 @@
     },
     "stats": {
       "models": "katalogdagi model",
-      "brands": "rasmiy brend",
+      "brands": "{count, plural, other {rasmiy brend}}",
       "years": "yil bozorda"
     },
     "talkToUs": "Jihozlarni tanlash",
@@ -109,7 +109,9 @@
     "noDescription": "Tavsif tez orada qo‘shiladi. Bizga qo‘ng‘iroq qiling — model haqida batafsil aytamiz.",
     "specs": "Xususiyatlari",
     "related": "O‘xshash mahsulotlar",
-    "gallery": "Mahsulot rasmlari"
+    "gallery": "Mahsulot rasmlari",
+    "brand": "Brend",
+    "category": "Kategoriya"
   },
   "account": {
     "firstName": "Ism",
@@ -158,11 +160,46 @@
   "contacts": {
     "title": "Kontaktlar",
     "writeUs": "Bizga yozing",
-    "workingHours": "Ish vaqti"
+    "workingHours": "Ish vaqti",
+    "openMap": "Xaritada ochish"
   },
   "errors": {
     "notFoundTitle": "Sahifa topilmadi",
     "notFoundText": "Balki mahsulot sotuvdan olingan yoki manzil noto‘g‘ri kiritilgan.",
-    "goHome": "Bosh sahifaga"
+    "goHome": "Bosh sahifaga",
+    "serverTitle": "Sahifani ochib bo‘lmadi",
+    "serverText": "Bir daqiqadan so‘ng qayta urinib ko‘ring yoki bizga qo‘ng‘iroq qiling.",
+    "retry": "Qayta urinish"
+  },
+  "seo": {
+    "homeTitle": "Toshkentda trenajyorlar va fitnes jihozlari",
+    "homeDescription": "Fitnes-klublar va uy uchun kardio va kuch trenajyorlari, erkin yuklar, aksessuarlar. O‘zbekiston bo‘ylab yetkazib berish, montaj, kafolat va servis.",
+    "catalogTitle": "Trenajyorlar va fitnes jihozlari katalogi",
+    "catalogDescription": "United Sport katalogi: kardio va kuch trenajyorlari, skameykalar, ustunlar va aksessuarlar. Narx so‘rov bo‘yicha, Toshkent va butun O‘zbekiston bo‘ylab yetkazib berish.",
+    "categoryTitle": "{name} — Toshkentda",
+    "categoryDescription": "{name}: United Sport katalogida {count, plural, other {# ta model}}. Toshkent va O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
+    "productTitle": "{name} — {category}",
+    "productDescription": "{name} Toshkentda, «{category}» bo‘limi. Joriy narxni menejerdan bilib oling. O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
+    "brandTitle": "{name} O‘zbekistonda — katalog",
+    "brandDescription": "{name} jihozlari United Sport’da, Toshkent: model tanlash, narx so‘rov bo‘yicha, O‘zbekiston bo‘ylab yetkazib berish, montaj va servis.",
+    "brandsTitle": "Fitnes jihozlari brendlari",
+    "blogTitle": "Trenajyorlar va zal ochish haqida maqolalar",
+    "blogDescription": "Trenajyorni qanday tanlash, fitnes-klub ochish uchun nima kerak va jihozlarga qanday qarash — United Sport mutaxassislari maslahatlari.",
+    "contactsTitle": "Toshkentdagi kontaktlar: telefon va manzil"
+  },
+  "faq": {
+    "title": "Ko‘p so‘raladigan savollar",
+    "q1": "Trenajyorlarni O‘zbekiston bo‘ylab yetkazib berasizmi?",
+    "a1": "Ha. Toshkent va O‘zbekistonning barcha hududlariga yetkazib beramiz. Yirik jihozlarni zalga kiritib, joyida yig‘ib beramiz.",
+    "q2": "Buyurtmani qancha kutish kerak?",
+    "a2": "Mavjud mahsulotlarni 1–3 ish kunida yetkazib beramiz. Buyurtma asosidagi jihozlar muddatini menejer aniqlaydi.",
+    "q3": "Trenajyor narxini qanday bilish mumkin?",
+    "a3": "Mahsulot sahifasidagi narx so‘rash tugmasini bosing yoki bizga qo‘ng‘iroq qiling — menejer joriy narx va komplektatsiyani aytadi.",
+    "q4": "Kafolat va servis bormi?",
+    "a4": "Barcha jihozlarga ishlab chiqaruvchining rasmiy kafolati amal qiladi, muddati kafolat talonida ko‘rsatiladi. Diagnostika, ta’mirlash va ehtiyot qismlarni o‘z servis xizmatimiz ta’minlaydi.",
+    "q5": "Zalni to‘liq jihozlab bera olasizmi?",
+    "a5": "Ha. Zalni loyihalaymiz, kardio va kuch jihozlarini tanlaymiz, yetkazib beramiz, yig‘amiz va xizmat ko‘rsatamiz. Fitnes-klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz.",
+    "q6": "Qanday to‘lash mumkin?",
+    "a6": "Qabul qilishda naqd pul yoki karta orqali, yuridik shaxslar esa bank o‘tkazmasi orqali."
   }
 }

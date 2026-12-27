@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BadgeCheck, PackageCheck, PackageX, Truck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -7,6 +7,7 @@ import { locales, type Locale } from "@/i18n/routing";
 import { db } from "@/lib/db";
 import { staticParamsSafe } from "@/lib/safe-query";
 import { getSettings } from "@/lib/settings";
+import { movedTo } from "@/lib/slug-redirects";
 import { formatMoney, toNumber } from "@/lib/format";
 import {
   getCategoryPath,
@@ -17,9 +18,11 @@ import {
 import {
   absolute,
   alternatesFor,
-  breadcrumbJsonLd,
+  clip,
+  customTitle,
   jsonLdScript,
   openGraph,
+  pageTitle,
   productJsonLd,
 } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -35,12 +38,40 @@ export async function generateStaticParams() {
   return staticParamsSafe(async () => {
     // Pre-render the most visited slice; the rest renders on demand.
     const rows = await db.productTranslation.findMany({
-      where: { product: { isActive: true } },
+      where: { locale: { in: [...locales] }, product: { isActive: true } },
       select: { locale: true, slug: true },
       take: 400,
     });
-    return rows.filter((r) => (locales as readonly string[]).includes(r.locale));
+    return rows;
   });
+}
+
+/**
+ * The catalogue came without descriptions; until one is written in admin, a
+ * sentence built from the product's own data stands in for it.
+ */
+async function describe(
+  locale: Locale,
+  translation: NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>,
+) {
+  const primary = translation.product.categories[0]?.categoryId;
+  const [t, path] = await Promise.all([
+    getTranslations({ locale }),
+    primary ? getCategoryPath(locale, primary) : Promise.resolve([]),
+  ]);
+  const category = path.at(-1)?.name ?? t("catalog.title");
+  // Several models share one name ("FERRO FLAT BENCH"); the SKU tells them apart.
+  const { sku } = translation.product;
+  const name =
+    sku && !translation.name.toLowerCase().includes(sku.toLowerCase())
+      ? `${translation.name} (${sku})`
+      : translation.name;
+  return {
+    path,
+    category,
+    title: t("seo.productTitle", { name, category }),
+    text: t("seo.productDescription", { name, category }),
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -48,19 +79,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const translation = await getProductBySlug(locale, slug);
   if (!translation) return {};
 
-  const slugs = await getProductSlugsByLocale(translation.productId);
+  const [slugs, generated] = await Promise.all([
+    getProductSlugsByLocale(translation.productId),
+    describe(locale, translation),
+  ]);
+  const custom = customTitle(translation.metaTitle, translation.name);
+  const description = clip(
+    translation.metaDescription || translation.shortDescription || translation.description || generated.text,
+  );
   const images = translation.product.images.map((i) => i.url);
 
   return {
-    title: translation.name,
-    description:
-      translation.metaDescription ??
-      translation.shortDescription ??
-      `${translation.name}${translation.product.sku ? ` — ${translation.product.sku}` : ""}`,
+    title: pageTitle(custom, generated.title),
+    description,
     alternates: alternatesFor(locale, (l) => (slugs[l] ? `/product/${slugs[l]}` : null)),
     openGraph: openGraph({
-      title: translation.name,
-      description: translation.metaDescription,
+      title: custom ?? generated.title,
+      description,
       locale,
       path: `/product/${slug}`,
       images: images.length ? images.slice(0, 3) : undefined,
@@ -73,15 +108,19 @@ export default async function ProductPage({ params }: Props) {
   setRequestLocale(locale);
 
   const translation = await getProductBySlug(locale, slug);
-  if (!translation) notFound();
+  if (!translation) {
+    const moved = await movedTo("product", locale, slug);
+    if (moved) permanentRedirect(moved);
+    notFound();
+  }
 
   const product = translation.product;
   const categoryIds = product.categories.map((c) => c.categoryId);
 
-  const [t, settings, path, related] = await Promise.all([
+  const [t, settings, { path, category, text }, related] = await Promise.all([
     getTranslations(),
     getSettings(),
-    categoryIds.length ? getCategoryPath(locale, categoryIds[0]) : Promise.resolve([]),
+    describe(locale, translation),
     getRelatedProducts(locale, product.id, categoryIds, 8),
   ]);
 
@@ -257,7 +296,7 @@ export default async function ProductPage({ params }: Props) {
               dangerouslySetInnerHTML={{ __html: translation.description }}
             />
           ) : (
-            <p className="mt-4 text-sm leading-relaxed text-ink-500">{t("product.noDescription")}</p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-600">{text}</p>
           )}
         </div>
 
@@ -289,30 +328,21 @@ export default async function ProductPage({ params }: Props) {
           __html: jsonLdScript(
             productJsonLd({
               name: translation.name,
-              description: translation.metaDescription ?? translation.shortDescription,
+              description: clip(
+                translation.description || translation.shortDescription || translation.metaDescription || text,
+                5000,
+              ),
               sku: product.sku,
               brand: product.brand?.name ?? null,
+              category: path.length ? category : null,
               images: product.images.map((i) => i.url),
               url,
               price,
               priceOnRequest,
-              inStock,
+              stockStatus: product.stockStatus,
               currency: settings.currency,
               specs: product.specs.map((spec) => ({ name: spec.name, value: spec.value })),
             }),
-          ),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLdScript(
-            breadcrumbJsonLd([
-              { name: t("nav.home"), url: absolute(`/${locale}`) },
-              { name: t("catalog.title"), url: absolute(`/${locale}/catalog`) },
-              ...path.map((step) => ({ name: step.name, url: absolute(`/${locale}/catalog/${step.slug}`) })),
-              { name: translation.name, url },
-            ]),
           ),
         }}
       />

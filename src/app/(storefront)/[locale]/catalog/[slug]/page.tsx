@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales, type Locale } from "@/i18n/routing";
 import { db } from "@/lib/db";
@@ -11,7 +11,8 @@ import {
   getCategorySlugsByLocale,
   getCategoryTree,
 } from "@/lib/queries/catalog";
-import { absolute, alternatesFor, breadcrumbJsonLd, jsonLdScript, openGraph } from "@/lib/seo";
+import { alternatesFor, clip, customTitle, listing, openGraph, pageTitle } from "@/lib/seo";
+import { movedTo } from "@/lib/slug-redirects";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CatalogView, type CatalogSearchParams } from "@/components/catalog/CatalogView";
 
@@ -30,23 +31,47 @@ export async function generateStaticParams() {
   });
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
+/** This category's node in the tree: its subcategories and the size of its branch. */
+async function findNode(locale: Locale, id: number) {
+  const stack = [...(await getCategoryTree(locale))];
+  while (stack.length) {
+    const node = stack.pop()!;
+    if (node.id === id) return node;
+    stack.push(...node.children);
+  }
+  return null;
+}
+
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const [{ locale, slug }, sp] = await Promise.all([params, searchParams]);
   const translation = await getCategoryBySlug(locale, slug);
   if (!translation) return {};
 
-  const slugs = await getCategorySlugsByLocale(translation.categoryId);
-  const title = translation.metaTitle ?? translation.name;
+  const [slugs, node, t] = await Promise.all([
+    getCategorySlugsByLocale(translation.categoryId),
+    findNode(locale, translation.categoryId),
+    getTranslations({ locale }),
+  ]);
+  const { page, query, robots } = listing(sp);
+  const suffix = page > 1 ? ` — ${t("common.page")} ${page}` : "";
+  const custom = customTitle(translation.metaTitle, translation.name);
+  const title = `${custom ?? t("seo.categoryTitle", { name: translation.name })}${suffix}`;
+  const description = clip(
+    translation.metaDescription ||
+      translation.description ||
+      t("seo.categoryDescription", { name: translation.name, count: node?.productCount ?? 0 }),
+  );
 
   return {
-    title: translation.name,
-    description: translation.metaDescription ?? undefined,
-    alternates: alternatesFor(locale, (l) => (slugs[l] ? `/catalog/${slugs[l]}` : null)),
+    title: pageTitle(custom && title, title),
+    description,
+    robots,
+    alternates: alternatesFor(locale, (l) => (slugs[l] ? `/catalog/${slugs[l]}${query}` : null)),
     openGraph: openGraph({
       title,
-      description: translation.metaDescription,
+      description,
       locale,
-      path: `/catalog/${slug}`,
+      path: `/catalog/${slug}${query}`,
       images: translation.category.image ? [translation.category.image] : undefined,
     }),
   };
@@ -57,25 +82,18 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   const translation = await getCategoryBySlug(locale, slug);
-  if (!translation) notFound();
+  if (!translation) {
+    const moved = await movedTo("catalog", locale, slug);
+    if (moved) permanentRedirect(moved);
+    notFound();
+  }
 
-  const [t, path, branchIds, tree] = await Promise.all([
+  const [t, path, branchIds, node] = await Promise.all([
     getTranslations(),
     getCategoryPath(locale, translation.categoryId),
     getCategoryBranchIds(translation.categoryId),
-    getCategoryTree(locale),
+    findNode(locale, translation.categoryId),
   ]);
-
-  const findNode = (id: number) => {
-    const stack = [...tree];
-    while (stack.length) {
-      const node = stack.pop()!;
-      if (node.id === id) return node;
-      stack.push(...node.children);
-    }
-    return null;
-  };
-  const node = findNode(translation.categoryId);
 
   const crumbs = [
     { name: t("catalog.title"), href: "/catalog" },
@@ -88,11 +106,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
       <header className="mb-6">
         <h1 className="text-2xl h-display md:text-4xl">{translation.name}</h1>
-        {translation.description ? (
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
-            {translation.description}
-          </p>
-        ) : null}
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
+          {translation.description ||
+            t("seo.categoryDescription", { name: translation.name, count: node?.productCount ?? 0 })}
+        </p>
       </header>
 
       <CatalogView
@@ -101,22 +118,6 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         categoryIds={branchIds}
         subcategories={node?.children}
         basePath={`/catalog/${slug}`}
-      />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLdScript(
-            breadcrumbJsonLd([
-              { name: t("nav.home"), url: absolute(`/${locale}`) },
-              { name: t("catalog.title"), url: absolute(`/${locale}/catalog`) },
-              ...path.map((step) => ({
-                name: step.name,
-                url: absolute(`/${locale}/catalog/${step.slug}`),
-              })),
-            ]),
-          ),
-        }}
       />
     </div>
   );

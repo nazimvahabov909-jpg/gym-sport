@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/format";
+import { locales } from "@/i18n/routing";
 import { getSettings } from "@/lib/settings";
 import { EmptyState, PageHeader, StatusBadge, Table } from "@/components/admin/ui";
 import { STOCK_STATUS_LABELS } from "@/lib/admin/labels";
@@ -24,9 +25,13 @@ export default async function AdminProductsPage({
   const page = Math.max(1, Number(sp.page ?? "1") || 1);
   const categoryId = Number(sp.category) || undefined;
 
+  const noDescription = { OR: [{ description: null }, { description: "" }] };
   const where: Prisma.ProductWhereInput = {
     ...(sp.state === "hidden" ? { isActive: false } : {}),
     ...(sp.state === "active" ? { isActive: true } : {}),
+    ...(sp.state === "nodesc" ? { translations: { some: { locale: { in: [...locales] }, ...noDescription } } } : {}),
+    ...(sp.state === "nospecs" ? { specs: { none: {} } } : {}),
+    ...(sp.state === "nophoto" ? { images: { none: {} } } : {}),
     ...(categoryId ? { categories: { some: { categoryId } } } : {}),
     ...(query
       ? {
@@ -114,6 +119,9 @@ export default async function AdminProductsPage({
           <option value="">Все</option>
           <option value="active">Активные</option>
           <option value="hidden">Скрытые</option>
+          <option value="nodesc">Без описания</option>
+          <option value="nospecs">Без характеристик</option>
+          <option value="nophoto">Без фото</option>
         </select>
         <button type="submit" className="h-9 rounded-lg bg-ink-900 px-4 text-sm font-semibold text-white">
           Найти

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { formatDateTime } from "@/lib/format";
+import { SiteHealth } from "@/components/admin/SiteHealth";
 import { Card, EmptyState, PageHeader, Stat, StatusBadge } from "@/components/admin/ui";
 import { LEAD_STATUS_LABELS, LEAD_TYPE_LABELS } from "@/lib/admin/labels";
 
@@ -36,7 +37,8 @@ export default async function AdminDashboard() {
         <Stat label="Брендов" value={brands} href="/admin/brands" />
       </div>
 
-      <section className="mt-8 max-w-3xl">
+      <div className="mt-8 grid items-start gap-8 xl:grid-cols-2">
+      <section>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
             Последние заявки
@@ -66,6 +68,9 @@ export default async function AdminDashboard() {
           </Card>
         )}
       </section>
+
+      <SiteHealth />
+      </div>
     </>
   );
 }

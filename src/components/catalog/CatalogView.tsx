@@ -1,7 +1,9 @@
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PackageSearch } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { absolute, itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import {
   getBrandFacets,
@@ -64,6 +66,9 @@ export async function CatalogView({
     }),
     getBrandFacets({ categoryIds, query, locale }),
   ]);
+
+  // Past the last page there is nothing to list; a 200 would be a soft 404.
+  if (page > result.pageCount) notFound();
 
   return (
     <>
@@ -133,6 +138,20 @@ export async function CatalogView({
           brand: brandSlugs,
         }}
       />
+
+      {result.products.length && !query ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLdScript(
+              itemListJsonLd(
+                result.products.map((p) => ({ name: p.name, url: absolute(`/${locale}/product/${p.slug}`) })),
+                (result.page - 1) * result.perPage,
+              ),
+            ),
+          }}
+        />
+      ) : null}
     </>
   );
 }

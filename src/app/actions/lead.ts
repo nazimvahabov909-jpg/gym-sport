@@ -4,6 +4,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { locales } from "@/i18n/routing";
 import { isValidPhone } from "@/lib/format";
+import { allowVisitor } from "@/lib/rate-limit";
 
 const schema = z.object({
   type: z.enum(["CALLBACK", "PRICE_REQUEST", "CONTACT"]).default("CALLBACK"),
@@ -14,7 +15,7 @@ const schema = z.object({
   productId: z.number().int().positive().optional(),
   locale: z.enum(locales).default("ru"),
   /** Honeypot — real people never fill a hidden field. */
-  website: z.string().max(0).optional().or(z.literal("")),
+  website: z.string().max(500).optional(),
 });
 
 export type LeadInput = z.input<typeof schema>;
@@ -26,6 +27,9 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
 
   const { website, ...data } = parsed.data;
   if (website) return { ok: true }; // silently drop bots
+
+  // Generous: mobile operators put many real visitors behind one address.
+  if (!(await allowVisitor("lead", 15, 10 * 60))) return { ok: false, error: "failed" };
 
   try {
     await db.lead.create({
@@ -40,7 +44,9 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
       },
     });
     return { ok: true };
-  } catch {
+  } catch (error) {
+    // A lost enquiry is a lost customer: leave a trace.
+    console.error("[lead]", error);
     return { ok: false, error: "failed" };
   }
 }

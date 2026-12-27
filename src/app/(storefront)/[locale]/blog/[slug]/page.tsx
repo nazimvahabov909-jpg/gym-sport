@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { locales, type Locale } from "@/i18n/routing";
+import { htmlLang, locales, type Locale } from "@/i18n/routing";
 import { db } from "@/lib/db";
 import { staticParamsSafe } from "@/lib/safe-query";
 import { getPostBySlug, getPostSlugsByLocale } from "@/lib/queries/content";
-import { absolute, alternatesFor, jsonLdScript, openGraph } from "@/lib/seo";
+import {
+  absolute,
+  alternatesFor,
+  clip,
+  customTitle,
+  jsonLdScript,
+  openGraph,
+  organizationId,
+  pageTitle,
+  SITE_NAME,
+} from "@/lib/seo";
+import { movedTo } from "@/lib/slug-redirects";
 import { formatDate } from "@/lib/format";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
@@ -16,7 +27,7 @@ type Props = { params: Promise<{ locale: Locale; slug: string }> };
 export async function generateStaticParams() {
   return staticParamsSafe(async () => {
     const rows = await db.postTranslation.findMany({
-      where: { post: { isActive: true } },
+      where: { post: { isActive: true, publishedAt: { lte: new Date() } } },
       select: { locale: true, slug: true },
     });
     return rows.filter((r) => (locales as readonly string[]).includes(r.locale));
@@ -28,19 +39,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostBySlug(locale, slug);
   if (!post) return {};
   const slugs = await getPostSlugsByLocale(post.postId);
+  const custom = customTitle(post.metaTitle, post.title);
+  const description = clip(post.metaDescription || post.excerpt || post.content);
 
   return {
-    title: post.title,
-    description: post.metaDescription ?? post.excerpt ?? undefined,
+    title: pageTitle(custom, post.title),
+    description,
     alternates: alternatesFor(locale, (l) => (slugs[l] ? `/blog/${slugs[l]}` : null)),
-    openGraph: openGraph({
-      title: post.title,
-      description: post.excerpt,
-      locale,
-      path: `/blog/${slug}`,
-      images: post.post.image ? [post.post.image] : undefined,
+    openGraph: {
+      ...openGraph({
+        title: custom ?? post.title,
+        description,
+        locale,
+        path: `/blog/${slug}`,
+        images: post.post.image ? [post.post.image] : undefined,
+      }),
       type: "article",
-    }),
+      publishedTime: post.post.publishedAt.toISOString(),
+      modifiedTime: post.post.updatedAt.toISOString(),
+    },
   };
 }
 
@@ -49,7 +66,11 @@ export default async function BlogPostPage({ params }: Props) {
   setRequestLocale(locale);
 
   const post = await getPostBySlug(locale, slug);
-  if (!post) notFound();
+  if (!post) {
+    const moved = await movedTo("blog", locale, slug);
+    if (moved) permanentRedirect(moved);
+    notFound();
+  }
 
   const t = await getTranslations();
 
@@ -104,7 +125,14 @@ export default async function BlogPostPage({ params }: Props) {
             dateModified: post.post.updatedAt.toISOString(),
             image: post.post.image ? absolute(post.post.image) : undefined,
             mainEntityOfPage: absolute(`/${locale}/blog/${slug}`),
-            publisher: { "@type": "Organization", name: "United Sport" },
+            inLanguage: htmlLang[locale],
+            author: { "@type": "Organization", "@id": organizationId(), name: SITE_NAME, url: absolute("/") },
+            publisher: {
+              "@type": "Organization",
+              "@id": organizationId(),
+              name: SITE_NAME,
+              logo: { "@type": "ImageObject", url: absolute("/media/site/logo.png") },
+            },
           }),
         }}
       />

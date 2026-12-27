@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { htmlLang, routing, type Locale } from "@/i18n/routing";
-import { getSettings } from "@/lib/settings";
+import { getLocalSettings, getSettings } from "@/lib/settings";
 import { getBrands } from "@/lib/queries/catalog";
-import { jsonLdScript, organizationJsonLd, siteUrl } from "@/lib/seo";
+import { INDEXABLE, jsonLdScript, organizationJsonLd, SITE_NAME, siteUrl } from "@/lib/seo";
 import { SessionProvider } from "@/components/layout/SessionProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -29,16 +29,23 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe = hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
+  const [t, settings] = await Promise.all([getTranslations({ locale: safe }), getSettings()]);
+  const bing = settings.bingVerification;
   return {
     metadataBase: new URL(siteUrl()),
     title: {
-      default: "United Sport — оборудование для фитнес-клубов и дома",
-      template: "%s | United Sport",
+      default: `${t("seo.homeTitle")} | ${SITE_NAME}`,
+      template: `%s | ${SITE_NAME}`,
     },
-    applicationName: "United Sport",
-    icons: { icon: "/favicon.ico", apple: "/media/site/logo.png" },
-    robots: { index: true, follow: true },
-    openGraph: { siteName: "United Sport", locale: htmlLang[safe].replace("-", "_") },
+    applicationName: SITE_NAME,
+    icons: { icon: "/favicon.ico", apple: "/media/site/apple-touch-icon.png" },
+    robots: INDEXABLE,
+    openGraph: { siteName: SITE_NAME, locale: htmlLang[safe].replace("-", "_") },
+    verification: {
+      google: settings.googleVerification ?? undefined,
+      yandex: settings.yandexVerification ?? undefined,
+      other: bing ? { "msvalidate.01": bing } : undefined,
+    },
     formatDetection: { telephone: true },
   };
 }
@@ -64,7 +71,12 @@ export default async function StorefrontLayout({
     });
   }
 
-  const [settings, t, brands] = await Promise.all([getSettings(), getTranslations(), getBrands()]);
+  const [settings, t, brands, messages] = await Promise.all([
+    getLocalSettings(locale),
+    getTranslations(),
+    getBrands(),
+    getMessages(),
+  ]);
 
   return (
     <html lang={htmlLang[locale as Locale]}>
@@ -76,7 +88,9 @@ export default async function StorefrontLayout({
         suppressHydrationWarning
         className="flex min-h-dvh flex-col bg-white text-ink-900 antialiased"
       >
-        <NextIntlClientProvider>
+        {/* Client components get their labels as props; only error.tsx reads
+            messages itself, so the rest stays out of every page's HTML. */}
+        <NextIntlClientProvider messages={{ errors: messages.errors }}>
           <SessionProvider>
           <a
             href="#main"
@@ -93,7 +107,9 @@ export default async function StorefrontLayout({
         </NextIntlClientProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd(settings, brands.map((b) => b.name))) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(
+              organizationJsonLd(settings, brands.map((b) => b.name), t("seo.homeDescription")),
+            ) }}
         />
       </body>
     </html>

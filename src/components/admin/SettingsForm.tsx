@@ -35,20 +35,87 @@ export function SettingsForm({ initial }: { initial: SettingsInput }) {
           <Field label="E-mail *">
             <Input type="email" value={value.email} onChange={(e) => patch({ email: e.target.value })} />
           </Field>
-          <Field label="Часы работы">
-            <Input
-              value={value.workingHours}
-              onChange={(e) => patch({ workingHours: e.target.value })}
-            />
-          </Field>
-          <Field label="Адрес" className="sm:col-span-2">
-            <Input value={value.address} onChange={(e) => patch({ address: e.target.value })} />
-          </Field>
           <Field label="Валюта *" hint="Трёхбуквенный код: UZS, USD, AZN…">
             <Input
               value={value.currency}
               maxLength={3}
               onChange={(e) => patch({ currency: e.target.value.toUpperCase() })}
+            />
+          </Field>
+        </div>
+      </Card>
+
+      <Card className="p-5">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
+          Адрес и часы работы
+        </h2>
+        <p className="mt-1 text-xs text-ink-400">
+          Показываются на сайте и передаются в Google, Яндекс и ИИ-поиск
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Field label="Адрес (RU)" hint="Улица, дом, ориентир — именно по адресу находят в Google и Яндексе" className="sm:col-span-2">
+            <Input
+              value={value.address ?? ""}
+              onChange={(e) => patch({ address: e.target.value })}
+            />
+          </Field>
+          <Field label="Адрес (UZ)" hint="Пусто — показывается русский">
+            <Input
+              value={value.addressUz ?? ""}
+              onChange={(e) => patch({ addressUz: e.target.value })}
+            />
+          </Field>
+          <Field label="Адрес (EN)" hint="Пусто — показывается русский">
+            <Input
+              value={value.addressEn ?? ""}
+              onChange={(e) => patch({ addressEn: e.target.value })}
+            />
+          </Field>
+          <Field label="Часы работы" hint="В виде «Пн–Сб 09:00 – 18:00» — тогда их прочитают и поисковики">
+            <Input
+              value={value.workingHours ?? ""}
+              placeholder="Пн–Сб 09:00 – 18:00"
+              onChange={(e) => patch({ workingHours: e.target.value })}
+            />
+          </Field>
+          <Field label="Город *" hint="Для поисковых систем, латиницей">
+            <Input
+              value={value.city ?? ""}
+              placeholder="Tashkent"
+              onChange={(e) => patch({ city: e.target.value })}
+            />
+          </Field>
+          <Field label="Часы работы (UZ)" hint="Пусто — дни переводятся сами">
+            <Input
+              value={value.workingHoursUz ?? ""}
+              onChange={(e) => patch({ workingHoursUz: e.target.value })}
+            />
+          </Field>
+          <Field label="Часы работы (EN)" hint="Пусто — дни переводятся сами">
+            <Input
+              value={value.workingHoursEn ?? ""}
+              onChange={(e) => patch({ workingHoursEn: e.target.value })}
+            />
+          </Field>
+          <Field label="Широта" hint="Правый клик по точке в Google Картах">
+            <Input
+              value={value.latitude ?? ""}
+              placeholder="41.311081"
+              onChange={(e) => patch({ latitude: e.target.value })}
+            />
+          </Field>
+          <Field label="Долгота">
+            <Input
+              value={value.longitude ?? ""}
+              placeholder="69.240562"
+              onChange={(e) => patch({ longitude: e.target.value })}
+            />
+          </Field>
+          <Field label="Ссылка на карту" hint="Адрес на странице контактов станет ссылкой" className="sm:col-span-2">
+            <Input
+              value={value.mapUrl ?? ""}
+              placeholder="https://maps.app.goo.gl/…"
+              onChange={(e) => patch({ mapUrl: e.target.value })}
             />
           </Field>
         </div>
@@ -102,6 +169,35 @@ export function SettingsForm({ initial }: { initial: SettingsInput }) {
               value={value.whatsapp ?? ""}
               placeholder="+998 90 123 45 67"
               onChange={(e) => patch({ whatsapp: e.target.value })}
+            />
+          </Field>
+        </div>
+      </Card>
+
+      <Card className="p-5">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
+          Поисковые системы
+        </h2>
+        <p className="mt-1 text-xs text-ink-400">
+          Код подтверждения сайта: вставьте весь мета-тег или только его значение
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Field label="Google Search Console">
+            <Input
+              value={value.googleVerification ?? ""}
+              onChange={(e) => patch({ googleVerification: e.target.value })}
+            />
+          </Field>
+          <Field label="Яндекс Вебмастер">
+            <Input
+              value={value.yandexVerification ?? ""}
+              onChange={(e) => patch({ yandexVerification: e.target.value })}
+            />
+          </Field>
+          <Field label="Bing Webmaster Tools" hint="Поиск Bing и ответы Copilot">
+            <Input
+              value={value.bingVerification ?? ""}
+              onChange={(e) => patch({ bingVerification: e.target.value })}
             />
           </Field>
         </div>

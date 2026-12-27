@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { db } from "@/lib/db";
 import { locales, type Locale } from "@/i18n/routing";
+import { customTitle } from "@/lib/seo";
 import { PageHeader } from "@/components/admin/ui";
 import { CategoryForm, type CategoryFormValue } from "@/components/admin/CategoryForm";
 
@@ -38,7 +39,7 @@ export default async function AdminCategoryPage({ params }: { params: Promise<{ 
         name: t?.name ?? "",
         slug: t?.slug ?? "",
         description: t?.description ?? "",
-        metaTitle: t?.metaTitle ?? "",
+        metaTitle: customTitle(t?.metaTitle, t?.name ?? "") ?? "",
         metaDescription: t?.metaDescription ?? "",
       };
     }),

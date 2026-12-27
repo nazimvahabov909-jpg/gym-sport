@@ -1,45 +1,35 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
-import { htmlLang, locales, type Locale } from "@/i18n/routing";
-import { absolute } from "@/lib/seo";
+import { locales, type Locale } from "@/i18n/routing";
+import { absolute, languageUrls } from "@/lib/seo";
 
 type Entry = MetadataRoute.Sitemap[number];
+type Paths = Partial<Record<Locale, string>>;
 
-/** One entry per URL, each carrying the full hreflang set for its siblings. */
-function entry(
-  paths: Partial<Record<Locale, string>>,
-  locale: Locale,
-  options: { lastModified?: Date; changeFrequency?: Entry["changeFrequency"]; priority?: number } = {},
-): Entry | null {
-  const self = paths[locale];
-  // The home page's path is "", which is falsy — compare against undefined.
-  if (self === undefined) return null;
+/** Edits in admin rebuild it at once; the hourly refresh lets scheduled posts in. */
+export const revalidate = 3600;
 
-  const languages: Record<string, string> = {};
-  for (const l of locales) {
-    if (paths[l] !== undefined) languages[htmlLang[l]] = absolute(`/${l}${paths[l]}`);
-  }
+const sameForAll = (path: string) => Object.fromEntries(locales.map((l) => [l, path])) as Paths;
 
-  return {
-    url: absolute(`/${locale}${self}`),
-    lastModified: options.lastModified,
-    changeFrequency: options.changeFrequency ?? "weekly",
-    priority: options.priority ?? 0.6,
-    alternates: { languages },
-  };
-}
-
-function sameForAll(path: string) {
-  return Object.fromEntries(locales.map((l) => [l, path])) as Record<Locale, string>;
-}
+const byLocale = (rows: { locale: string; slug: string }[], prefix: string) =>
+  Object.fromEntries(rows.map((r) => [r.locale, `${prefix}/${r.slug}`])) as Paths;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: Entry[] = [];
 
-  const push = (paths: Partial<Record<Locale, string>>, options?: Parameters<typeof entry>[2]) => {
+  /** One entry per language, each carrying the full hreflang set of its siblings. */
+  const push = (paths: Paths, options: Omit<Entry, "url" | "alternates"> = {}) => {
+    const languages = languageUrls((l) => paths[l]);
     for (const locale of locales) {
-      const row = entry(paths, locale, options);
-      if (row) entries.push(row);
+      const path = paths[locale];
+      // The home page's path is "", which is falsy — compare against undefined.
+      if (path === undefined) continue;
+      entries.push({
+        changeFrequency: "weekly",
+        ...options,
+        url: absolute(`/${locale}${path}`),
+        alternates: { languages },
+      });
     }
   };
 
@@ -47,34 +37,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   push(sameForAll("/catalog"), { changeFrequency: "daily", priority: 0.9 });
   push(sameForAll("/brands"), { priority: 0.5 });
   push(sameForAll("/blog"), { priority: 0.5 });
-  push(sameForAll("/contacts"), { changeFrequency: "monthly", priority: 0.4 });
+  push(sameForAll("/contacts"), { changeFrequency: "monthly", priority: 0.6 });
+
+  const translations = {
+    where: { locale: { in: [...locales] } },
+    select: { locale: true, slug: true },
+  };
 
   try {
-    const [categories, products, pages, posts] = await Promise.all([
+    const [categories, products, brands, pages, posts] = await Promise.all([
       db.category.findMany({
         where: { isActive: true },
-        select: { id: true, updatedAt: true, translations: { select: { locale: true, slug: true } } },
+        select: { updatedAt: true, translations },
       }),
       db.product.findMany({
         where: { isActive: true },
-        select: { id: true, updatedAt: true, translations: { select: { locale: true, slug: true } } },
+        select: {
+          updatedAt: true,
+          translations,
+          images: { orderBy: { sortOrder: "asc" }, take: 5, select: { url: true } },
+        },
+      }),
+      // Brands with neither products nor a text are noindex, so they stay out.
+      db.brand.findMany({
+        where: { isActive: true, products: { some: { isActive: true } } },
+        select: { slug: true, updatedAt: true },
       }),
       db.page.findMany({
         where: { isActive: true },
-        select: { id: true, updatedAt: true, translations: { select: { locale: true, slug: true } } },
+        select: { updatedAt: true, translations },
       }),
       db.post.findMany({
-        where: { isActive: true },
-        select: { id: true, updatedAt: true, translations: { select: { locale: true, slug: true } } },
+        where: { isActive: true, publishedAt: { lte: new Date() } },
+        select: { updatedAt: true, image: true, translations },
       }),
     ]);
-
-    const byLocale = (rows: { locale: string; slug: string }[], prefix: string) =>
-      Object.fromEntries(
-        rows
-          .filter((r) => (locales as readonly string[]).includes(r.locale))
-          .map((r) => [r.locale, `${prefix}/${r.slug}`]),
-      ) as Partial<Record<Locale, string>>;
 
     for (const row of categories) {
       push(byLocale(row.translations, "/catalog"), {
@@ -86,9 +83,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const row of products) {
       push(byLocale(row.translations, "/product"), {
         lastModified: row.updatedAt,
-        changeFrequency: "weekly",
         priority: 0.7,
+        images: row.images.map((i) => absolute(i.url)),
       });
+    }
+    for (const row of brands) {
+      push(sameForAll(`/brands/${row.slug}`), { lastModified: row.updatedAt, priority: 0.6 });
     }
     for (const row of pages) {
       push(byLocale(row.translations, "/info"), {
@@ -102,6 +102,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: row.updatedAt,
         changeFrequency: "monthly",
         priority: 0.5,
+        images: row.image ? [absolute(row.image)] : undefined,
       });
     }
   } catch {

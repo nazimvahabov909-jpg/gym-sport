@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { db } from "@/lib/db";
 import { locales } from "@/i18n/routing";
+import { customTitle } from "@/lib/seo";
 import { PageHeader } from "@/components/admin/ui";
 import { BrandForm, type BrandFormValue } from "@/components/admin/BrandForm";
 
@@ -24,10 +25,15 @@ export default async function AdminBrandPage({ params }: { params: Promise<{ id:
     website: brand.website ?? "",
     sortOrder: brand.sortOrder,
     isActive: brand.isActive,
-    descriptions: locales.map((locale) => ({
-      locale,
-      description: brand.translations.find((t) => t.locale === locale)?.description ?? "",
-    })),
+    descriptions: locales.map((locale) => {
+      const t = brand.translations.find((x) => x.locale === locale);
+      return {
+        locale,
+        description: t?.description ?? "",
+        metaTitle: customTitle(t?.metaTitle, brand.name) ?? "",
+        metaDescription: t?.metaDescription ?? "",
+      };
+    }),
   };
 
   return (

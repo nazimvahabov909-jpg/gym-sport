@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Single source of truth for UI copy -> src/messages/<locale>.json.
 
-Keeping all four locales in one table makes a missing translation impossible:
+Keeping all three locales in one table makes a missing translation impossible:
 every entry must supply ru / uz / en or the build fails.
 """
 import json, os, sys
@@ -78,7 +78,10 @@ M = {
 
 "catalog.title": ("Каталог", "Katalog", "Catalogue"),
 "home.stats.models": ("моделей в каталоге", "katalogdagi model", "models in stock"),
-"home.stats.brands": ("официальных бренда", "rasmiy brend", "official brands"),
+"home.stats.brands": (
+ "{count, plural, one {официальный бренд} few {официальных бренда} other {официальных брендов}}",
+ "{count, plural, other {rasmiy brend}}",
+ "{count, plural, one {official brand} other {official brands}}"),
 "home.stats.years": ("лет на рынке", "yil bozorda", "years in business"),
 "home.talkToUs": ("Подобрать оборудование", "Jihozlarni tanlash", "Plan your gym"),
 "home.turnkeyEyebrow": ("Под ключ", "Kalit topshirish", "Turn-key"),
@@ -212,6 +215,90 @@ M = {
  "Balki mahsulot sotuvdan olingan yoki manzil noto‘g‘ri kiritilgan.",
  "The product may have been discontinued, or the address is mistyped."),
 "errors.goHome": ("На главную", "Bosh sahifaga", "Go home"),
+"errors.serverTitle": ("Не удалось открыть страницу", "Sahifani ochib bo‘lmadi", "This page could not be opened"),
+"errors.serverText": (
+ "Попробуйте ещё раз через минуту или позвоните нам.",
+ "Bir daqiqadan so‘ng qayta urinib ko‘ring yoki bizga qo‘ng‘iroq qiling.",
+ "Please try again in a minute, or give us a call."),
+"errors.retry": ("Повторить", "Qayta urinish", "Try again"),
+"contacts.openMap": ("Открыть на карте", "Xaritada ochish", "Open on the map"),
+"product.brand": ("Бренд", "Brend", "Brand"),
+"product.category": ("Категория", "Kategoriya", "Category"),
+
+# Titles and descriptions for search engines. A page's own "SEO title" and
+# "SEO description" in admin win over these templates.
+"seo.homeTitle": (
+ "Тренажёры и фитнес-оборудование в Ташкенте",
+ "Toshkentda trenajyorlar va fitnes jihozlari",
+ "Gym and fitness equipment in Tashkent"),
+"seo.homeDescription": (
+ "Кардио- и силовые тренажёры, свободные веса и аксессуары для фитнес-клубов и дома. Доставка по Узбекистану, монтаж, гарантия и сервис.",
+ "Fitnes-klublar va uy uchun kardio va kuch trenajyorlari, erkin yuklar, aksessuarlar. O‘zbekiston bo‘ylab yetkazib berish, montaj, kafolat va servis.",
+ "Cardio and strength machines, free weights and accessories for gyms and homes. Delivery across Uzbekistan, installation, warranty and service."),
+"seo.catalogTitle": (
+ "Каталог тренажёров и фитнес-оборудования",
+ "Trenajyorlar va fitnes jihozlari katalogi",
+ "Gym and fitness equipment catalogue"),
+"seo.catalogDescription": (
+ "Каталог United Sport: кардиотренажёры, силовые тренажёры, скамьи, стойки и аксессуары. Цена по запросу, доставка по Ташкенту и всему Узбекистану.",
+ "United Sport katalogi: kardio va kuch trenajyorlari, skameykalar, ustunlar va aksessuarlar. Narx so‘rov bo‘yicha, Toshkent va butun O‘zbekiston bo‘ylab yetkazib berish.",
+ "The United Sport catalogue: cardio and strength machines, benches, racks and accessories. Prices on request, delivery in Tashkent and across Uzbekistan."),
+"seo.categoryTitle": ("{name} в Ташкенте", "{name} — Toshkentda", "{name} in Tashkent"),
+"seo.categoryDescription": (
+ "{name}: {count, plural, one {# модель} few {# модели} many {# моделей} other {# модели}} в каталоге United Sport. Доставка по Ташкенту и Узбекистану, монтаж, официальная гарантия и сервис.",
+ "{name}: United Sport katalogida {count, plural, other {# ta model}}. Toshkent va O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
+ "{name}: {count, plural, one {# model} other {# models}} in the United Sport catalogue. Delivery in Tashkent and across Uzbekistan, installation, official warranty and service."),
+"seo.productTitle": ("{name} — {category}", "{name} — {category}", "{name} — {category}"),
+"seo.productDescription": (
+ "{name} в Ташкенте, раздел «{category}». Узнайте актуальную цену у менеджера. Доставка по Узбекистану, монтаж, официальная гарантия и сервис.",
+ "{name} Toshkentda, «{category}» bo‘limi. Joriy narxni menejerdan bilib oling. O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
+ "{name} in Tashkent, from our “{category}” range. Ask a manager for the current price. Delivery across Uzbekistan, installation, official warranty and service."),
+"seo.brandTitle": ("{name} в Узбекистане — каталог", "{name} O‘zbekistonda — katalog", "{name} in Uzbekistan — catalogue"),
+"seo.brandDescription": (
+ "Оборудование {name} в United Sport, Ташкент: подбор моделей, цена по запросу, доставка по Узбекистану, монтаж и сервис.",
+ "{name} jihozlari United Sport’da, Toshkent: model tanlash, narx so‘rov bo‘yicha, O‘zbekiston bo‘ylab yetkazib berish, montaj va servis.",
+ "{name} equipment at United Sport, Tashkent: help choosing a model, prices on request, delivery across Uzbekistan, installation and service."),
+"seo.brandsTitle": ("Бренды фитнес-оборудования", "Fitnes jihozlari brendlari", "Fitness equipment brands"),
+"seo.blogTitle": ("Статьи о тренажёрах и открытии залов", "Trenajyorlar va zal ochish haqida maqolalar", "Articles on gym equipment and opening a gym"),
+"seo.blogDescription": (
+ "Как выбрать тренажёр, что нужно для открытия фитнес-клуба и как ухаживать за оборудованием — советы специалистов United Sport.",
+ "Trenajyorni qanday tanlash, fitnes-klub ochish uchun nima kerak va jihozlarga qanday qarash — United Sport mutaxassislari maslahatlari.",
+ "How to choose a machine, what it takes to open a gym and how to look after equipment — advice from United Sport."),
+"seo.contactsTitle": ("Контакты в Ташкенте: телефон и адрес", "Toshkentdagi kontaktlar: telefon va manzil", "Contacts in Tashkent: phone and address"),
+
+# Questions and answers on the home page; also published as FAQPage data and
+# in /llms.txt. Every answer repeats what the info pages already promise.
+"faq.title": ("Частые вопросы", "Ko‘p so‘raladigan savollar", "Frequently asked questions"),
+"faq.q1": ("Доставляете ли вы тренажёры по Узбекистану?", "Trenajyorlarni O‘zbekiston bo‘ylab yetkazib berasizmi?", "Do you deliver across Uzbekistan?"),
+"faq.a1": (
+ "Да. Доставляем по Ташкенту и во все регионы Узбекистана. Крупногабаритное оборудование заносим в зал и собираем на месте.",
+ "Ha. Toshkent va O‘zbekistonning barcha hududlariga yetkazib beramiz. Yirik jihozlarni zalga kiritib, joyida yig‘ib beramiz.",
+ "Yes. We deliver in Tashkent and to every region of Uzbekistan. Large machines are carried into the room and assembled on site."),
+"faq.q2": ("Сколько ждать заказ?", "Buyurtmani qancha kutish kerak?", "How long does delivery take?"),
+"faq.a2": (
+ "Позиции в наличии доставляем за 1–3 рабочих дня. По оборудованию под заказ срок уточняет менеджер.",
+ "Mavjud mahsulotlarni 1–3 ish kunida yetkazib beramiz. Buyurtma asosidagi jihozlar muddatini menejer aniqlaydi.",
+ "Items in stock are delivered within 1–3 working days. For equipment made to order, a manager confirms the lead time."),
+"faq.q3": ("Как узнать цену тренажёра?", "Trenajyor narxini qanday bilish mumkin?", "How do I find out the price?"),
+"faq.a3": (
+ "Нажмите «Узнать цену» на странице товара или позвоните нам — менеджер назовёт актуальную цену и комплектацию.",
+ "Mahsulot sahifasidagi narx so‘rash tugmasini bosing yoki bizga qo‘ng‘iroq qiling — menejer joriy narx va komplektatsiyani aytadi.",
+ "Use the price request button on the product page or call us — a manager will confirm the current price and configuration."),
+"faq.q4": ("Есть ли гарантия и сервис?", "Kafolat va servis bormi?", "Is there a warranty and after-sales service?"),
+"faq.a4": (
+ "На всё оборудование действует официальная гарантия производителя, срок указан в гарантийном талоне. Диагностику, ремонт и поставку запчастей выполняет собственная сервисная служба.",
+ "Barcha jihozlarga ishlab chiqaruvchining rasmiy kafolati amal qiladi, muddati kafolat talonida ko‘rsatiladi. Diagnostika, ta’mirlash va ehtiyot qismlarni o‘z servis xizmatimiz ta’minlaydi.",
+ "All equipment carries the manufacturer’s official warranty; the term is stated on the warranty card. Diagnostics, repairs and spare parts are handled by our own service team."),
+"faq.q5": ("Можно ли оснастить зал под ключ?", "Zalni to‘liq jihozlab bera olasizmi?", "Can you fit out a whole gym?"),
+"faq.a5": (
+ "Да. Проектируем зал, подбираем кардио- и силовое оборудование, привозим, собираем и обслуживаем. Работаем с фитнес-клубами, отелями и корпоративными залами.",
+ "Ha. Zalni loyihalaymiz, kardio va kuch jihozlarini tanlaymiz, yetkazib beramiz, yig‘amiz va xizmat ko‘rsatamiz. Fitnes-klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz.",
+ "Yes. We plan the room, choose the cardio and strength equipment, deliver, assemble and maintain it. We work with fitness clubs, hotels and corporate gyms."),
+"faq.q6": ("Как можно оплатить?", "Qanday to‘lash mumkin?", "How can I pay?"),
+"faq.a6": (
+ "Наличными или картой при получении, а юридические лица — банковским переводом.",
+ "Qabul qilishda naqd pul yoki karta orqali, yuridik shaxslar esa bank o‘tkazmasi orqali.",
+ "In cash or by card on delivery; companies can pay by bank transfer."),
 }
 
 def nest(flat):

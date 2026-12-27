@@ -1,7 +1,10 @@
+import { getTranslations } from "next-intl/server";
 import { db } from "@/lib/db";
+import { faqItems } from "@/lib/faq";
 import { buildSafe } from "@/lib/safe-query";
 import { absolute } from "@/lib/seo";
-import { getSettings } from "@/lib/settings";
+import { getLocalSettings } from "@/lib/settings";
+import { getPosts } from "@/lib/queries/content";
 import { getBrands, getCategoryTree, type CategoryNode } from "@/lib/queries/catalog";
 
 /** Rebuilt hourly, so brand, catalogue and contact edits in admin flow in. */
@@ -16,8 +19,9 @@ const LOCALE = "ru";
  * written by hand, so it never drifts from what the site actually shows.
  */
 export async function GET() {
-  const [settings, brands, categories, pages] = await Promise.all([
-    getSettings(),
+  const [t, settings, brands, categories, pages, posts] = await Promise.all([
+    getTranslations({ locale: LOCALE }),
+    getLocalSettings(LOCALE),
     getBrands(),
     getCategoryTree(LOCALE),
     buildSafe(
@@ -30,11 +34,12 @@ export async function GET() {
         }),
       [],
     ),
+    getPosts(LOCALE, 20),
   ]);
 
   const link = (path: string) => absolute(`/${LOCALE}${path}`);
   const category = (c: CategoryNode, depth: number): string[] => [
-    `${"  ".repeat(depth)}- [${c.name}](${link(`/catalog/${c.slug}`)}): ${c.productCount} моделей`,
+    `${"  ".repeat(depth)}- [${c.name}](${link(`/catalog/${c.slug}`)}): ${t("catalog.productCount", { count: c.productCount })}`,
     ...c.children.map((child) => category(child, depth + 1)).flat(),
   ];
 
@@ -59,7 +64,11 @@ export async function GET() {
     "",
     "## Бренды",
     "",
-    ...brands.map((b) => `- [${b.name}](${link(`/brands/${b.slug}`)})`),
+    ...brands.map((b) =>
+      b._count.products
+        ? `- [${b.name}](${link(`/brands/${b.slug}`)}): ${t("catalog.productCount", { count: b._count.products })}`
+        : `- ${b.name}`,
+    ),
     "",
     "## Каталог",
     "",
@@ -74,12 +83,17 @@ export async function GET() {
     `- Адрес: ${settings.address}`,
     `- Часы работы: ${settings.workingHours}`,
     ...socials.map(([name, url]) => `- ${name}: ${url}`),
+    ...(settings.mapUrl ? [`- Карта: ${settings.mapUrl}`] : []),
     `- [Страница контактов](${link("/contacts")})`,
     "",
+    `## ${t("faq.title")}`,
+    "",
+    ...faqItems(t).flatMap((item) => [`### ${item.question}`, "", item.answer, ""]),
     "## Подробнее",
     "",
     ...pages.map((p) => `- [${p.title}](${link(`/info/${p.slug}`)})`),
     `- [Блог: статьи об оборудовании и открытии залов](${link("/blog")})`,
+    ...posts.map((p) => `- [${p.title}](${link(`/blog/${p.slug}`)})${p.excerpt ? `: ${p.excerpt}` : ""}`),
     "",
     "## Другие языки",
     "",

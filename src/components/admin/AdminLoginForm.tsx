@@ -29,7 +29,9 @@ export function AdminLoginForm() {
       setError(
         result.error === "credentials"
           ? "Неверный e-mail или пароль"
-          : "Не удалось войти. Попробуйте ещё раз.",
+          : result.error === "limited"
+            ? "Слишком много попыток. Подождите 15 минут."
+            : "Не удалось войти. Попробуйте ещё раз.",
       );
     });
   }

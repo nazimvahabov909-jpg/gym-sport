@@ -47,7 +47,8 @@ export const getPostBySlug = cache(async (locale: Locale, slug: string) => {
     where: { locale_slug: { locale, slug } },
     include: { post: true },
   });
-  if (!row || !row.post.isActive) return null;
+  // A future date means "scheduled": not listed yet, so not reachable either.
+  if (!row || !row.post.isActive || row.post.publishedAt > new Date()) return null;
   return row;
 });
 

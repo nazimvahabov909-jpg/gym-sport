@@ -37,7 +37,7 @@ export function blankBrand(): BrandFormValue {
     website: "",
     sortOrder: 0,
     isActive: true,
-    descriptions: locales.map((locale) => ({ locale, description: "" })),
+    descriptions: locales.map((locale) => ({ locale, description: "", metaTitle: "", metaDescription: "" })),
   };
 }
 

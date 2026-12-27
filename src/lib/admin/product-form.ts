@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { locales, type Locale } from "@/i18n/routing";
+import { customTitle } from "@/lib/seo";
 import { toNumber } from "@/lib/format";
 import type { ProductFormValue } from "@/components/admin/ProductForm";
 
@@ -41,7 +42,7 @@ export async function loadProductForm(productId: number): Promise<ProductFormVal
       translations: true,
       images: { orderBy: { sortOrder: "asc" } },
       specs: { orderBy: { sortOrder: "asc" } },
-      categories: { select: { categoryId: true } },
+      categories: { orderBy: { isPrimary: "desc" }, select: { categoryId: true } },
     },
   });
   if (!product) return null;
@@ -73,7 +74,7 @@ export async function loadProductForm(productId: number): Promise<ProductFormVal
             slug: t.slug,
             shortDescription: t.shortDescription ?? "",
             description: t.description ?? "",
-            metaTitle: t.metaTitle ?? "",
+            metaTitle: customTitle(t.metaTitle, t.name) ?? "",
             metaDescription: t.metaDescription ?? "",
           }
         : emptyTranslation(locale);

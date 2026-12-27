@@ -1,11 +1,20 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { absolute, breadcrumbJsonLd, jsonLdScript } from "@/lib/seo";
 
 export type Crumb = { name: string; href?: string };
 
+/** The visible trail and the same trail as structured data. */
 export async function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const t = await getTranslations();
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const trail = [
+    { name: t("nav.home"), url: absolute(`/${locale}`) },
+    ...items.map((item) => ({
+      name: item.name,
+      url: item.href ? absolute(`/${locale}${item.href}`) : undefined,
+    })),
+  ];
 
   return (
     <nav aria-label="breadcrumb" className="py-4 text-xs text-ink-500 md:py-5">
@@ -30,6 +39,10 @@ export async function Breadcrumbs({ items }: { items: Crumb[] }) {
           </li>
         ))}
       </ol>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbJsonLd(trail)) }}
+      />
     </nav>
   );
 }

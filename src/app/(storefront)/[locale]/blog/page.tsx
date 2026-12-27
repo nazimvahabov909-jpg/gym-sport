@@ -13,10 +13,13 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
+  const title = t("seo.blogTitle");
+  const description = t("seo.blogDescription");
   return {
-    title: t("blog.title"),
+    title,
+    description,
     alternates: alternatesFor(locale, samePath("/blog")),
-    openGraph: openGraph({ title: t("blog.title"), locale, path: "/blog" }),
+    openGraph: openGraph({ title, description, locale, path: "/blog" }),
   };
 }
 

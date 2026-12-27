@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { locales } from "@/i18n/routing";
+import { customTitle } from "@/lib/seo";
 import type { ContentFormValue } from "@/components/admin/ContentForm";
 
 export async function loadPageForm(pageId: number): Promise<ContentFormValue | null> {
@@ -22,7 +23,7 @@ export async function loadPageForm(pageId: number): Promise<ContentFormValue | n
         slug: t?.slug ?? "",
         excerpt: "",
         content: t?.content ?? "",
-        metaTitle: t?.metaTitle ?? "",
+        metaTitle: customTitle(t?.metaTitle, t?.title ?? "") ?? "",
         metaDescription: t?.metaDescription ?? "",
       };
     }),
@@ -48,7 +49,7 @@ export async function loadPostForm(postId: number): Promise<ContentFormValue | n
         slug: t?.slug ?? "",
         excerpt: t?.excerpt ?? "",
         content: t?.content ?? "",
-        metaTitle: t?.metaTitle ?? "",
+        metaTitle: customTitle(t?.metaTitle, t?.title ?? "") ?? "",
         metaDescription: t?.metaDescription ?? "",
       };
     }),

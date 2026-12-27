@@ -10,6 +10,7 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { getOrCreateCart } from "@/lib/cart";
+import { allowVisitor } from "@/lib/rate-limit";
 
 export type AuthResult =
   | { ok: true }
@@ -31,6 +32,7 @@ const registerSchema = loginSchema.extend({
 export async function login(input: z.input<typeof loginSchema>): Promise<AuthResult> {
   const parsed = loginSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: "invalid" };
+  if (!(await allowVisitor("login", 20, 15 * 60))) return { ok: false, error: "failed" };
 
   try {
     const customer = await db.customer.findUnique({ where: { email: parsed.data.email } });
@@ -56,6 +58,7 @@ export async function register(input: z.input<typeof registerSchema>): Promise<A
     return { ok: false, error: short ? "short" : "invalid" };
   }
   const data = parsed.data;
+  if (!(await allowVisitor("register", 10, 60 * 60))) return { ok: false, error: "failed" };
 
   try {
     const existing = await db.customer.findUnique({

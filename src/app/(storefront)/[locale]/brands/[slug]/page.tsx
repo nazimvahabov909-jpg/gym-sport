@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { db } from "@/lib/db";
 import { staticParamsSafe } from "@/lib/safe-query";
 import { getBrandBySlug } from "@/lib/queries/catalog";
-import { alternatesFor, openGraph } from "@/lib/seo";
+import { alternatesFor, clip, customTitle, listing, openGraph, pageTitle } from "@/lib/seo";
+import { movedTo } from "@/lib/slug-redirects";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CatalogView, type CatalogSearchParams } from "@/components/catalog/CatalogView";
 
@@ -22,22 +23,32 @@ export async function generateStaticParams() {
   });
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const [{ locale, slug }, sp] = await Promise.all([params, searchParams]);
   const brand = await getBrandBySlug(locale, slug);
   if (!brand) return {};
-  const description = brand.translations[0]?.metaDescription ?? brand.translations[0]?.description ?? undefined;
+  const t = await getTranslations({ locale });
+  const text = brand.translations[0];
+  const { page, query, robots } = listing(sp);
+  const suffix = page > 1 ? ` — ${t("common.page")} ${page}` : "";
+  const custom = customTitle(text?.metaTitle, brand.name);
+  const title = `${custom ?? t("seo.brandTitle", { name: brand.name })}${suffix}`;
+  const description = clip(
+    text?.metaDescription || text?.description || t("seo.brandDescription", { name: brand.name }),
+  );
+  // A brand with neither products nor a text is an empty page to a search engine.
+  const empty = brand._count.products === 0 && !text?.description;
 
   return {
-    title: brand.name,
+    title: pageTitle(custom && title, title),
     description,
-    alternates: alternatesFor(locale, () => `/brands/${slug}`),
+    robots: empty ? { index: false, follow: true } : robots,
+    alternates: alternatesFor(locale, () => `/brands/${slug}${query}`),
     openGraph: openGraph({
-      title: brand.name,
+      title,
       description,
       locale,
-      path: `/brands/${slug}`,
-      images: brand.logo ? [brand.logo] : undefined,
+      path: `/brands/${slug}${query}`,
     }),
   };
 }
@@ -47,10 +58,15 @@ export default async function BrandPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   const brand = await getBrandBySlug(locale, slug);
-  if (!brand) notFound();
+  if (!brand) {
+    const moved = await movedTo("brands", locale, slug);
+    if (moved) permanentRedirect(moved);
+    notFound();
+  }
 
   const t = await getTranslations();
-  const description = brand.translations[0]?.description;
+  const description =
+    brand.translations[0]?.description || t("seo.brandDescription", { name: brand.name });
 
   return (
     <div className="container-page pb-16">
@@ -70,9 +86,7 @@ export default async function BrandPage({ params, searchParams }: Props) {
         ) : null}
         <div>
           <h1 className="text-2xl h-display md:text-4xl">{brand.name}</h1>
-          {description ? (
-            <p className="mt-2 max-w-2xl text-sm text-ink-600">{description}</p>
-          ) : null}
+          <p className="mt-2 max-w-2xl text-sm text-ink-600">{description}</p>
         </div>
       </header>
 

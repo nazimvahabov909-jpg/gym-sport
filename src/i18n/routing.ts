@@ -22,4 +22,7 @@ export const routing = defineRouting({
   // Every locale carries its own prefix so each one is a distinct, indexable
   // URL — no duplicate content between "/" and "/ru".
   localePrefix: "always",
+  // next-intl's automatic Link header assumes one slug for every language and
+  // so advertised translations that 404. Pages emit their own hreflang tags.
+  alternateLinks: false,
 });

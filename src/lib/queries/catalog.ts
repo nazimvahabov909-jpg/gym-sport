@@ -26,6 +26,7 @@ export type CategoryNode = {
   name: string;
   slug: string;
   image: string | null;
+  showInMenu: boolean;
   productCount: number;
   children: CategoryNode[];
 };
@@ -78,8 +79,9 @@ export const getCategoryTree = cache(async (locale: Locale): Promise<CategoryNod
       key: true,
       parentId: true,
       image: true,
+      showInMenu: true,
       translations: { where: { locale }, select: { name: true, slug: true } },
-      _count: { select: { products: true } },
+      _count: { select: { products: { where: { product: { isActive: true } } } } },
     },
   });
 
@@ -93,6 +95,7 @@ export const getCategoryTree = cache(async (locale: Locale): Promise<CategoryNod
       name: t?.name ?? row.key,
       slug: t?.slug ?? row.key,
       image: row.image,
+      showInMenu: row.showInMenu,
       productCount: row._count.products,
       children: [],
     });
@@ -317,7 +320,7 @@ export const getProductBySlug = cache(async (locale: Locale, slug: string) => {
           brand: true,
           images: { orderBy: { sortOrder: "asc" } },
           specs: { where: { locale }, orderBy: { sortOrder: "asc" } },
-          categories: { include: { category: { select: { id: true } } } },
+          categories: { orderBy: { isPrimary: "desc" }, include: { category: { select: { id: true } } } },
           reviews: { where: { isApproved: true }, orderBy: { createdAt: "desc" } },
         },
       },
@@ -371,7 +374,7 @@ export const getBrands = cache(async () =>
       name: true,
       slug: true,
       logo: true,
-      _count: { select: { products: true } },
+      _count: { select: { products: { where: { isActive: true } } } },
       },
     }),
     [],
@@ -381,7 +384,10 @@ export const getBrands = cache(async () =>
 export const getBrandBySlug = cache(async (locale: Locale, slug: string) => {
   return db.brand.findFirst({
     where: { slug, isActive: true },
-    include: { translations: { where: { locale } } },
+    include: {
+      translations: { where: { locale } },
+      _count: { select: { products: { where: { isActive: true } } } },
+    },
   });
 });
 

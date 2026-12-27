@@ -1,6 +1,6 @@
 # United Sport
 
-unitedsport.uz mağazasının yeni versiyası: Next.js 16 (App Router), MySQL, dörd dil,
+unitedsport.uz mağazasının yeni versiyası: Next.js 16 (App Router), MySQL, üç dil,
 öz admin paneli.
 
 ---
@@ -33,7 +33,7 @@ Admin panel: <http://localhost:3001/admin> — `admin@unitedsport.uz` / `admin12
 | Dil | TypeScript (strict) | — |
 | Stil | Tailwind CSS v4 | tokenlər `src/app/globals.css` içindədir |
 | Baza | MySQL 8 + Prisma 7 | `@prisma/adapter-mariadb` sürücüsü ilə |
-| i18n | next-intl | `ru` (default), `uz`, `en`, `az` |
+| i18n | next-intl | `ru` (default), `uz`, `en` |
 | Auth | JWT (`jose`) + bcrypt | httpOnly cookie, müştəri və admin ayrı |
 | İkonlar | lucide-react | — |
 
@@ -77,7 +77,6 @@ Hər dil **öz URL prefiksi və öz slug-ı** ilə işləyir:
 /ru/catalog/begovye-dorozhki
 /uz/catalog/yugurish-yo-lkalari
 /en/catalog/treadmills
-/az/catalog/qacis-yollari
 ```
 
 Tərcümələr ayrıca cədvəllərdə saxlanılır (`ProductTranslation`,
@@ -88,7 +87,7 @@ Dil dəyişdirici `/api/locale`-a keçir: server uyğun tərcüməni tapıb yön
 Sadə client-side dil dəyişimi hər məhsul səhifəsində 404 verərdi.
 
 **UI mətnləri** `scripts/build-messages.py` faylındakı bir cədvəldən generasiya
-olunur — hər açar dörd tərcümə tələb edir, əks halda build dayanır:
+olunur — hər açar üç tərcümə tələb edir, əks halda build dayanır:
 
 ```bash
 npm run messages
@@ -98,10 +97,19 @@ npm run messages
 
 ## SEO
 
-- Hər səhifədə `canonical` + 5 `hreflang` (4 dil + `x-default`)
-- `sitemap.xml` — 968 URL, hər birində dil alternativləri
-- `robots.txt` — səbət, checkout, kabinet və axtarış indekslənmir
-- JSON-LD: Organization, WebSite, BreadcrumbList, Product, BlogPosting
+- Hər səhifədə `canonical` + 4 `hreflang` (3 dil + `x-default`)
+- Başlıq və təsvir: admində yazılıbsa o, yoxsa **Тексты сайта → SEO-шаблоны**
+  şablonu (`seo.*` açarları) işlənir
+- Səhifələmə (`?page=2`) öz canonical-ı ilə indekslənir; filtr və sıralama
+  URL-ləri `noindex, follow`-dur
+- Admində slug dəyişəndə köhnə ünvan yenisinə 308 ilə yönlənir
+  (`src/lib/slug-redirects.ts`)
+- `sitemap.xml` — bütün aktiv səhifələr, dil alternativləri və məhsul şəkilləri
+- `robots.txt` — kabinet, axtarış və admin indekslənmir; AI botları adla açıqdır
+- `llms.txt` — AI axtarışı üçün şirkət, kataloq, brend və sual-cavab xülasəsi
+- JSON-LD: SportingGoodsStore, WebSite, BreadcrumbList, Product, ItemList,
+  FAQPage, BlogPosting
+- Admin → **Обзор**-da «SEO и готовность сайта» bloku çatışmayanları göstərir
 - Məhsul, bloq, info və əlaqə səhifələri **statik** render olunur
 
 Ziyarətçiyə aid vəziyyət (səbət sayı, giriş, seçilmişlər) `/api/session`-dan

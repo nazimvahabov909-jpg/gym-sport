@@ -12,7 +12,18 @@ export default async function AdminSettingsPage() {
     phone: settings.phone,
     email: settings.email,
     address: settings.address,
+    addressUz: settings.addressUz ?? "",
+    addressEn: settings.addressEn ?? "",
     workingHours: settings.workingHours,
+    workingHoursUz: settings.workingHoursUz ?? "",
+    workingHoursEn: settings.workingHoursEn ?? "",
+    city: settings.city,
+    latitude: settings.latitude?.toString() ?? "",
+    longitude: settings.longitude?.toString() ?? "",
+    mapUrl: settings.mapUrl ?? "",
+    googleVerification: settings.googleVerification ?? "",
+    yandexVerification: settings.yandexVerification ?? "",
+    bingVerification: settings.bingVerification ?? "",
     currency: settings.currency,
     phoneSecondary: settings.phoneSecondary ?? "",
     telegram: settings.telegram ?? "",
@@ -27,7 +38,7 @@ export default async function AdminSettingsPage() {
     <>
       <PageHeader
         title="Настройки сайта"
-        description="Контакты, соцсети и валюта — общие для всех языков сайта"
+        description="Контакты, адрес на карте, соцсети и подключение поисковых систем"
       />
       <SettingsForm initial={initial} />
     </>

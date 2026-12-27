@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
-import { getSettings } from "@/lib/settings";
+import { getLocalSettings } from "@/lib/settings";
 import { alternatesFor, openGraph, samePath } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LeadDialog } from "@/components/catalog/LeadDialog";
@@ -11,21 +11,22 @@ type Props = { params: Promise<{ locale: Locale }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const [t, settings] = await Promise.all([getTranslations({ locale }), getSettings()]);
+  const [t, settings] = await Promise.all([getTranslations({ locale }), getLocalSettings(locale)]);
   const description = `${settings.phone} · ${settings.email} · ${settings.address}`;
 
+  const title = t("seo.contactsTitle");
   return {
-    title: t("contacts.title"),
+    title,
     description,
     alternates: alternatesFor(locale, samePath("/contacts")),
-    openGraph: openGraph({ title: t("contacts.title"), description, locale, path: "/contacts" }),
+    openGraph: openGraph({ title, description, locale, path: "/contacts" }),
   };
 }
 
 export default async function ContactsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings] = await Promise.all([getTranslations(), getSettings()]);
+  const [t, settings] = await Promise.all([getTranslations(), getLocalSettings(locale)]);
 
   const rows = [
     {
@@ -34,8 +35,18 @@ export default async function ContactsPage({ params }: Props) {
       value: settings.phone,
       href: `tel:${settings.phone.replace(/[^+\d]/g, "")}`,
     },
+    ...(settings.phoneSecondary
+      ? [
+          {
+            Icon: Phone,
+            label: t("common.phone"),
+            value: settings.phoneSecondary,
+            href: `tel:${settings.phoneSecondary.replace(/[^+\d]/g, "")}`,
+          },
+        ]
+      : []),
     { Icon: Mail, label: t("common.email"), value: settings.email, href: `mailto:${settings.email}` },
-    { Icon: MapPin, label: t("common.address"), value: settings.address, href: null },
+    { Icon: MapPin, label: t("common.address"), value: settings.address, href: settings.mapUrl },
     { Icon: Clock, label: t("contacts.workingHours"), value: settings.workingHours, href: null },
   ];
 
@@ -47,14 +58,19 @@ export default async function ContactsPage({ params }: Props) {
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ul className="space-y-6">
           {rows.map(({ Icon, label, value, href }) => (
-            <li key={label} className="flex gap-4">
+            <li key={value} className="flex gap-4">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink-50 text-brand-600">
                 <Icon className="size-5" aria-hidden />
               </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-ink-400">{label}</p>
                 {href ? (
-                  <a href={href} className="mt-1 block text-lg font-bold transition hover:text-brand-600">
+                  <a
+                    href={href}
+                    {...(href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer", title: t("contacts.openMap") }
+                      : {})}
+                    className="mt-1 block text-lg font-bold transition hover:text-brand-600">
                     {value}
                   </a>
                 ) : (

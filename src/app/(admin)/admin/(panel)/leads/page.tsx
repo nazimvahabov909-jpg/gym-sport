@@ -76,6 +76,11 @@ export default async function AdminLeadsPage({
                 <a href={`tel:${lead.phone.replace(/[^+\d]/g, "")}`} className="text-xs text-brand-600 hover:underline">
                   {lead.phone}
                 </a>
+                {lead.email ? (
+                  <a href={`mailto:${lead.email}`} className="block text-xs text-ink-500 hover:underline">
+                    {lead.email}
+                  </a>
+                ) : null}
                 <p className="mt-0.5 text-xs text-ink-400">{formatDateTime(lead.createdAt)}</p>
               </td>
               <td className="whitespace-nowrap text-ink-600">{LEAD_TYPE_LABELS[lead.type]}</td>

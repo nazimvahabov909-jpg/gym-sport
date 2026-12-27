@@ -28,6 +28,13 @@ AUTH_SECRET="BURAYA_GENERASIYA_OLUNMUS_ACAR"
   Çıxan dəyəri `.env`-ə yazın. Dəyişsəniz, bütün aktiv sessiyalar bağlanacaq.
 - `NEXT_PUBLIC_SITE_URL` **build zamanı** koda yazılır. Domeni sonra
   dəyişsəniz, yenidən build etmək lazımdır.
+- **`unitedsport.uz` domeninə keçəndə** `NEXT_PUBLIC_SITE_URL="https://unitedsport.uz"`
+  yazıb yenidən build edin — canonical, hreflang, sitemap və JSON-LD hamısı bu
+  dəyərdən qurulur. `*.hostingersite.com` müvəqqəti ünvanında Hostinger öz
+  `robots.txt`-sini verir və Googlebot-u bağlayır, ona görə həmin ünvan Google-da
+  çıxmır. Keçiddən sonra Google Search Console və Яндекс Вебмастер-də saytı
+  təsdiqləyin (kod: Admin → Настройки → Поисковые системы) və
+  `https://unitedsport.uz/sitemap.xml` ünvanını göndərin.
 - **`NODE_ENV` yazmayın.** Təyin olunsa, `npm install` devDependencies-i ötürür
   və build `tailwindcss` tapmadığı üçün dayanır. `next build` / `next start`
   bu dəyəri özü düzgün təyin edir.
@@ -74,7 +81,7 @@ Başlanğıc əmri: **`npm start`** (portu Hostinger `PORT` dəyişəni ilə ver
 1. **Admin parolunu dəyişin.** Dump-dakı hesab: `admin@unitedsport.uz` /
    `admin123` — bu parol sənədlərdə açıq yazılıb. Admin → **Профиль**
    bölməsindən dərhal dəyişdirin.
-2. Admin → **Настройки**: telefon, e-poçt, ünvan və sosial şəbəkələr
+2. Admin → **Настройки**: telefon, e-poçt, dəqiq ünvan və koordinatlar, sosial şəbəkələr
    (doldurulanlar header-də, mobil menyuda və footer-də görünür).
 3. Admin → **Главная страница**: hero videosu (yükləmə, 80 MB-a qədər),
    statistika rəqəmləri, blok şəkilləri.

@@ -9,6 +9,7 @@ import { LOCALE_LABELS, STOCK_STATUS_LABELS } from "@/lib/admin/labels";
 import { buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/admin/ui";
 import { Checkbox, Field, Input, Select, Textarea, inputClass } from "@/components/admin/fields";
+import { SeoFields } from "@/components/admin/SeoFields";
 import { LocaleTabs } from "@/components/admin/LocaleTabs";
 import { GalleryField, type GalleryItem } from "@/components/admin/ImageUploader";
 import type { StockStatus } from "@/generated/prisma/enums";
@@ -146,20 +147,16 @@ export function ProductForm({
                         onChange={(e) => patchTranslation(locale, { description: e.target.value })}
                       />
                     </Field>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <Field label="SEO title">
-                        <Input
-                          value={t.metaTitle}
-                          onChange={(e) => patchTranslation(locale, { metaTitle: e.target.value })}
-                        />
-                      </Field>
-                      <Field label="SEO description">
-                        <Input
-                          value={t.metaDescription}
-                          onChange={(e) => patchTranslation(locale, { metaDescription: e.target.value })}
-                        />
-                      </Field>
-                    </div>
+                    <SeoFields
+                      locale={locale}
+                      section="product"
+                      slug={t.slug}
+                      name={t.name}
+                      text={t.shortDescription || t.description}
+                      metaTitle={t.metaTitle}
+                      metaDescription={t.metaDescription}
+                      onChange={(next) => patchTranslation(locale, next)}
+                    />
                   </div>
                 );
               }}

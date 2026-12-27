@@ -35,6 +35,8 @@ const GROUPS: Record<string, string> = {
   search: "Поиск",
   account: "Кабинет",
   errors: "Ошибки",
+  faq: "Вопросы и ответы",
+  seo: "SEO-шаблоны",
 };
 
 const groupOf = (key: string) => key.split(".")[0];

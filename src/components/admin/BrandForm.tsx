@@ -9,6 +9,7 @@ import { LOCALE_LABELS } from "@/lib/admin/labels";
 import { buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/admin/ui";
 import { Checkbox, Field, Input, Textarea } from "@/components/admin/fields";
+import { SeoFields } from "@/components/admin/SeoFields";
 import { LocaleTabs } from "@/components/admin/LocaleTabs";
 import { SingleImageField } from "@/components/admin/ImageUploader";
 
@@ -20,7 +21,7 @@ export type BrandFormValue = {
   website: string;
   sortOrder: number;
   isActive: boolean;
-  descriptions: { locale: Locale; description: string }[];
+  descriptions: { locale: Locale; description: string; metaTitle: string; metaDescription: string }[];
 };
 
 
@@ -32,6 +33,12 @@ export function BrandForm({ initial }: { initial: BrandFormValue }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const patch = (next: Partial<BrandFormValue>) => setValue((v) => ({ ...v, ...next }));
+
+  const patchText = (locale: Locale, next: Partial<BrandFormValue["descriptions"][number]>) =>
+    setValue((v) => ({
+      ...v,
+      descriptions: v.descriptions.map((d) => (d.locale === locale ? { ...d, ...next } : d)),
+    }));
 
   function submit() {
     setMessage(null);
@@ -62,19 +69,25 @@ export function BrandForm({ initial }: { initial: BrandFormValue }) {
             render={(locale) => {
               const t = value.descriptions.find((x) => x.locale === locale)!;
               return (
-                <Field label={`Описание (${LOCALE_LABELS[locale]})`}>
-                  <Textarea
-                    rows={8}
-                    value={t.description}
-                    onChange={(e) =>
-                      patch({
-                        descriptions: value.descriptions.map((d) =>
-                          d.locale === locale ? { ...d, description: e.target.value } : d,
-                        ),
-                      })
-                    }
+                <div className="grid gap-4">
+                  <Field label={`Описание (${LOCALE_LABELS[locale]})`}>
+                    <Textarea
+                      rows={8}
+                      value={t.description}
+                      onChange={(e) => patchText(locale, { description: e.target.value })}
+                    />
+                  </Field>
+                  <SeoFields
+                    locale={locale}
+                    section="brands"
+                    slug={value.slug}
+                    name={value.name}
+                    text={t.description}
+                    metaTitle={t.metaTitle}
+                    metaDescription={t.metaDescription}
+                    onChange={(next) => patchText(locale, next)}
                   />
-                </Field>
+                </div>
               );
             }}
           />
