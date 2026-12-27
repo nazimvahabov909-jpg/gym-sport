@@ -39,7 +39,7 @@
     "brandsTitle": "Bizning brendlar",
     "blogTitle": "Maqolalar",
     "seoTitle": "Fitnes-klublar va zallar uchun sport tovarlari. Uy uchun trenajyorlar.",
-    "seoText": "Katalogimizdan Toshkentdagi fitnes-klub uchun jihozlarni tanlashingiz mumkin. Trenajyor zali uchun sifatli jihozlarning katta assortimenti qulay narxlarda: kuch va kardio trenajyorlar, fitnes jihozlari, erkin yuklar, inventar tayanchlari va pol qoplamalari. Zalni to‘liq jihozlashda biz yordam beramiz.",
+    "seoText": "Katalogimizdan Toshkentdagi fitnes-klub uchun jihozlarni tanlashingiz mumkin. Trenajyor zali uchun sifatli jihozlarning katta assortimenti: kuch va kardio trenajyorlar, fitnes jihozlari, erkin yuklar, inventar tayanchlari va pol qoplamalari. Zalni to‘liq jihozlashda biz yordam beramiz.",
     "benefits": {
       "delivery": {
         "title": "O‘zbekiston bo‘ylab yetkazib berish",
@@ -69,7 +69,7 @@
     "turnkeyText": "Trenajyorlarni joylashtirish va pol qoplamalaridan tortib, joyida yig‘ish va servisgacha. O‘zbekiston bo‘ylab klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz.",
     "statsTitle": "Natija uchun ishlaydigan zallarni jihozlaymiz",
     "ctaTitle": "Kelajakdagi zalingizni loyihalashtiramiz",
-    "ctaButton": "Maslahat olish",
+    "ctaButton": "Biz bilan bog‘lanish",
     "videoPause": "Videoni to‘xtatish",
     "videoPlay": "Videoni yoqish"
   },
@@ -81,8 +81,6 @@
     "sort": "Saralash",
     "sortNewest": "Avval yangilari",
     "sortNameAsc": "Nomi bo‘yicha A-Z",
-    "sortPriceAsc": "Avval arzonlari",
-    "sortPriceDesc": "Avval qimmatlari",
     "brand": "Brend",
     "inStockOnly": "Faqat mavjudlari",
     "nothingFound": "Mahsulot topilmadi",
@@ -97,8 +95,6 @@
     "preOrder": "Oldindan buyurtma",
     "onOrder": "Buyurtma asosida",
     "view": "Mahsulotni ko‘rish",
-    "priceOnRequest": "Narx so‘rov bo‘yicha",
-    "requestPrice": "Narxni bilish",
     "description": "Tavsif",
     "noDescription": "Tavsif tez orada qo‘shiladi. Bizga qo‘ng‘iroq qiling — model haqida batafsil aytamiz.",
     "specs": "Xususiyatlari",
@@ -106,15 +102,6 @@
     "gallery": "Mahsulot rasmlari",
     "brand": "Brend",
     "category": "Kategoriya"
-  },
-  "lead": {
-    "title": "Narxni bilish",
-    "text": "Kontaktlaringizni qoldiring — menejer qo‘ng‘iroq qilib narxni aytadi.",
-    "name": "Ismingiz",
-    "message": "Xabar",
-    "sent": "So‘rov yuborildi",
-    "sentText": "Ish vaqtida siz bilan bog‘lanamiz.",
-    "callback": "Qo‘ng‘iroq buyurtma qilish"
   },
   "search": {
     "title": "Qidiruv",
@@ -138,7 +125,6 @@
   },
   "contacts": {
     "title": "Kontaktlar",
-    "writeUs": "Bizga yozing",
     "workingHours": "Ish vaqti",
     "openMap": "Xaritada ochish"
   },
@@ -154,13 +140,13 @@
     "homeTitle": "Toshkentda trenajyorlar va fitnes jihozlari",
     "homeDescription": "Fitnes-klublar va uy uchun kardio va kuch trenajyorlari, erkin yuklar, aksessuarlar. O‘zbekiston bo‘ylab yetkazib berish, montaj, kafolat va servis.",
     "catalogTitle": "Trenajyorlar va fitnes jihozlari katalogi",
-    "catalogDescription": "United Sport katalogi: kardio va kuch trenajyorlari, skameykalar, ustunlar va aksessuarlar. Narx so‘rov bo‘yicha, Toshkent va butun O‘zbekiston bo‘ylab yetkazib berish.",
+    "catalogDescription": "United Sport katalogi: kardio va kuch trenajyorlari, skameykalar, ustunlar va aksessuarlar. Toshkent va butun O‘zbekiston bo‘ylab yetkazib berish, montaj va servis.",
     "categoryTitle": "{name} — Toshkentda",
     "categoryDescription": "{name}: United Sport katalogida {count, plural, other {# ta model}}. Toshkent va O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
     "productTitle": "{name} — {category}",
-    "productDescription": "{name} Toshkentda, «{category}» bo‘limi. Joriy narxni menejerdan bilib oling. O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
+    "productDescription": "{name} Toshkentda, «{category}» bo‘limi. O‘zbekiston bo‘ylab yetkazib berish, montaj, rasmiy kafolat va servis.",
     "brandTitle": "{name} O‘zbekistonda — katalog",
-    "brandDescription": "{name} jihozlari United Sport’da, Toshkent: model tanlash, narx so‘rov bo‘yicha, O‘zbekiston bo‘ylab yetkazib berish, montaj va servis.",
+    "brandDescription": "{name} jihozlari United Sport’da, Toshkent: model tanlash, O‘zbekiston bo‘ylab yetkazib berish, montaj va servis.",
     "brandsTitle": "Fitnes jihozlari brendlari",
     "blogTitle": "Trenajyorlar va zal ochish haqida maqolalar",
     "blogDescription": "Trenajyorni qanday tanlash, fitnes-klub ochish uchun nima kerak va jihozlarga qanday qarash — United Sport mutaxassislari maslahatlari.",
@@ -172,13 +158,9 @@
     "a1": "Ha. Toshkent va O‘zbekistonning barcha hududlariga yetkazib beramiz. Yirik jihozlarni zalga kiritib, joyida yig‘ib beramiz.",
     "q2": "Buyurtmani qancha kutish kerak?",
     "a2": "Mavjud mahsulotlarni 1–3 ish kunida yetkazib beramiz. Buyurtma asosidagi jihozlar muddatini menejer aniqlaydi.",
-    "q3": "Trenajyor narxini qanday bilish mumkin?",
-    "a3": "Mahsulot sahifasidagi narx so‘rash tugmasini bosing yoki bizga qo‘ng‘iroq qiling — menejer joriy narx va komplektatsiyani aytadi.",
     "q4": "Kafolat va servis bormi?",
     "a4": "Barcha jihozlarga ishlab chiqaruvchining rasmiy kafolati amal qiladi, muddati kafolat talonida ko‘rsatiladi. Diagnostika, ta’mirlash va ehtiyot qismlarni o‘z servis xizmatimiz ta’minlaydi.",
     "q5": "Zalni to‘liq jihozlab bera olasizmi?",
-    "a5": "Ha. Zalni loyihalaymiz, kardio va kuch jihozlarini tanlaymiz, yetkazib beramiz, yig‘amiz va xizmat ko‘rsatamiz. Fitnes-klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz.",
-    "q6": "Qanday to‘lash mumkin?",
-    "a6": "Qabul qilishda naqd pul yoki karta orqali, yuridik shaxslar esa bank o‘tkazmasi orqali."
+    "a5": "Ha. Zalni loyihalaymiz, kardio va kuch jihozlarini tanlaymiz, yetkazib beramiz, yig‘amiz va xizmat ko‘rsatamiz. Fitnes-klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz."
   }
 }

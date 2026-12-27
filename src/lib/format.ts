@@ -13,20 +13,6 @@ const INTL_LOCALE: Record<Locale, string> = {
   en: "en-US",
 };
 
-export function formatMoney(value: unknown, locale: Locale, currency = "UZS") {
-  const amount = toNumber(value);
-  try {
-    return new Intl.NumberFormat(INTL_LOCALE[locale], {
-      style: "currency",
-      currency,
-      maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
-    }).format(amount);
-  } catch {
-    // Unknown currency code from settings — fall back to a plain grouped number.
-    return `${new Intl.NumberFormat(INTL_LOCALE[locale]).format(amount)} ${currency}`;
-  }
-}
-
 export function formatDate(value: Date | string, locale: Locale) {
   const date = typeof value === "string" ? new Date(value) : value;
   return new Intl.DateTimeFormat(INTL_LOCALE[locale], {
@@ -45,10 +31,4 @@ export function formatDateTime(value: Date | string, locale: Locale = "ru") {
     hour: "2-digit",
     minute: "2-digit",
   }).format(date);
-}
-
-/** Loose phone check — Uzbek and Azerbaijani numbers, with or without +. */
-export function isValidPhone(input: string) {
-  const digits = input.replace(/\D/g, "");
-  return digits.length >= 9 && digits.length <= 15;
 }

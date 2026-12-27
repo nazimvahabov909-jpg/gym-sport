@@ -204,13 +204,6 @@ export function breadcrumbJsonLd(items: { name: string; url?: string }[]) {
   };
 }
 
-const AVAILABILITY = {
-  IN_STOCK: "https://schema.org/InStock",
-  OUT_OF_STOCK: "https://schema.org/OutOfStock",
-  PRE_ORDER: "https://schema.org/PreOrder",
-  ON_ORDER: "https://schema.org/BackOrder",
-} as const;
-
 type ProductLd = {
   name: string;
   description?: string | null;
@@ -219,14 +212,11 @@ type ProductLd = {
   category?: string | null;
   images: string[];
   url: string;
-  price: number;
-  priceOnRequest: boolean;
-  stockStatus: keyof typeof AVAILABILITY;
-  currency: string;
   /** The specification table, as name/value pairs. */
   specs?: { name: string; value: string }[];
 };
 
+/** The site only shows equipment, so there is no `offers` block. */
 export function productJsonLd(p: ProductLd) {
   return {
     "@context": "https://schema.org",
@@ -244,17 +234,6 @@ export function productJsonLd(p: ProductLd) {
       ? p.specs.map((s) => ({ "@type": "PropertyValue", name: s.name, value: s.value }))
       : undefined,
     image: p.images.map(absolute),
-    offers: {
-      "@type": "Offer",
-      url: p.url,
-      // Schema.org has no "call for price"; 0 with InStock would be a lie, so a
-      // quote-only product advertises availability without a price claim.
-      ...(p.priceOnRequest ? {} : { price: p.price, priceCurrency: p.currency }),
-      availability: AVAILABILITY[p.stockStatus],
-      itemCondition: "https://schema.org/NewCondition",
-      areaServed: "UZ",
-      seller: { "@id": organizationId() },
-    },
   };
 }
 

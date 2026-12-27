@@ -87,7 +87,6 @@ Başlanğıc əmri: **`npm start`** (portu Hostinger `PORT` dəyişəni ilə ver
    statistika rəqəmləri, blok şəkilləri.
 4. Admin → **Тексты сайта**: saytdakı bütün yazılar 3 dildə. Dəyişiklik
    bazada saxlanır və JSON fayllarının üstünə yazılır.
-5. Məhsul qiymətlərini təyin edin (hamısı «qiymət sorğu ilə» rejimindədir).
 
 ---
 

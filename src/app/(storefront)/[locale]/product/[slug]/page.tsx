@@ -6,9 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { locales, type Locale } from "@/i18n/routing";
 import { db } from "@/lib/db";
 import { staticParamsSafe } from "@/lib/safe-query";
-import { getSettings } from "@/lib/settings";
 import { movedTo } from "@/lib/slug-redirects";
-import { formatMoney, toNumber } from "@/lib/format";
 import {
   getCategoryPath,
   getProductBySlug,
@@ -29,7 +27,6 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/Section";
 import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductGrid } from "@/components/catalog/ProductCard";
-import { LeadDialog } from "@/components/catalog/LeadDialog";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -116,15 +113,12 @@ export default async function ProductPage({ params }: Props) {
   const product = translation.product;
   const categoryIds = product.categories.map((c) => c.categoryId);
 
-  const [t, settings, { path, category, text }, related] = await Promise.all([
+  const [t, { path, category, text }, related] = await Promise.all([
     getTranslations(),
-    getSettings(),
     describe(locale, translation),
     getRelatedProducts(locale, product.id, categoryIds, 8),
   ]);
 
-  const price = toNumber(product.price);
-  const priceOnRequest = product.priceOnRequest || price <= 0;
   const inStock = product.stockStatus === "IN_STOCK";
   const url = absolute(`/${locale}/product/${slug}`);
 
@@ -197,78 +191,6 @@ export default async function ProductPage({ params }: Props) {
             </p>
           ) : null}
 
-          <div className="mt-6 rounded-card border border-ink-100 bg-ink-50/50 p-5">
-            {priceOnRequest ? (
-              <p className="text-xl font-extrabold text-navy-800 md:text-2xl">
-                {t("product.priceOnRequest")}
-              </p>
-            ) : (
-              <p className="flex flex-wrap items-baseline gap-3">
-                <span className="text-3xl font-extrabold md:text-4xl">
-                  {formatMoney(price, locale, settings.currency)}
-                </span>
-                {product.oldPrice && toNumber(product.oldPrice) > price ? (
-                  <span className="text-base text-ink-400 line-through">
-                    {formatMoney(product.oldPrice, locale, settings.currency)}
-                  </span>
-                ) : null}
-              </p>
-            )}
-
-            <div className="mt-5 flex flex-col gap-3">
-              {/* No online checkout: every enquiry goes to the sales team. */}
-              <div className="flex gap-3">
-                <LeadDialog
-                locale={locale}
-                productId={product.id}
-                productName={translation.name}
-                variant="primary"
-                size="lg"
-                className="flex-1"
-                labels={{
-                  trigger: t("product.requestPrice"),
-                  title: t("lead.title"),
-                  text: t("lead.text"),
-                  name: t("lead.name"),
-                  phone: t("common.phone"),
-                  message: t("lead.message"),
-                  send: t("common.send"),
-                  sending: t("common.sending"),
-                  sent: t("lead.sent"),
-                  sentText: t("lead.sentText"),
-                  close: t("common.close"),
-                  required: t("common.required"),
-                  error: t("common.somethingWrong"),
-                }}
-              />
-              </div>
-              <LeadDialog
-                locale={locale}
-                productId={product.id}
-                productName={translation.name}
-                type="CALLBACK"
-                variant="outline"
-                size="lg"
-                className="w-full"
-                labels={{
-                  trigger: t("lead.callback"),
-                  title: t("lead.callback"),
-                  text: t("lead.text"),
-                  name: t("lead.name"),
-                  phone: t("common.phone"),
-                  message: t("lead.message"),
-                  send: t("common.send"),
-                  sending: t("common.sending"),
-                  sent: t("lead.sent"),
-                  sentText: t("lead.sentText"),
-                  close: t("common.close"),
-                  required: t("common.required"),
-                  error: t("common.somethingWrong"),
-                }}
-              />
-            </div>
-          </div>
-
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {[
               { Icon: Truck, text: t("home.benefits.delivery.title") },
@@ -280,41 +202,39 @@ export default async function ProductPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          <section className="mt-8 border-t border-ink-100 pt-8">
+            <h2 className="text-xl font-extrabold">{t("product.description")}</h2>
+            {translation.description ? (
+              <div
+                className="prose-cms mt-3"
+                dangerouslySetInnerHTML={{ __html: translation.description }}
+              />
+            ) : (
+              <p className="mt-3 text-base leading-relaxed text-ink-800">{text}</p>
+            )}
+          </section>
+
+          {product.specs.length ? (
+            <section className="mt-8">
+              <h2 className="text-xl font-extrabold">{t("product.specs")}</h2>
+              <dl className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
+                {product.specs.map((spec) => (
+                  <div key={spec.id} className="flex justify-between gap-4 py-3 text-[15px]">
+                    <dt className="text-ink-600">{spec.name}</dt>
+                    <dd className="text-right font-semibold text-ink-900">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
         </div>
       </div>
-
-      <section className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <h2 className="text-xl font-extrabold md:text-2xl">{t("product.description")}</h2>
-          {translation.description ? (
-            <div
-              className="prose-cms mt-4"
-              dangerouslySetInnerHTML={{ __html: translation.description }}
-            />
-          ) : (
-            <p className="mt-4 text-sm leading-relaxed text-ink-600">{text}</p>
-          )}
-        </div>
-
-        {product.specs.length ? (
-          <div>
-            <h2 className="text-xl font-extrabold md:text-2xl">{t("product.specs")}</h2>
-            <dl className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
-              {product.specs.map((spec) => (
-                <div key={spec.id} className="flex justify-between gap-4 py-3 text-sm">
-                  <dt className="text-ink-500">{spec.name}</dt>
-                  <dd className="text-right font-semibold text-ink-900">{spec.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        ) : null}
-      </section>
 
       {related.length ? (
         <section className="mt-14 lg:mt-20">
           <SectionHeading title={t("product.related")} />
-          <ProductGrid products={related} locale={locale} currency={settings.currency} />
+          <ProductGrid products={related} />
         </section>
       ) : null}
 
@@ -333,10 +253,6 @@ export default async function ProductPage({ params }: Props) {
               category: path.length ? category : null,
               images: product.images.map((i) => i.url),
               url,
-              price,
-              priceOnRequest,
-              stockStatus: product.stockStatus,
-              currency: settings.currency,
               specs: product.specs.map((spec) => ({ name: spec.name, value: spec.value })),
             }),
           ),

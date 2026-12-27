@@ -1,8 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import type { Locale } from "@/i18n/routing";
-import { formatMoney } from "@/lib/format";
 import type { ProductCardData } from "@/lib/queries/catalog";
 
 /**
@@ -13,13 +11,9 @@ import type { ProductCardData } from "@/lib/queries/catalog";
  */
 export async function ProductCard({
   product,
-  locale,
-  currency,
   priority = false,
 }: {
   product: ProductCardData;
-  locale: Locale;
-  currency: string;
   priority?: boolean;
 }) {
   const t = await getTranslations();
@@ -74,19 +68,6 @@ export async function ProductCard({
           ) : null}
 
           <div className="mt-auto w-full pt-3">
-            {product.priceOnRequest ? null : (
-              <p className="mb-3 flex flex-wrap items-baseline justify-center gap-2">
-                <span className="text-sm font-bold text-ink-900 md:text-base">
-                  {formatMoney(product.price, locale, currency)}
-                </span>
-                {product.oldPrice && product.oldPrice > product.price ? (
-                  <span className="text-xs text-ink-400 line-through">
-                    {formatMoney(product.oldPrice, locale, currency)}
-                  </span>
-                ) : null}
-              </p>
-            )}
-
             <Link
               href={`/product/${product.slug}`}
               className="flex h-10 w-full items-center justify-center border border-ink-900 px-2 font-display text-[11px] font-medium uppercase tracking-[0.08em] text-ink-900 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white md:h-11 md:text-[13px]"
@@ -102,14 +83,10 @@ export async function ProductCard({
 
 export async function ProductGrid({
   products,
-  locale,
-  currency,
   priorityCount = 0,
   variant = "grid",
 }: {
   products: ProductCardData[];
-  locale: Locale;
-  currency: string;
   priorityCount?: number;
   /** "rail" turns into a swipeable row on phones and a 4-up grid from md. */
   variant?: "grid" | "rail";
@@ -125,8 +102,6 @@ export async function ProductGrid({
         <ProductCard
           key={product.id}
           product={product}
-          locale={locale}
-          currency={currency}
           priority={i < priorityCount}
         />
       ))}

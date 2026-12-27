@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { PackageSearch } from "lucide-react";
 import type { Locale } from "@/i18n/routing";
 import { absolute, itemListJsonLd, jsonLdScript } from "@/lib/seo";
-import { getSettings } from "@/lib/settings";
 import {
   getBrandFacets,
   listProducts,
@@ -14,7 +13,7 @@ import { ProductGrid } from "./ProductCard";
 import { CatalogControls } from "./CatalogControls";
 import { Pagination } from "./Pagination";
 
-const SORTS: ProductSort[] = ["name", "newest", "priceAsc", "priceDesc"];
+const SORTS: ProductSort[] = ["name", "newest"];
 const PER_PAGE = 24;
 
 export type CatalogSearchParams = {
@@ -41,7 +40,7 @@ export async function CatalogView({
   basePath: string;
   query?: string;
 }) {
-  const [t, settings] = await Promise.all([getTranslations(), getSettings()]);
+  const t = await getTranslations();
 
   const sort = (SORTS.includes(searchParams.sort as ProductSort)
     ? searchParams.sort
@@ -92,8 +91,6 @@ export async function CatalogView({
           sortOptions: [
             { value: "name", label: t("catalog.sortNameAsc") },
             { value: "newest", label: t("catalog.sortNewest") },
-            { value: "priceAsc", label: t("catalog.sortPriceAsc") },
-            { value: "priceDesc", label: t("catalog.sortPriceDesc") },
           ],
         }}
       />
@@ -102,8 +99,6 @@ export async function CatalogView({
         {result.products.length ? (
           <ProductGrid
             products={result.products}
-            locale={locale}
-            currency={settings.currency}
             priorityCount={4}
           />
         ) : (

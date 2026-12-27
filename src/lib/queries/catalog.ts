@@ -1,7 +1,6 @@
 import { cache } from "react";
 import { db } from "@/lib/db";
 import type { Locale } from "@/i18n/routing";
-import { toNumber } from "@/lib/format";
 import { buildSafe } from "@/lib/safe-query";
 import type { Prisma } from "@/generated/prisma/client";
 
@@ -13,9 +12,6 @@ export type ProductCardData = {
   brand: string | null;
   image: string | null;
   imageAlt: string;
-  price: number;
-  oldPrice: number | null;
-  priceOnRequest: boolean;
   inStock: boolean;
   isNew: boolean;
 };
@@ -35,9 +31,6 @@ const cardSelect = (locale: Locale) =>
   ({
     id: true,
     sku: true,
-    price: true,
-    oldPrice: true,
-    priceOnRequest: true,
     stockStatus: true,
     isNew: true,
     brand: { select: { name: true } },
@@ -49,7 +42,6 @@ type CardRow = Prisma.ProductGetPayload<{ select: ReturnType<typeof cardSelect> 
 
 function toCard(row: CardRow): ProductCardData {
   const t = row.translations[0];
-  const price = toNumber(row.price);
   const name = t?.name ?? `#${row.id}`;
   return {
     id: row.id,
@@ -59,9 +51,6 @@ function toCard(row: CardRow): ProductCardData {
     brand: row.brand?.name ?? null,
     image: row.images[0]?.url ?? null,
     imageAlt: row.images[0]?.alt ?? name,
-    price,
-    oldPrice: row.oldPrice ? toNumber(row.oldPrice) : null,
-    priceOnRequest: row.priceOnRequest || price <= 0,
     inStock: row.stockStatus === "IN_STOCK",
     isNew: row.isNew,
   };
@@ -116,7 +105,12 @@ export const getCategoryTree = cache(async (locale: Locale): Promise<CategoryNod
   };
   roots.forEach(rollUp);
 
-  return roots;
+  // A section with nothing to show would only lead to an empty page.
+  const stocked = (list: CategoryNode[]): CategoryNode[] =>
+    list
+      .filter((node) => node.productCount > 0)
+      .map((node) => ({ ...node, children: stocked(node.children) }));
+  return stocked(roots);
   }, []),
 );
 
@@ -174,13 +168,11 @@ export const getCategoryBranchIds = cache(async (categoryId: number): Promise<nu
 
 // ─── Products ───────────────────────────────────────────────────────────────
 
-export type ProductSort = "newest" | "name" | "priceAsc" | "priceDesc";
+export type ProductSort = "newest" | "name";
 
 const ORDER_BY: Record<ProductSort, Prisma.ProductOrderByWithRelationInput[]> = {
   newest: [{ createdAt: "desc" }, { id: "desc" }],
   name: [{ sortOrder: "asc" }, { id: "asc" }],
-  priceAsc: [{ price: "asc" }, { id: "asc" }],
-  priceDesc: [{ price: "desc" }, { id: "asc" }],
 };
 
 export type ProductListParams = {

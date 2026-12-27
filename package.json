@@ -12,7 +12,6 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "typecheck": "tsc --noEmit",
-    "e2e:order": "node scripts/dev/e2e-order.mjs",
     "e2e:admin": "node scripts/dev/e2e-admin.mjs",
     "e2e:admin-write": "node scripts/dev/e2e-admin-write.mjs",
     "check:locales": "node scripts/dev/check-locales.mjs",

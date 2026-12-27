@@ -2,9 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { db } from "@/lib/db";
-import { formatMoney } from "@/lib/format";
 import { locales } from "@/i18n/routing";
-import { getSettings } from "@/lib/settings";
 import { EmptyState, PageHeader, StatusBadge, Table } from "@/components/admin/ui";
 import { STOCK_STATUS_LABELS } from "@/lib/admin/labels";
 import { ProductActiveToggle } from "@/components/admin/ProductActiveToggle";
@@ -43,8 +41,7 @@ export default async function AdminProductsPage({
       : {}),
   };
 
-  const [settings, products, total, categories] = await Promise.all([
-    getSettings(),
+  const [products, total, categories] = await Promise.all([
     db.product.findMany({
       where,
       orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
@@ -53,8 +50,6 @@ export default async function AdminProductsPage({
       select: {
         id: true,
         sku: true,
-        price: true,
-        priceOnRequest: true,
         isActive: true,
         stockStatus: true,
         brand: { select: { name: true } },
@@ -138,7 +133,6 @@ export default async function AdminProductsPage({
               <th>Название</th>
               <th>Бренд</th>
               <th>Наличие</th>
-              <th className="text-right">Цена</th>
               <th className="text-right">Показ</th>
             </>
           }
@@ -173,13 +167,6 @@ export default async function AdminProductsPage({
                   status={product.stockStatus === "IN_STOCK" ? "DELIVERED" : "CANCELLED"}
                   label={STOCK_STATUS_LABELS[product.stockStatus]}
                 />
-              </td>
-              <td className="whitespace-nowrap text-right font-bold">
-                {product.priceOnRequest ? (
-                  <span className="text-navy-800">по запросу</span>
-                ) : (
-                  formatMoney(product.price, "ru", settings.currency)
-                )}
               </td>
               <td className="text-right">
                 <ProductActiveToggle productId={product.id} isActive={product.isActive} />

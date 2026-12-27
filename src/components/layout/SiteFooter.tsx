@@ -6,7 +6,6 @@ import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
 import { getCategoryTree } from "@/lib/queries/catalog";
 import { db } from "@/lib/db";
-import { buttonClass } from "@/components/ui/Button";
 import { SocialLinks, socialLinks } from "./SocialLinks";
 
 /** Small print: goes in the bottom bar instead of the information column. */
@@ -105,12 +104,6 @@ export async function SiteFooter({
               );
             })}
           </ul>
-          <Link
-            href="/contacts"
-            className={buttonClass("primary", "md", "mt-5 w-full whitespace-normal! text-center sm:w-auto")}
-          >
-            {t("lead.callback")}
-          </Link>
         </div>
 
         <nav aria-label={t("footer.catalogue")}>

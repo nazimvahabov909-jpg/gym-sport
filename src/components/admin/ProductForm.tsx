@@ -282,36 +282,9 @@ export function ProductForm({
 
         <Card className="p-5">
           <h2 className="font-display text-sm font-bold uppercase tracking-wider text-ink-500">
-            Цена и наличие
+            Наличие
           </h2>
           <div className="mt-4 space-y-4">
-            <Checkbox
-              label="Цена по запросу"
-              checked={value.priceOnRequest}
-              onChange={(e) => patch({ priceOnRequest: e.target.checked })}
-            />
-            <Field label="Цена">
-              <Input
-                type="number"
-                min={0}
-                step="0.01"
-                disabled={value.priceOnRequest}
-                value={value.price}
-                onChange={(e) => patch({ price: Math.max(0, Number(e.target.value) || 0) })}
-              />
-            </Field>
-            <Field label="Старая цена" hint="Показывается зачёркнутой">
-              <Input
-                type="number"
-                min={0}
-                step="0.01"
-                disabled={value.priceOnRequest}
-                value={value.oldPrice ?? ""}
-                onChange={(e) =>
-                  patch({ oldPrice: e.target.value === "" ? null : Math.max(0, Number(e.target.value) || 0) })
-                }
-              />
-            </Field>
             <Field label="Наличие">
               <Select
                 value={value.stockStatus}

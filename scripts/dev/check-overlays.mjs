@@ -31,8 +31,6 @@ const probe = `(() => {
 const cases = [
   { name: "mobil menyu", url: "/ru", open: 'b => b.getAttribute("aria-label") === "Меню"', full: true },
   { name: "filtr paneli", url: "/ru/catalog", open: 'b => (b.textContent || "").includes("Фильтры")', full: true },
-  { name: "qiymət sorğusu", url: "/ru/product/ferro-abb-crunch", open: 'b => (b.textContent || "").includes("Узнать цену") || (b.textContent || "").includes("Заказать звонок")', full: false },
-  { name: "əlaqə formu", url: "/ru/contacts", open: 'b => (b.textContent || "").includes("Заказать звонок")', full: false },
 ];
 
 let bad = 0;

@@ -39,7 +39,7 @@
     "brandsTitle": "Our brands",
     "blogTitle": "From the blog",
     "seoTitle": "Sports equipment for fitness clubs and gyms. Home training machines.",
-    "seoText": "Our catalogue covers everything a fitness club in Tashkent needs: strength and cardio machines, fitness accessories, free weights, storage racks and flooring — quality equipment at fair prices. Fitting out a full gym with us is straightforward.",
+    "seoText": "Our catalogue covers everything a fitness club in Tashkent needs: strength and cardio machines, fitness accessories, free weights, storage racks and flooring — quality equipment for any floor. Fitting out a full gym with us is straightforward.",
     "benefits": {
       "delivery": {
         "title": "Delivery across Uzbekistan",
@@ -69,7 +69,7 @@
     "turnkeyText": "From equipment layout and flooring to on-site assembly and ongoing service. We work with clubs, hotels and corporate gyms across Uzbekistan.",
     "statsTitle": "Equipping gyms that are built for results",
     "ctaTitle": "Let’s design your next gym",
-    "ctaButton": "Request a consultation",
+    "ctaButton": "Contact us",
     "videoPause": "Pause video",
     "videoPlay": "Play video"
   },
@@ -81,8 +81,6 @@
     "sort": "Sort",
     "sortNewest": "Newest first",
     "sortNameAsc": "Name A-Z",
-    "sortPriceAsc": "Price: low to high",
-    "sortPriceDesc": "Price: high to low",
     "brand": "Brand",
     "inStockOnly": "In stock only",
     "nothingFound": "No products found",
@@ -97,8 +95,6 @@
     "preOrder": "Pre-order",
     "onOrder": "On order",
     "view": "View product",
-    "priceOnRequest": "Price on request",
-    "requestPrice": "Request a price",
     "description": "Description",
     "noDescription": "A full description is on its way. Call us and we will walk you through this model.",
     "specs": "Specifications",
@@ -106,15 +102,6 @@
     "gallery": "Product photos",
     "brand": "Brand",
     "category": "Category"
-  },
-  "lead": {
-    "title": "Request a price",
-    "text": "Leave your contacts and a manager will call you back with the current price.",
-    "name": "Your name",
-    "message": "Message",
-    "sent": "Request sent",
-    "sentText": "We will get back to you during business hours.",
-    "callback": "Request a call"
   },
   "search": {
     "title": "Search",
@@ -138,7 +125,6 @@
   },
   "contacts": {
     "title": "Contacts",
-    "writeUs": "Write to us",
     "workingHours": "Opening hours",
     "openMap": "Open on the map"
   },
@@ -154,13 +140,13 @@
     "homeTitle": "Gym and fitness equipment in Tashkent",
     "homeDescription": "Cardio and strength machines, free weights and accessories for gyms and homes. Delivery across Uzbekistan, installation, warranty and service.",
     "catalogTitle": "Gym and fitness equipment catalogue",
-    "catalogDescription": "The United Sport catalogue: cardio and strength machines, benches, racks and accessories. Prices on request, delivery in Tashkent and across Uzbekistan.",
+    "catalogDescription": "The United Sport catalogue: cardio and strength machines, benches, racks and accessories. Delivery in Tashkent and across Uzbekistan, installation and service.",
     "categoryTitle": "{name} in Tashkent",
     "categoryDescription": "{name}: {count, plural, one {# model} other {# models}} in the United Sport catalogue. Delivery in Tashkent and across Uzbekistan, installation, official warranty and service.",
     "productTitle": "{name} — {category}",
-    "productDescription": "{name} in Tashkent, from our “{category}” range. Ask a manager for the current price. Delivery across Uzbekistan, installation, official warranty and service.",
+    "productDescription": "{name} in Tashkent, from our “{category}” range. Delivery across Uzbekistan, installation, official warranty and service.",
     "brandTitle": "{name} in Uzbekistan — catalogue",
-    "brandDescription": "{name} equipment at United Sport, Tashkent: help choosing a model, prices on request, delivery across Uzbekistan, installation and service.",
+    "brandDescription": "{name} equipment at United Sport, Tashkent: help choosing a model, delivery across Uzbekistan, installation and service.",
     "brandsTitle": "Fitness equipment brands",
     "blogTitle": "Articles on gym equipment and opening a gym",
     "blogDescription": "How to choose a machine, what it takes to open a gym and how to look after equipment — advice from United Sport.",
@@ -172,13 +158,9 @@
     "a1": "Yes. We deliver in Tashkent and to every region of Uzbekistan. Large machines are carried into the room and assembled on site.",
     "q2": "How long does delivery take?",
     "a2": "Items in stock are delivered within 1–3 working days. For equipment made to order, a manager confirms the lead time.",
-    "q3": "How do I find out the price?",
-    "a3": "Use the price request button on the product page or call us — a manager will confirm the current price and configuration.",
     "q4": "Is there a warranty and after-sales service?",
     "a4": "All equipment carries the manufacturer’s official warranty; the term is stated on the warranty card. Diagnostics, repairs and spare parts are handled by our own service team.",
     "q5": "Can you fit out a whole gym?",
-    "a5": "Yes. We plan the room, choose the cardio and strength equipment, deliver, assemble and maintain it. We work with fitness clubs, hotels and corporate gyms.",
-    "q6": "How can I pay?",
-    "a6": "In cash or by card on delivery; companies can pay by bank transfer."
+    "a5": "Yes. We plan the room, choose the cardio and strength equipment, deliver, assemble and maintain it. We work with fitness clubs, hotels and corporate gyms."
   }
 }

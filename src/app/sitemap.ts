@@ -46,8 +46,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const [categories, products, brands, pages, posts] = await Promise.all([
+      // Same rule as the menus: sections with nothing in them stay out.
       db.category.findMany({
-        where: { isActive: true },
+        where: {
+          isActive: true,
+          OR: [
+            { products: { some: { product: { isActive: true } } } },
+            { children: { some: { isActive: true, products: { some: { product: { isActive: true } } } } } },
+          ],
+        },
         select: { updatedAt: true, translations },
       }),
       db.product.findMany({

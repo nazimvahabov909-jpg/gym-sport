@@ -28,7 +28,6 @@ const GROUPS: Record<string, string> = {
   footer: "Подвал",
   catalog: "Каталог",
   product: "Товар",
-  lead: "Заявки",
   brands: "Бренды",
   blog: "Блог",
   contacts: "Контакты",

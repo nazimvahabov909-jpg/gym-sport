@@ -236,8 +236,6 @@ export default async function HomePage({ params }: Props) {
             </Reveal>
             <ProductGrid
               products={featured.slice(0, 4)}
-              locale={locale}
-              currency={settings.currency}
               variant="rail"
             />
           </div>
@@ -256,8 +254,6 @@ export default async function HomePage({ params }: Props) {
             </Reveal>
             <ProductGrid
               products={latest}
-              locale={locale}
-              currency={settings.currency}
               priorityCount={0}
             />
           </div>

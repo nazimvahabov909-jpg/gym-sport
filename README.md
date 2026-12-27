@@ -112,7 +112,8 @@ npm run messages
 - Admin → **Обзор**-da «SEO и готовность сайта» bloku çatışmayanları göstərir
 - Məhsul, bloq, info və əlaqə səhifələri **statik** render olunur
 
-Saytda müştəri qeydiyyatı və kabinet yoxdur; giriş yalnız admin paneli üçündür.
+Sayt yalnız baxış üçündür: qiymət, müraciət forması, müştəri qeydiyyatı və
+kabinet yoxdur; giriş yalnız admin paneli üçündür.
 
 ---
 
@@ -130,7 +131,6 @@ Saytda müştəri qeydiyyatı və kabinet yoxdur; giriş yalnız admin paneli ü
 | `npm run db:studio` | Prisma Studio |
 | `npm run db:clean` | e2e test məlumatlarını silir |
 | `npm run messages` | UI tərcümə fayllarını yenidən yaradır |
-| `npm run e2e:order` | qonaq kimi: səbət → checkout → sifariş |
 | `npm run e2e:admin` | admin panelin bütün bölmələri |
 | `npm run e2e:admin-write` | admin redaktəsinin mağazaya çatması |
 | `npm run check:locales` | 4 dildə əsas səhifələr + canonical/hreflang |
@@ -149,10 +149,8 @@ ona görə ayrıca brauzer yüklənmir.
 `npm run db:import` onu bazaya yazır və təkrar işə salmaq təhlükəsizdir —
 məhsullar `legacyId`, kateqoriyalar `key`, brendlər `slug` ilə tutuşdurulur.
 
-Mənbə saytda təsvir və qiymət yox idi, ona görə bütün məhsullar
-**«qiymət sorğu ilə»** rejimində import olunur. Qiymətləri və təsvirləri
-admin panelindən doldurursunuz; sifariş verildikdə qiyməti olmayan pozisiyalar
-`needsQuote` ilə işarələnir və menecer onları admin paneldə təyin edir.
+Mənbə saytda təsvir yox idi; təsvirləri admin panelindən doldurursunuz.
+Qiymətlər saytda göstərilmir.
 
 Mənbə bazasının bir hissəsi cp1251 kodlaşması ilə xarab olmuşdu
 («Эспандеры» → «Р­СЃРїР°РЅРґРµСЂС‹»); scraper bunu avtomatik bərpa edir.
