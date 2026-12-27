@@ -91,12 +91,6 @@ M = {
  "От расстановки тренажёров и напольных покрытий до сборки на месте и сервисного обслуживания. Работаем с клубами, отелями и корпоративными залами по всему Узбекистану.",
  "Trenajyorlarni joylashtirish va pol qoplamalaridan tortib, joyida yig‘ish va servisgacha. O‘zbekiston bo‘ylab klublar, mehmonxonalar va korporativ zallar bilan ishlaymiz.",
  "From equipment layout and flooring to on-site assembly and ongoing service. We work with clubs, hotels and corporate gyms across Uzbekistan."),
-"home.heroFormTitle": ("Начните прямо сейчас", "Hoziroq boshlang", "Get started today"),
-"home.heroFormText": (
- "Оставьте контакты — эксперт по оборудованию свяжется с вами.",
- "Kontaktlaringizni qoldiring — jihozlar bo‘yicha mutaxassis siz bilan bog‘lanadi.",
- "Leave your details and an equipment expert will get in touch."),
-"home.heroFormSubmit": ("Отправить заявку", "So‘rov yuborish", "Submit request"),
 "home.statsTitle": (
  "Оснащаем залы, которые работают на результат",
  "Natija uchun ishlaydigan zallarni jihozlaymiz",

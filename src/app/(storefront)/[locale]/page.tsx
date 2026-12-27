@@ -64,8 +64,8 @@ function stillFor(video: string | null) {
 }
 
 /**
- * The home page follows Core Health & Fitness section for section: video hero
- * with a "get started" card, category tiles, the orange-figure stats band,
+ * The home page follows Core Health & Fitness section for section: video hero,
+ * category cards, the orange-figure stats band,
  * a charcoal split block with a diagonal photo, product cards,
  * a dark list of articles, and a closing call to action.
  */
@@ -125,18 +125,6 @@ export default async function HomePage({ params }: Props) {
         slides={slides}
         headline={t("home.heroTitle")}
         videoLabels={{ pause: t("home.videoPause"), play: t("home.videoPlay") }}
-        form={{
-          title: t("home.heroFormTitle"),
-          text: t("home.heroFormText"),
-          name: t("lead.name"),
-          phone: t("common.phone"),
-          email: t("common.email"),
-          submit: t("home.heroFormSubmit"),
-          sending: t("common.sending"),
-          sent: t("lead.sent"),
-          sentText: t("lead.sentText"),
-          error: t("common.somethingWrong"),
-        }}
       />
 
       {/* ── Categories: first thing under the hero ───────────────────── */}

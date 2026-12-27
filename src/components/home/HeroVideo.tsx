@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image, { getImageProps } from "next/image";
 import { Pause, Play } from "lucide-react";
-import { HeroLeadForm, type HeroLeadLabels } from "./HeroLeadForm";
 
 export type HeroSlide = {
   id: number;
@@ -20,8 +19,7 @@ const PHONE_QUERY = "(max-width: 767px)";
 
 /**
  * Full-bleed hero in the Core Health & Fitness manner: moving footage edge to
- * edge, a darkened left side for the headline, and a "get started" card on
- * the right on wide screens.
+ * edge and a darkened left side for the headline.
  *
  * The video source is picked on the client — phones get the portrait cut —
  * so the server renders only the poster and no device downloads both files.
@@ -34,7 +32,6 @@ export function HeroVideo({
   posterMobile,
   slides,
   headline,
-  form,
   videoLabels,
 }: {
   video: string | null;
@@ -44,7 +41,6 @@ export function HeroVideo({
   posterMobile?: string | null;
   slides: HeroSlide[];
   headline: string;
-  form: HeroLeadLabels;
   videoLabels: { pause: string; play: string };
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -135,7 +131,7 @@ export function HeroVideo({
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10 lg:bg-gradient-to-r lg:from-black/70 lg:via-black/30 lg:to-transparent" />
       </div>
 
-      <div className="container-page grid min-h-[min(62svh,32rem)] grid-cols-1 items-end gap-10 pb-12 pt-24 md:min-h-[38rem] md:pb-16 lg:min-h-[44rem] lg:grid-cols-[1fr_26rem] lg:items-center lg:py-20 xl:gap-20">
+      <div className="container-page grid min-h-[min(62svh,32rem)] grid-cols-1 items-end pb-12 pt-24 md:min-h-[38rem] md:pb-16 lg:min-h-[44rem] lg:items-center lg:py-20">
         <div className="min-w-0 max-w-3xl">
           <h1 className="h-display hyphens-auto text-[1.75rem] leading-[1.1] sm:text-5xl lg:text-[3.25rem] xl:text-[3.6rem]">
             {headline}
@@ -157,10 +153,6 @@ export function HeroVideo({
               ))}
             </div>
           ) : null}
-        </div>
-
-        <div className="hidden lg:block">
-          <HeroLeadForm labels={form} />
         </div>
       </div>
 
