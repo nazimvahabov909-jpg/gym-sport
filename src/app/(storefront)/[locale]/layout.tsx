@@ -9,6 +9,7 @@ import { getBrands } from "@/lib/queries/catalog";
 import { INDEXABLE, jsonLdScript, organizationJsonLd, SITE_NAME, siteUrl } from "@/lib/seo";
 import { SessionProvider } from "@/components/layout/SessionProvider";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { FloatingSocials } from "@/components/layout/FloatingSocials";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "@/app/globals.css";
@@ -104,6 +105,7 @@ export default async function StorefrontLayout({
             {children}
           </main>
           <SiteFooter locale={locale as Locale} settings={settings} />
+          <FloatingSocials settings={settings} />
           <BottomNav
             labels={{
               nav: t("common.menu"),

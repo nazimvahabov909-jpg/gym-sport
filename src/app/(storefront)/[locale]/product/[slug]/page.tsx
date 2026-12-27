@@ -154,7 +154,8 @@ export default async function ProductPage({ params }: Props) {
         />
 
         <div>
-          {product.brand ? (
+          {/* A brand hidden in admin has no page to link to. */}
+          {product.brand?.isActive ? (
             <Link
               href={`/brands/${product.brand.slug}`}
               className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600"

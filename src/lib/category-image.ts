@@ -5,7 +5,7 @@ import type { CategoryNode } from "@/lib/queries/catalog";
  * the old photo tiles have a grey studio backdrop, so product shots stand in.
  */
 const CUTOUTS: Record<string, string> = {
-  "/media/categories/category1.jpg": "/media/products/83.jpg",
+  "/media/categories/category1.jpg": "/media/products/252.jpg",
   "/media/categories/category2.jpg": "/media/products/20.jpg",
 };
 

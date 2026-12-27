@@ -418,7 +418,7 @@ export async function getBrandFacets(params: {
   if (grouped.length === 0) return [];
 
   const brands = await db.brand.findMany({
-    where: { id: { in: grouped.map((g) => g.brandId!).filter(Boolean) } },
+    where: { isActive: true, id: { in: grouped.map((g) => g.brandId!).filter(Boolean) } },
     select: { id: true, name: true, slug: true },
     orderBy: { sortOrder: "asc" },
   });
