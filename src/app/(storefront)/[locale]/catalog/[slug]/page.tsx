@@ -117,10 +117,6 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             </span>
           ) : null}
         </div>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
-          {translation.description ||
-            t("seo.categoryDescription", { name: translation.name, count: node?.productCount ?? 0 })}
-        </p>
       </header>
 
       <CatalogView
