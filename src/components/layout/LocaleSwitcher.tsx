@@ -54,7 +54,7 @@ export function LocaleSwitcher({ current }: { current: Locale }) {
                 href={hrefFor(locale)}
                 aria-current={locale === current ? "true" : undefined}
                 className={`flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm transition hover:bg-ink-50 ${
-                  locale === current ? "font-semibold text-brand-600" : "text-ink-700"
+                  locale === current ? "font-semibold text-brand-800" : "text-ink-700"
                 }`}
               >
                 {localeLabels[locale]}

@@ -151,7 +151,7 @@ export default async function ProductPage({ params }: Props) {
           {product.brand?.isActive ? (
             <Link
               href={`/brands/${product.brand.slug}`}
-              className="text-xs font-bold uppercase tracking-[0.16em] text-brand-600"
+              className="text-xs font-bold uppercase tracking-[0.16em] text-brand-800"
             >
               {product.brand.name}
             </Link>
@@ -161,7 +161,7 @@ export default async function ProductPage({ params }: Props) {
             {translation.name}
           </h1>
 
-          <dl className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <dl className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-base">
             {product.sku ? (
               <div className="flex gap-2">
                 <dt className="text-ink-500">{t("product.sku")}:</dt>
@@ -172,7 +172,7 @@ export default async function ProductPage({ params }: Props) {
               <dt className="sr-only">{t("product.availability")}</dt>
               <dd
                 className={`flex items-center gap-1.5 font-semibold ${
-                  inStock ? "text-emerald-600" : "text-ink-500"
+                  inStock ? "text-emerald-700" : "text-ink-500"
                 }`}
               >
                 {inStock ? (
@@ -186,7 +186,7 @@ export default async function ProductPage({ params }: Props) {
           </dl>
 
           {translation.shortDescription ? (
-            <p className="mt-5 text-sm leading-relaxed text-ink-600">
+            <p className="mt-5 text-base leading-relaxed text-ink-600">
               {translation.shortDescription}
             </p>
           ) : null}
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: Props) {
               { Icon: Truck, text: t("home.benefits.delivery.title") },
               { Icon: BadgeCheck, text: t("home.benefits.warranty.title") },
             ].map(({ Icon, text }) => (
-              <li key={text} className="flex items-center gap-2.5 text-sm text-ink-600">
+              <li key={text} className="flex items-center gap-2.5 text-base text-ink-700">
                 <Icon className="size-4 shrink-0 text-brand-600" aria-hidden />
                 {text}
               </li>
@@ -220,7 +220,7 @@ export default async function ProductPage({ params }: Props) {
               <h2 className="text-xl font-extrabold">{t("product.specs")}</h2>
               <dl className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
                 {product.specs.map((spec) => (
-                  <div key={spec.id} className="flex justify-between gap-4 py-3 text-[15px]">
+                  <div key={spec.id} className="flex justify-between gap-4 py-3 text-base">
                     <dt className="text-ink-600">{spec.name}</dt>
                     <dd className="text-right font-semibold text-ink-900">{spec.value}</dd>
                   </div>

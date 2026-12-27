@@ -34,7 +34,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         {query.length >= 2 ? (
           <CatalogView locale={locale} searchParams={sp} query={query} basePath="/search" />
         ) : (
-          <p className="rounded-card border border-dashed border-ink-200 px-6 py-16 text-center text-sm text-ink-500">
+          <p className="rounded-card border border-dashed border-ink-200 px-6 py-16 text-center text-base text-ink-500">
             {t("common.searchPlaceholder")}
           </p>
         )}

@@ -43,7 +43,7 @@ export async function SiteFooter({
 
   const heading = "text-base font-bold text-white";
   const link =
-    "inline-block py-1.5 text-[15px] leading-snug text-navy-200 transition hover:text-brand-400";
+    "inline-block py-1.5 text-base leading-snug text-navy-200 transition hover:text-brand-400";
 
   const contacts = [
     {
@@ -73,7 +73,7 @@ export async function SiteFooter({
               className="h-9 w-auto"
             />
           </span>
-          <p className="mt-4 max-w-xs text-[15px] leading-relaxed">{t("common.tagline")}</p>
+          <p className="mt-4 max-w-xs text-base leading-relaxed">{t("common.tagline")}</p>
           <SocialLinks links={socials} variant="footer" className="mt-5" />
         </div>
 
@@ -82,7 +82,7 @@ export async function SiteFooter({
           <ul className="mt-4 space-y-1">
             {contacts.map(({ Icon, label, href, strong }) => {
               const text = `min-w-0 [overflow-wrap:anywhere] ${
-                strong ? "text-lg font-bold text-white" : "text-[15px]"
+                strong ? "text-lg font-bold text-white" : "text-base"
               }`;
               return (
                 <li key={label} className="flex min-h-10 items-center gap-3">
@@ -145,7 +145,7 @@ export async function SiteFooter({
 
       {/* Right padding keeps the small print clear of the floating buttons. */}
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-5 text-[13px] text-navy-300 md:flex-row md:items-center md:justify-between">
+        <div className="container-page flex flex-col gap-3 py-5 text-sm text-navy-200 md:flex-row md:items-center md:justify-between">
           <p className="pr-16 md:pr-0">
             © {new Date().getFullYear()} United Sport. {t("footer.rights")}.
           </p>

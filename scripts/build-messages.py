@@ -129,7 +129,7 @@ M = {
 "product.outOfStock": ("Нет в наличии", "Mavjud emas", "Out of stock"),
 "product.preOrder": ("Предзаказ", "Oldindan buyurtma", "Pre-order"),
 "product.onOrder": ("Под заказ", "Buyurtma asosida", "On order"),
-"product.view": ("Смотреть товар", "Mahsulotni ko‘rish", "View product"),
+"product.view": ("Подробнее", "Batafsil", "Details"),
 "product.description": ("Описание", "Tavsif", "Description"),
 "product.noDescription": (
  "Описание скоро появится. Позвоните нам — расскажем всё об этой модели.",

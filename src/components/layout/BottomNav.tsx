@@ -31,8 +31,8 @@ export function BottomNav({ labels }: { labels: Labels }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-full flex-col items-center justify-center gap-1 text-[10px] font-semibold tracking-tight ${
-                  active ? "text-brand-700" : "text-ink-600"
+                className={`flex h-full flex-col items-center justify-center gap-1 text-[12px] font-semibold tracking-tight ${
+                  active ? "text-brand-800" : "text-ink-600"
                 }`}
               >
                 <Icon className="size-[1.375rem]" strokeWidth={active ? 2.25 : 1.75} aria-hidden />

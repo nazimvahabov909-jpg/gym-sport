@@ -113,7 +113,7 @@ export async function SiteHeader({
                 <li key={category.id} className="group relative">
                   <Link
                     href={`/catalog/${category.slug}`}
-                    className="flex h-full items-center gap-1 whitespace-nowrap px-2.5 font-display text-sm font-semibold uppercase tracking-[0.02em] text-navy-400 transition group-hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
+                    className="flex h-full items-center gap-1 whitespace-nowrap px-2.5 font-display text-xs font-semibold uppercase tracking-[0.02em] text-navy-600 transition group-hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
                   >
                     {category.name}
                     {category.children.length ? (
@@ -148,7 +148,7 @@ export async function SiteHeader({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex h-full items-center whitespace-nowrap px-2.5 font-display text-sm font-semibold uppercase tracking-[0.02em] text-navy-400 transition hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
+                    className="flex h-full items-center whitespace-nowrap px-2.5 font-display text-xs font-semibold uppercase tracking-[0.02em] text-navy-600 transition hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
                   >
                     {item.label}
                   </Link>

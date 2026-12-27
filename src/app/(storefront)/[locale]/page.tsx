@@ -192,11 +192,11 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="px-5 py-14 sm:px-8 lg:py-20 lg:pl-6 lg:pr-[max(2rem,calc((100vw-82rem)/2+1.5rem))]">
             <Reveal>
-              <p className="eyebrow">{t("home.turnkeyEyebrow")}</p>
+              <p className="eyebrow text-brand-400!">{t("home.turnkeyEyebrow")}</p>
               <h2 className="h-display mt-3 text-[1.75rem] md:text-[2.5rem]">
                 {t("home.turnkeyTitle")}
               </h2>
-              <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-white/85">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90">
                 {t("home.turnkeyText")}
               </p>
 
@@ -208,7 +208,7 @@ export default async function HomePage({ params }: Props) {
                       <span className="block text-sm font-semibold uppercase tracking-wide">
                         {title}
                       </span>
-                      <span className="mt-1 block text-sm font-light text-white/65">{text}</span>
+                      <span className="mt-1 block text-base text-white/80">{text}</span>
                     </span>
                   </li>
                 ))}
@@ -287,7 +287,7 @@ export default async function HomePage({ params }: Props) {
                       <h3 className="clamp-2 text-lg font-semibold leading-snug transition group-hover:text-brand-400 md:text-2xl">
                         {post.title}
                       </h3>
-                      <p className="mt-3 text-sm font-light uppercase tracking-wide text-white/70 md:mt-6">
+                      <p className="mt-3 text-sm uppercase tracking-wide text-white/85 md:mt-6">
                         <time dateTime={post.publishedAt.toISOString()}>
                           {formatDate(post.publishedAt, locale)}
                         </time>
@@ -325,7 +325,7 @@ export default async function HomePage({ params }: Props) {
         </div>
         <div className="container-page mt-16 max-w-4xl border-t border-ink-100 pt-12 text-left">
           <h2 className="h-display text-lg md:text-xl">{t("home.seoTitle")}</h2>
-          <p className="mt-4 text-sm font-light leading-relaxed text-ink-600 md:text-[15px]">
+          <p className="mt-4 text-base leading-relaxed text-ink-700">
             {t("home.seoText")}
           </p>
 
@@ -333,14 +333,14 @@ export default async function HomePage({ params }: Props) {
           <div className="mt-4 divide-y divide-ink-100 border-y border-ink-100">
             {faq.map((item) => (
               <details key={item.question} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-ink-900 transition hover:text-brand-600 md:text-[15px] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-semibold text-ink-900 transition hover:text-brand-600 [&::-webkit-details-marker]:hidden">
                   <h3>{item.question}</h3>
                   <ChevronRight
                     className="size-4 shrink-0 text-brand-600 transition group-open:rotate-90"
                     aria-hidden
                   />
                 </summary>
-                <p className="pb-5 pr-8 text-sm font-light leading-relaxed text-ink-600 md:text-[15px]">
+                <p className="pb-5 pr-8 text-base leading-relaxed text-ink-700">
                   {item.answer}
                 </p>
               </details>

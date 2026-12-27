@@ -25,11 +25,11 @@ type Labels = {
 
 const ROW =
   "flex w-full items-center justify-between gap-3 border-b border-ink-100 px-5 py-4 " +
-  "font-display text-[15px] font-semibold uppercase tracking-[0.04em] transition hover:text-brand-600";
+  "font-display text-base font-semibold uppercase tracking-[0.04em] transition hover:text-brand-600";
 
 const CATEGORY_ROW =
   "flex w-full items-center gap-3.5 border-b border-ink-100 px-5 py-2.5 text-left " +
-  "text-[15px] font-semibold text-ink-900 transition hover:text-brand-600";
+  "text-base font-semibold text-ink-900 transition hover:text-brand-600";
 
 function CategoryLabel({ category }: { category: CategoryNode }) {
   const image = categoryImage(category);
@@ -132,7 +132,7 @@ export function MobileMenu({
                 <li>
                   <Link href="/catalog" onClick={close} className={ROW}>
                     {labels.catalog}
-                    <span className="shrink-0 text-xs text-brand-700">{labels.viewAll}</span>
+                    <span className="shrink-0 text-xs text-brand-800">{labels.viewAll}</span>
                   </Link>
                 </li>
                 {categories.map((category) => (

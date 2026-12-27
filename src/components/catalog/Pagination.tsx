@@ -54,7 +54,7 @@ export async function Pagination({
         <span key={p} className="flex items-center gap-1.5">
           {i > 0 && p - pages[i - 1] > 1 ? <span className="px-1 text-ink-400">…</span> : null}
           {p === page ? (
-            <span aria-current="page" className={`${cell} border-brand-600 bg-brand-600 text-white`}>
+            <span aria-current="page" className={`${cell} border-brand-800 bg-brand-800 text-white`}>
               {p}
             </span>
           ) : (

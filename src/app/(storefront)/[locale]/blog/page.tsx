@@ -34,7 +34,7 @@ export default async function BlogPage({ params }: Props) {
       <h1 className="text-2xl h-display md:text-4xl">{t("blog.title")}</h1>
 
       {posts.length === 0 ? (
-        <p className="mt-8 rounded-card border border-dashed border-ink-200 px-6 py-16 text-center text-sm text-ink-500">
+        <p className="mt-8 rounded-card border border-dashed border-ink-200 px-6 py-16 text-center text-base text-ink-500">
           {t("blog.empty")}
         </p>
       ) : (
@@ -63,7 +63,7 @@ export default async function BlogPage({ params }: Props) {
                   {post.title}
                 </h2>
                 {post.excerpt ? (
-                  <p className="clamp-3 mt-2 text-sm leading-relaxed text-ink-500">{post.excerpt}</p>
+                  <p className="clamp-3 mt-2 text-base leading-relaxed text-ink-600">{post.excerpt}</p>
                 ) : null}
               </Link>
             </article>

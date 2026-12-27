@@ -112,7 +112,7 @@ export function CatalogControls({
           <SlidersHorizontal className="size-4" aria-hidden />
           {labels.filters}
           {activeCount > 0 ? (
-            <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-[11px] font-bold text-white">
+            <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-[12px] font-bold text-white">
               {activeCount}
             </span>
           ) : null}
@@ -120,11 +120,11 @@ export function CatalogControls({
 
         <label className="relative flex min-w-0 flex-1 items-center sm:flex-none">
           <span className="sr-only">{labels.sort}</span>
-          <ArrowUpDown className="pointer-events-none absolute left-3.5 size-4 text-ink-400" aria-hidden />
+          <ArrowUpDown className="pointer-events-none absolute left-3 size-4 sm:left-3.5 text-ink-400" aria-hidden />
           <select
             value={sort}
             onChange={(e) => changeSort(e.target.value)}
-            className="h-10 w-full appearance-none text-ellipsis rounded-none border border-ink-300 bg-white pl-10 pr-8 text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
+            className="h-10 w-full appearance-none text-ellipsis rounded-none border border-ink-300 bg-white pl-9 pr-2 text-xs sm:pl-10 sm:pr-8 sm:text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
           >
             {labels.sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -177,7 +177,7 @@ export function CatalogControls({
           <button
             type="button"
             onClick={resetAll}
-            className="text-xs font-semibold text-brand-600 underline-offset-2 hover:underline"
+            className="text-xs font-semibold text-brand-800 underline-offset-2 hover:underline"
           >
             {labels.reset}
           </button>

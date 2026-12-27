@@ -5,7 +5,7 @@ import type { ProductCardData } from "@/lib/queries/catalog";
 
 /**
  * Product card: white, framed and raised off the page, lifting towards the
- * visitor on hover (.card-3d). The machine on a clean field, centred name and brand, and a framed "View product" button. There is
+ * visitor on hover (.card-3d). The machine on a clean field, centred name and brand, and a framed "Details" button. There is
  * no cart — the site takes enquiries — so the card only ever leads to the
  * product page.
  */
@@ -42,12 +42,12 @@ export async function ProductCard({
 
           <div className="absolute left-3 top-3 flex flex-col gap-1.5">
             {product.isNew ? (
-              <span className="bg-brand-600 px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-white">
+              <span className="bg-brand-600 px-2.5 py-1 font-display text-[12px] font-bold uppercase tracking-wider text-white">
                 new
               </span>
             ) : null}
             {!product.inStock ? (
-              <span className="bg-navy-800 px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-wider text-white">
+              <span className="bg-navy-800 px-2.5 py-1 font-display text-[12px] font-bold uppercase tracking-wider text-white">
                 {t("product.outOfStock")}
               </span>
             ) : null}
@@ -55,14 +55,14 @@ export async function ProductCard({
         </Link>
 
         <div className="flex flex-1 flex-col items-center px-3 pb-4 pt-2 text-center md:px-5 md:pb-6">
-          <h3 className="clamp-2 text-sm font-medium leading-snug text-ink-900 md:text-[15px]">
+          <h3 className="clamp-2 text-sm font-medium leading-snug text-ink-900 md:text-base">
             <Link href={`/product/${product.slug}`} className="transition hover:text-brand-600">
               {product.name}
             </Link>
           </h3>
 
           {product.brand ? (
-            <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-400">
+            <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.08em] text-ink-500">
               {product.brand}
             </p>
           ) : null}
@@ -70,7 +70,7 @@ export async function ProductCard({
           <div className="mt-auto w-full pt-3">
             <Link
               href={`/product/${product.slug}`}
-              className="flex h-10 w-full items-center justify-center border border-ink-900 px-2 font-display text-[11px] font-medium uppercase tracking-[0.08em] text-ink-900 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white md:h-11 md:text-[13px]"
+              className="flex h-10 w-full items-center justify-center border border-ink-900 px-2 font-display text-xs font-semibold uppercase tracking-[0.04em] text-ink-900 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white md:h-11 md:text-sm"
             >
               {t("product.view")}
             </Link>

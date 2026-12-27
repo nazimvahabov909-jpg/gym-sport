@@ -80,7 +80,7 @@ export default async function StorefrontLayout({
   ]);
 
   return (
-    <html lang={htmlLang[locale as Locale]}>
+    <html lang={htmlLang[locale as Locale]} className="storefront">
       {/* Extensions such as Grammarly add their own attributes to <body> before
           React hydrates, which React would otherwise report as a mismatch. The
           suppression is one level deep, so real mismatches inside the page are

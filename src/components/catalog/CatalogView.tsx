@@ -105,7 +105,7 @@ export async function CatalogView({
           <div className="rounded-card border border-dashed border-ink-200 px-6 py-16 text-center">
             <PackageSearch className="mx-auto size-10 text-ink-300" aria-hidden />
             <h2 className="mt-4 text-lg font-bold">{t("catalog.nothingFound")}</h2>
-            <p className="mx-auto mt-2 max-w-sm text-sm text-ink-500">
+            <p className="mx-auto mt-2 max-w-sm text-base text-ink-500">
               {t("catalog.nothingFoundText")}
             </p>
           </div>
