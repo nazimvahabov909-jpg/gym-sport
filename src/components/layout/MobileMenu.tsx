@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Mail, Menu, Phone, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { categoryImage } from "@/lib/category-image";
 import type { CategoryNode } from "@/lib/queries/catalog";
 import { SearchForm } from "./SearchForm";
 
@@ -27,9 +29,26 @@ const ROW =
   "flex w-full items-center justify-between gap-3 border-b border-ink-100 px-5 py-4 " +
   "font-display text-[15px] font-semibold uppercase tracking-[0.04em] transition hover:text-brand-600";
 
+const CATEGORY_ROW =
+  "flex w-full items-center gap-3.5 border-b border-ink-100 px-5 py-2.5 text-left " +
+  "text-[15px] font-semibold text-ink-900 transition hover:text-brand-600";
+
+function CategoryLabel({ category }: { category: CategoryNode }) {
+  const image = categoryImage(category);
+  return (
+    <>
+      <span className="relative size-11 shrink-0">
+        {image ? <Image src={image} alt="" fill sizes="44px" className="object-contain" /> : null}
+      </span>
+      <span className="min-w-0 flex-1 leading-snug">{category.name}</span>
+      <span className="shrink-0 text-xs font-medium text-ink-500">{category.productCount}</span>
+    </>
+  );
+}
+
 /**
- * Core's phone menu: a panel from the right, top-level sections as large
- * upper-case rows, and sub-sections that slide in as their own panel with a
+ * The phone menu: a panel from the left. The catalogue comes first, each
+ * category with its picture and count, then the other pages; sub-sections that slide in as their own panel with a
  * "Back" row — rather than accordions that push everything down.
  */
 export function MobileMenu({
@@ -83,7 +102,7 @@ export function MobileMenu({
         role="dialog"
         aria-modal="true"
         aria-label={labels.menu}
-        className="absolute inset-y-0 right-0 flex w-[min(24rem,92vw)] flex-col overflow-hidden bg-white shadow-pop"
+        className="absolute inset-y-0 left-0 flex w-[min(24rem,92vw)] flex-col overflow-hidden bg-white shadow-pop"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink-100 px-5">
           <span className="font-display text-sm font-bold uppercase tracking-[0.16em] text-ink-900">
@@ -112,16 +131,27 @@ export function MobileMenu({
           >
             <nav className="h-full w-1/2 overflow-y-auto overscroll-contain" aria-label={labels.catalog}>
               <ul className="text-ink-900">
+                <li>
+                  <Link href="/catalog" onClick={close} className={ROW}>
+                    {labels.catalog}
+                    <span className="shrink-0 text-xs text-brand-700">{labels.viewAll}</span>
+                  </Link>
+                </li>
                 {categories.map((category) => (
                   <li key={category.id}>
                     {category.children.length ? (
-                      <button type="button" onClick={() => setSection(category)} className={ROW}>
-                        {category.name}
-                        <ChevronRight className="size-5 text-brand-600" aria-hidden />
+                      <button
+                        type="button"
+                        onClick={() => setSection(category)}
+                        aria-expanded={section?.id === category.id}
+                        className={CATEGORY_ROW}
+                      >
+                        <CategoryLabel category={category} />
+                        <ChevronRight className="size-5 shrink-0 text-brand-600" aria-hidden />
                       </button>
                     ) : (
-                      <Link href={`/catalog/${category.slug}`} onClick={close} className={ROW}>
-                        {category.name}
+                      <Link href={`/catalog/${category.slug}`} onClick={close} className={CATEGORY_ROW}>
+                        <CategoryLabel category={category} />
                       </Link>
                     )}
                   </li>
@@ -177,10 +207,9 @@ export function MobileMenu({
                         <Link
                           href={`/catalog/${child.slug}`}
                           onClick={close}
-                          className="flex items-center justify-between gap-3 border-b border-ink-100 px-5 py-3.5 text-sm font-medium uppercase tracking-wide text-ink-800 transition hover:text-brand-600"
+                          className={CATEGORY_ROW}
                         >
-                          {child.name}
-                          <span className="text-xs text-ink-400">{child.productCount}</span>
+                          <CategoryLabel category={child} />
                         </Link>
                       </li>
                     ))}
@@ -220,7 +249,7 @@ export function MobileMenu({
         onClick={() => setOpen(true)}
         aria-label={labels.menu}
         aria-expanded={open}
-        className="-mr-2 grid size-11 place-items-center text-brand-600 lg:hidden"
+        className="-ml-2.5 -mr-1 grid size-11 shrink-0 place-items-center text-brand-600 lg:hidden"
       >
         <Menu className="size-7" strokeWidth={2} aria-hidden />
       </button>

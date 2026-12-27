@@ -103,7 +103,7 @@ export function CatalogControls({
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         <button
           type="button"
           onClick={openSheet}
@@ -118,13 +118,13 @@ export function CatalogControls({
           ) : null}
         </button>
 
-        <label className="relative flex items-center">
+        <label className="relative flex min-w-0 flex-1 items-center sm:flex-none">
           <span className="sr-only">{labels.sort}</span>
           <ArrowUpDown className="pointer-events-none absolute left-3.5 size-4 text-ink-400" aria-hidden />
           <select
             value={sort}
             onChange={(e) => changeSort(e.target.value)}
-            className="h-10 appearance-none rounded-none border border-ink-300 bg-white pl-10 pr-8 text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
+            className="h-10 w-full appearance-none text-ellipsis rounded-none border border-ink-300 bg-white pl-10 pr-8 text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
           >
             {labels.sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -134,7 +134,7 @@ export function CatalogControls({
           </select>
         </label>
 
-        <p className="ml-auto text-sm text-ink-500">
+        <p className="order-first w-full text-sm text-ink-500 sm:order-none sm:ml-auto sm:w-auto">
           {resultsLabel}: <span className="font-semibold text-ink-900">{total}</span>
         </p>
       </div>

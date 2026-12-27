@@ -8,6 +8,7 @@ import { getLocalSettings, getSettings } from "@/lib/settings";
 import { getBrands } from "@/lib/queries/catalog";
 import { INDEXABLE, jsonLdScript, organizationJsonLd, SITE_NAME, siteUrl } from "@/lib/seo";
 import { SessionProvider } from "@/components/layout/SessionProvider";
+import { BottomNav } from "@/components/layout/BottomNav";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "@/app/globals.css";
@@ -86,7 +87,7 @@ export default async function StorefrontLayout({
           still reported. */}
       <body
         suppressHydrationWarning
-        className="flex min-h-dvh flex-col bg-white text-ink-900 antialiased"
+        className="flex min-h-dvh flex-col bg-white pb-[calc(var(--bottom-nav)+env(safe-area-inset-bottom))] text-ink-900 antialiased lg:pb-0"
       >
         {/* Client components get their labels as props; only error.tsx reads
             messages itself, so the rest stays out of every page's HTML. */}
@@ -103,6 +104,16 @@ export default async function StorefrontLayout({
             {children}
           </main>
           <SiteFooter locale={locale as Locale} settings={settings} />
+          <BottomNav
+            labels={{
+              nav: t("common.menu"),
+              home: t("nav.home"),
+              catalog: t("nav.catalog"),
+              brands: t("nav.brands"),
+              account: t("nav.account"),
+              contacts: t("nav.contacts"),
+            }}
+          />
           </SessionProvider>
         </NextIntlClientProvider>
         <script

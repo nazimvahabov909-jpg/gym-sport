@@ -1,14 +1,13 @@
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PackageSearch } from "lucide-react";
-import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { absolute, itemListJsonLd, jsonLdScript } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import {
   getBrandFacets,
   listProducts,
-  type CategoryNode,
   type ProductSort,
 } from "@/lib/queries/catalog";
 import { ProductGrid } from "./ProductCard";
@@ -30,14 +29,15 @@ export async function CatalogView({
   locale,
   searchParams,
   categoryIds,
-  subcategories,
+  sections,
   basePath,
   query,
 }: {
   locale: Locale;
   searchParams: CatalogSearchParams;
   categoryIds?: number[];
-  subcategories?: CategoryNode[];
+  /** Category cards above the list; hidden once the visitor filters, sorts or pages. */
+  sections?: ReactNode;
   basePath: string;
   query?: string;
 }) {
@@ -70,22 +70,12 @@ export async function CatalogView({
   // Past the last page there is nothing to list; a 200 would be a soft 404.
   if (page > result.pageCount) notFound();
 
+  const untouched =
+    page === 1 && !brandSlugs.length && !searchParams.sort && searchParams.stock !== "1";
+
   return (
     <>
-      {subcategories?.length ? (
-        <nav aria-label={t("catalog.subcategories")} className="mb-6 flex flex-wrap gap-2">
-          {subcategories.map((child) => (
-            <Link
-              key={child.id}
-              href={`/catalog/${child.slug}`}
-              className="border border-ink-300 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-ink-700 transition hover:border-brand-600 hover:text-brand-600"
-            >
-              {child.name}
-              <span className="ml-1.5 text-xs text-ink-400">{child.productCount}</span>
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+      {sections && untouched ? <div className="mb-8 md:mb-10">{sections}</div> : null}
 
       <CatalogControls
         brands={brands}

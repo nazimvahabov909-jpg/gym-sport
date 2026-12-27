@@ -14,6 +14,7 @@ import {
 import { alternatesFor, clip, customTitle, listing, openGraph, pageTitle } from "@/lib/seo";
 import { movedTo } from "@/lib/slug-redirects";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { SubcategoryList } from "@/components/catalog/CategoryCards";
 import { CatalogView, type CatalogSearchParams } from "@/components/catalog/CatalogView";
 
 type Props = {
@@ -105,7 +106,17 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <Breadcrumbs items={crumbs} />
 
       <header className="mb-6">
-        <h1 className="text-2xl h-display md:text-4xl">{translation.name}</h1>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 className="text-2xl h-display md:text-4xl">{translation.name}</h1>
+          {node ? (
+            <span
+              aria-hidden
+              className="rounded border border-ink-200 px-2 py-0.5 text-sm font-medium text-ink-500"
+            >
+              {node.productCount}
+            </span>
+          ) : null}
+        </div>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-600">
           {translation.description ||
             t("seo.categoryDescription", { name: translation.name, count: node?.productCount ?? 0 })}
@@ -116,7 +127,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         locale={locale}
         searchParams={sp}
         categoryIds={branchIds}
-        subcategories={node?.children}
+        sections={node?.children.length ? <SubcategoryList categories={node.children} /> : null}
         basePath={`/catalog/${slug}`}
       />
     </div>

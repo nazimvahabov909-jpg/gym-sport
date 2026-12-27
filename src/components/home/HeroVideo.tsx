@@ -135,7 +135,7 @@ export function HeroVideo({
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10 lg:bg-gradient-to-r lg:from-black/70 lg:via-black/30 lg:to-transparent" />
       </div>
 
-      <div className="container-page grid min-h-[calc(100svh-7.5rem)] grid-cols-1 items-end gap-10 pb-12 pt-24 md:min-h-[38rem] md:pb-16 lg:min-h-[44rem] lg:grid-cols-[1fr_26rem] lg:items-center lg:py-20 xl:gap-20">
+      <div className="container-page grid min-h-[min(62svh,32rem)] grid-cols-1 items-end gap-10 pb-12 pt-24 md:min-h-[38rem] md:pb-16 lg:min-h-[44rem] lg:grid-cols-[1fr_26rem] lg:items-center lg:py-20 xl:gap-20">
         <div className="min-w-0 max-w-3xl">
           <h1 className="h-display hyphens-auto text-[1.75rem] leading-[1.1] sm:text-5xl lg:text-[3.25rem] xl:text-[3.6rem]">
             {headline}

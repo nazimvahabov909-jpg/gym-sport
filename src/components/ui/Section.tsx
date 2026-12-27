@@ -15,7 +15,7 @@ export function SectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 md:mb-8">
       <div className="min-w-0">
         {eyebrow ? <p className="eyebrow mb-2">{eyebrow}</p> : null}
         <h2 className="h-display text-[1.375rem] sm:text-2xl md:text-[2rem]">{title}</h2>

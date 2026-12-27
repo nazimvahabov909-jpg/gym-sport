@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ChevronDown, Heart, Search } from "lucide-react";
+import { ChevronDown, Heart, Phone, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
@@ -15,7 +15,8 @@ import { SocialLinks, socialLinks } from "./SocialLinks";
 /**
  * Laid out like Core Health & Fitness: the logo holds the left edge across two
  * rows; to its right search and account icons, and below them the upper-case
- * grey navigation. On phones it is logo + cyan search and menu icons. The
+ * grey navigation. On phones: menu, logo, then call,
+ * search and language. The
  * brand logos live in their own carousel under the home hero.
  */
 export async function SiteHeader({
@@ -58,7 +59,28 @@ export async function SiteHeader({
           </div>
         </div>
       ) : null}
-      <div className="container-page flex h-[4.25rem] items-center gap-3 lg:h-auto lg:items-stretch lg:gap-10 xl:gap-14">
+      <div className="container-page flex h-[4.25rem] items-center gap-2 min-[360px]:gap-3 lg:h-auto lg:items-stretch lg:gap-10 xl:gap-14">
+        <MobileMenu
+          categories={categories}
+          phone={settings.phone}
+          email={settings.email}
+          socials={<SocialLinks links={socials} variant="menu" />}
+          labels={{
+            menu: t("common.menu"),
+            close: t("common.close"),
+            back: t("common.back"),
+            search: t("common.search"),
+            searchPlaceholder: t("common.searchPlaceholder"),
+            catalog: t("nav.catalog"),
+            brands: t("nav.brands"),
+            blog: t("nav.blog"),
+            about: t("nav.about"),
+            contacts: t("nav.contacts"),
+            account: t("nav.account"),
+            wishlist: t("nav.wishlist"),
+            viewAll: t("common.viewAll"),
+          }}
+        />
         <Link
           href="/"
           className="shrink-0 lg:flex lg:items-center lg:py-4"
@@ -150,6 +172,13 @@ export async function SiteHeader({
 
         {/* ── Phone / tablet actions ──────────────────────────────────── */}
         <div className="ml-auto flex items-center gap-0.5 lg:hidden">
+          <a
+            href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}
+            aria-label={`${t("common.phone")}: ${settings.phone}`}
+            className="hidden size-10 place-items-center text-brand-600 min-[360px]:grid"
+          >
+            <Phone className="size-[1.375rem]" strokeWidth={2.25} aria-hidden />
+          </a>
           <Link
             href="/search"
             aria-label={t("common.search")}
@@ -160,27 +189,6 @@ export async function SiteHeader({
           <Suspense fallback={<div className="size-9" />}>
             <LocaleSwitcher current={locale} />
           </Suspense>
-          <MobileMenu
-            categories={categories}
-            phone={settings.phone}
-            email={settings.email}
-            socials={<SocialLinks links={socials} variant="menu" />}
-            labels={{
-              menu: t("common.menu"),
-              close: t("common.close"),
-              back: t("common.back"),
-              search: t("common.search"),
-              searchPlaceholder: t("common.searchPlaceholder"),
-              catalog: t("nav.catalog"),
-              brands: t("nav.brands"),
-              blog: t("nav.blog"),
-              about: t("nav.about"),
-              contacts: t("nav.contacts"),
-              account: t("nav.account"),
-              wishlist: t("nav.wishlist"),
-              viewAll: t("common.viewAll"),
-            }}
-          />
         </div>
       </div>
 

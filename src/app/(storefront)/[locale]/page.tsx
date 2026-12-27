@@ -28,6 +28,7 @@ import { getPosts, getSlides } from "@/lib/queries/content";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { BrandCarousel } from "@/components/home/BrandCarousel";
 import { Reveal } from "@/components/home/Reveal";
+import { CategoryGrid } from "@/components/catalog/CategoryCards";
 import { ProductGrid } from "@/components/catalog/ProductCard";
 import { SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
@@ -61,14 +62,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function stillFor(video: string | null) {
   return video && /^\/media\/hero\/[\w-]+\.mp4$/.test(video) ? video.replace(/\.mp4$/, ".jpg") : null;
 }
-
-// Literal class names so Tailwind sees them; picked by how many tiles there are.
-const TILE_COLUMNS: Record<number, string> = {
-  3: "lg:grid-cols-3",
-  4: "lg:grid-cols-4",
-  5: "lg:grid-cols-5",
-  6: "lg:grid-cols-3",
-};
 
 /**
  * The home page follows Core Health & Fitness section for section: video hero
@@ -146,67 +139,21 @@ export default async function HomePage({ params }: Props) {
         }}
       />
 
-      <BrandCarousel brands={brands} label={t("home.brandsTitle")} />
-
-      {/* ── Category tiles ───────────────────────────────────────────── */}
+      {/* ── Categories: first thing under the hero ───────────────────── */}
       {tiles.length ? (
-        <section className="py-14 md:py-20">
+        <section className="py-10 md:py-20">
           <div className="container-page">
-            <Reveal>
-              <SectionHeading
-                title={t("home.categoriesTitle")}
-                href="/catalog"
-                linkLabel={t("common.viewAll")}
-              />
-            </Reveal>
-            <div
-              className={`grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 ${
-                TILE_COLUMNS[tiles.length] ?? "lg:grid-cols-4"
-              }`}
-            >
-              {tiles.map((category, i) => {
-                // An odd count leaves a hole in the two-up phone grid, so the
-                // first tile spans the full width there instead.
-                const wide = i === 0 && tiles.length % 2 === 1;
-                return (
-                <Reveal
-                  key={category.id}
-                  delay={i * 60}
-                  className={wide ? "col-span-2 md:col-span-1" : ""}
-                >
-                  <Link
-                    href={`/catalog/${category.slug}`}
-                    className={`group relative flex flex-col justify-end overflow-hidden bg-navy-800 ${
-                      wide ? "aspect-[16/10] md:aspect-[4/5]" : "aspect-[4/5]"
-                    }`}
-                  >
-                    {category.image ? (
-                      <Image
-                        src={category.image}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                        className="object-cover transition duration-700 group-hover:scale-105"
-                      />
-                    ) : null}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <div className="relative p-4 md:p-5">
-                      <p className="h-display hyphens-auto text-sm text-white sm:text-base md:text-xl">
-                        {category.name}
-                      </p>
-                      <p className="mt-1 text-[11px] font-light text-white/75 md:text-xs">
-                        {t("catalog.productCount", { count: category.productCount })}
-                      </p>
-                      <span className="mt-3 block h-[3px] w-8 bg-brand-600 transition-all duration-300 group-hover:w-16" />
-                    </div>
-                  </Link>
-                </Reveal>
-                );
-              })}
-            </div>
+            <SectionHeading
+              title={t("home.categoriesTitle")}
+              href="/catalog"
+              linkLabel={t("common.viewAll")}
+            />
+            <CategoryGrid categories={tiles} allProducts={productCount} />
           </div>
         </section>
       ) : null}
+
+      <BrandCarousel brands={brands} label={t("home.brandsTitle")} />
 
       {/* ── Stats band: navy→blue over a photo, orange figures ───────── */}
       <section className="relative isolate overflow-hidden px-5 py-16 text-center text-white md:py-20">

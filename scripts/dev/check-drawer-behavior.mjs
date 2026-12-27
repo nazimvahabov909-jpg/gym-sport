@@ -68,6 +68,10 @@ await check("Escape bağlayır", async () => {
 await check("link kliki keçid edir", async () => {
   await openDrawer();
   await page.waitForSelector('[role="dialog"]', { timeout: 8000 });
+  await page.evaluate(() =>
+    document.querySelector('[role="dialog"] button[aria-expanded="false"]')?.click(),
+  );
+  await page.waitForSelector('[role="dialog"] a[href*="/catalog/"]', { timeout: 8000 });
   const href = await page.$eval('[role="dialog"] a[href*="/catalog/"]', (a) => a.getAttribute("href"));
   await Promise.all([
     page.waitForNavigation({ waitUntil: "networkidle2", timeout: 25000 }),
