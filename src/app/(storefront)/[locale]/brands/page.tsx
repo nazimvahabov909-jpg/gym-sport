@@ -30,6 +30,7 @@ export default async function BrandsPage({ params }: Props) {
     <div className="container-page pb-16">
       <Breadcrumbs items={[{ name: t("brands.title") }]} />
       <h1 className="text-2xl h-display md:text-4xl">{t("brands.title")}</h1>
+      <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink-800 md:text-lg">{t("brands.subtitle")}</p>
 
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {brands.map((brand) => (

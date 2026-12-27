@@ -86,6 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
           {formatDate(post.post.publishedAt, locale)}
         </time>
         <h1 className="mt-3 text-3xl font-extrabold leading-tight md:text-4xl">{post.title}</h1>
+        {post.excerpt ? <p className="mt-4 text-lg leading-relaxed text-ink-800 md:text-xl">{post.excerpt}</p> : null}
 
         {post.post.image ? (
           <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-card bg-ink-100">

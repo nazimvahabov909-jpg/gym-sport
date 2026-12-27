@@ -65,6 +65,8 @@ export default async function BrandPage({ params, searchParams }: Props) {
   }
 
   const t = await getTranslations();
+  const description =
+    brand.translations[0]?.description || t("seo.brandDescription", { name: brand.name });
 
   return (
     <div className="container-page pb-16">
@@ -82,7 +84,10 @@ export default async function BrandPage({ params, searchParams }: Props) {
             />
           </div>
         ) : null}
-        <h1 className="text-2xl h-display md:text-4xl">{brand.name}</h1>
+        <div>
+          <h1 className="text-2xl h-display md:text-4xl">{brand.name}</h1>
+          <p className="mt-2 max-w-3xl text-base leading-relaxed text-ink-800 md:text-lg">{description}</p>
+        </div>
       </header>
 
       <CatalogView
