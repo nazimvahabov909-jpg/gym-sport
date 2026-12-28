@@ -151,7 +151,7 @@ export default async function ProductPage({ params }: Props) {
           {product.brand?.isActive ? (
             <Link
               href={`/brands/${product.brand.slug}`}
-              className="text-xs font-bold uppercase tracking-[0.16em] text-brand-800"
+              className="text-xs font-bold uppercase tracking-[0.06em] text-signal-600"
             >
               {product.brand.name}
             </Link>

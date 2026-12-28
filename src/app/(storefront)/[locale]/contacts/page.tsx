@@ -57,7 +57,7 @@ export default async function ContactsPage({ params }: Props) {
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {rows.map(({ Icon, label, value, href }) => (
           <li key={value} className="flex items-center gap-4 rounded-card border border-ink-200 p-5 md:p-6">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink-50 text-brand-600">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
               <Icon className="size-5" aria-hidden />
             </span>
             <div className="min-w-0 [overflow-wrap:anywhere]">

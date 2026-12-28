@@ -35,7 +35,7 @@ export function socialLinks(settings: SiteSettings): Social[] {
 }
 
 const VARIANTS = {
-  /** Grey glyphs in the header row, cyan on hover. */
+  /** Grey glyphs in the header row, indigo on hover. */
   header: {
     list: "flex items-center gap-0.5",
     link: "grid size-8 place-items-center rounded-full text-ink-500 transition hover:text-brand-600",
@@ -44,7 +44,7 @@ const VARIANTS = {
   /** Round buttons on the dark footer. */
   footer: {
     list: "flex flex-wrap gap-3",
-    link: "grid size-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-brand-600",
+    link: "grid size-9 place-items-center rounded-full bg-white/10 text-white transition hover:bg-signal-600",
     icon: "size-4",
   },
   /** The thin strip above the phone header. */

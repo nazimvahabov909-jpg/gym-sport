@@ -17,7 +17,7 @@ const COLUMNS: Record<number, string> = {
 };
 
 /**
- * Top-level sections, two to a row on phones: the machine over a brand-blue
+ * Top-level sections, two to a row on phones: the machine over a pale indigo
  * wedge, then the name and how many products are inside. With `allProducts`
  * an odd number of sections is evened out by an "All products" card.
  */
@@ -70,7 +70,7 @@ export async function CategoryGrid({
             <span className="relative grid aspect-[4/3] place-items-center overflow-hidden">
               <span aria-hidden className="category-wedge" />
               <LayoutGrid
-                className="relative size-12 text-ink-800 transition duration-500 group-hover:scale-105 md:size-16"
+                className="relative size-12 text-brand-600 transition duration-500 group-hover:scale-105 md:size-16"
                 strokeWidth={1.25}
                 aria-hidden
               />
@@ -89,7 +89,7 @@ export async function CategoryGrid({
 function CardText({ name, count }: { name: string; count: string }) {
   return (
     <span className="flex flex-1 flex-col p-3 md:p-5">
-      <span className="hyphens-auto text-sm font-semibold leading-snug text-ink-900 [overflow-wrap:anywhere] md:text-lg">
+      <span className="hyphens-auto text-[15px] font-bold leading-snug text-ink-900 [overflow-wrap:anywhere] md:text-lg">
         {name}
       </span>
       <span className="mt-auto pt-1.5 text-xs text-ink-500 md:text-sm">{count}</span>
@@ -123,7 +123,7 @@ export async function SubcategoryList({ categories }: { categories: CategoryNode
                   </span>
                 </span>
                 <ArrowRight
-                  className="mr-1 size-5 shrink-0 text-brand-600 transition group-hover:translate-x-1"
+                  className="mr-1 size-5 shrink-0 text-signal-600 transition group-hover:translate-x-1"
                   strokeWidth={1.75}
                   aria-hidden
                 />

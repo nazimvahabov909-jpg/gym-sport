@@ -107,12 +107,12 @@ export function CatalogControls({
         <button
           type="button"
           onClick={openSheet}
-          className={buttonClass("outline", "sm", "relative")}
+          className={buttonClass("secondary", "sm", "relative")}
         >
           <SlidersHorizontal className="size-4" aria-hidden />
           {labels.filters}
           {activeCount > 0 ? (
-            <span className="grid size-5 place-items-center rounded-full bg-brand-600 text-[12px] font-bold text-white">
+            <span className="grid size-5 place-items-center rounded-full bg-signal-600 text-[12px] font-bold text-white">
               {activeCount}
             </span>
           ) : null}
@@ -120,11 +120,11 @@ export function CatalogControls({
 
         <label className="relative flex min-w-0 flex-1 items-center sm:flex-none">
           <span className="sr-only">{labels.sort}</span>
-          <ArrowUpDown className="pointer-events-none absolute left-3 size-4 sm:left-3.5 text-ink-400" aria-hidden />
+          <ArrowUpDown className="pointer-events-none absolute left-3 size-4 sm:left-3.5 text-brand-600" aria-hidden />
           <select
             value={sort}
             onChange={(e) => changeSort(e.target.value)}
-            className="h-10 w-full appearance-none text-ellipsis rounded-none border border-ink-300 bg-white pl-9 pr-2 text-xs sm:pl-10 sm:pr-8 sm:text-sm font-semibold text-ink-900 outline-none transition hover:border-ink-900 focus:border-brand-500"
+            className="h-10 w-full appearance-none text-ellipsis rounded-lg border-2 border-brand-200 bg-white pl-9 pr-2 text-xs sm:pl-10 sm:pr-8 sm:text-sm font-semibold text-ink-900 outline-none transition hover:border-brand-600 focus:border-brand-600"
           >
             {labels.sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -153,7 +153,7 @@ export function CatalogControls({
                   for (const s of activeBrands.filter((b) => b !== slug)) next.append("brand", s);
                   push(next);
                 }}
-                className="flex items-center gap-1.5 bg-ink-100 py-1 pl-3 pr-2 text-xs font-semibold text-ink-700 transition hover:bg-ink-200"
+                className="flex items-center gap-1.5 rounded-full bg-brand-100 py-1.5 pl-3.5 pr-2.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-200"
               >
                 {brand?.name ?? slug}
                 <X className="size-3.5" aria-hidden />
@@ -168,7 +168,7 @@ export function CatalogControls({
                 next.delete("stock");
                 push(next);
               }}
-              className="flex items-center gap-1.5 bg-ink-100 py-1 pl-3 pr-2 text-xs font-semibold text-ink-700 transition hover:bg-ink-200"
+              className="flex items-center gap-1.5 rounded-full bg-brand-100 py-1.5 pl-3.5 pr-2.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-200"
             >
               {labels.inStockOnly}
               <X className="size-3.5" aria-hidden />
@@ -177,7 +177,7 @@ export function CatalogControls({
           <button
             type="button"
             onClick={resetAll}
-            className="text-xs font-semibold text-brand-800 underline-offset-2 hover:underline"
+            className="text-xs font-semibold text-signal-700 underline-offset-2 hover:underline"
           >
             {labels.reset}
           </button>
@@ -191,15 +191,15 @@ export function CatalogControls({
             role="dialog"
             aria-modal="true"
             aria-label={labels.filters}
-            className="absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col rounded-t-2xl bg-white sm:inset-y-0 sm:right-0 sm:left-auto sm:w-96 sm:max-h-none sm:rounded-none"
+            className="absolute inset-x-0 bottom-0 flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl bg-white sm:inset-y-0 sm:right-0 sm:left-auto sm:w-96 sm:max-h-none sm:rounded-none"
           >
-            <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
-              <h2 className="font-display text-base font-bold">{labels.filters}</h2>
+            <div className="flex items-center justify-between bg-brand-600 px-5 py-3.5 text-white">
+              <h2 className="font-display text-lg font-bold">{labels.filters}</h2>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={labels.close}
-                className="grid size-9 place-items-center rounded-full text-ink-600 transition hover:bg-ink-100"
+                className="grid size-9 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/25"
               >
                 <X className="size-5" aria-hidden />
               </button>
@@ -207,7 +207,7 @@ export function CatalogControls({
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               <fieldset>
-                <legend className="mb-3 font-display text-xs font-bold uppercase tracking-[0.16em] text-ink-500">
+                <legend className="mb-3 font-display text-xs font-bold uppercase tracking-[0.06em] text-brand-600">
                   {labels.brand}
                 </legend>
                 <ul className="space-y-1">
@@ -217,7 +217,7 @@ export function CatalogControls({
                       <li key={brand.slug}>
                         <label className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-ink-50">
                           <span
-                            className={`grid size-5 shrink-0 place-items-center rounded border transition ${
+                            className={`grid size-6 shrink-0 place-items-center rounded-md border-2 transition ${
                               checked ? "border-brand-600 bg-brand-600 text-white" : "border-ink-300"
                             }`}
                           >
@@ -246,7 +246,7 @@ export function CatalogControls({
 
               <label className="mt-5 flex cursor-pointer items-center gap-3 border-t border-ink-100 px-2 pt-5">
                 <span
-                  className={`grid size-5 shrink-0 place-items-center rounded border transition ${
+                  className={`grid size-6 shrink-0 place-items-center rounded-md border-2 transition ${
                     draftStock ? "border-brand-600 bg-brand-600 text-white" : "border-ink-300"
                   }`}
                 >

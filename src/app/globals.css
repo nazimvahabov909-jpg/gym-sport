@@ -1,100 +1,97 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Montserrat, self-hosted (variable font, weights 300–800). next/font fetched
-   it from Google at build time, and the Hostinger build server got a font
-   CSS the loader could not parse, failing the build; files in /public need
-   no network. unicode-range means a page downloads only the subsets its
-   text uses. Ranges copied from Google Fonts' own CSS; Vietnamese omitted.
+   Golos Text, self-hosted (variable font, weights 400–900): drawn for reading
+   Russian on screens, sturdier than the Montserrat it replaced. Kept in
+   /public because next/font fetches from Google at build time and that broke
+   the Hostinger build. unicode-range means a page downloads only the subsets
+   its text uses. Licence: public/fonts/golos/OFL.txt.
    ───────────────────────────────────────────────────────────────────────── */
 /* cyrillic-ext */
 @font-face {
-  font-family: "Montserrat";
+  font-family: "Golos Text";
   font-style: normal;
-  font-weight: 300 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/montserrat/montserrat-cyrillic-ext.woff2") format("woff2");
+  src: url("/fonts/golos/golos-cyrillic-ext.woff2") format("woff2");
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 /* cyrillic */
 @font-face {
-  font-family: "Montserrat";
+  font-family: "Golos Text";
   font-style: normal;
-  font-weight: 300 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/montserrat/montserrat-cyrillic.woff2") format("woff2");
+  src: url("/fonts/golos/golos-cyrillic.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 /* latin-ext */
 @font-face {
-  font-family: "Montserrat";
+  font-family: "Golos Text";
   font-style: normal;
-  font-weight: 300 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/montserrat/montserrat-latin-ext.woff2") format("woff2");
+  src: url("/fonts/golos/golos-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 /* latin */
 @font-face {
-  font-family: "Montserrat";
+  font-family: "Golos Text";
   font-style: normal;
-  font-weight: 300 800;
+  font-weight: 400 900;
   font-display: swap;
-  src: url("/fonts/montserrat/montserrat-latin.woff2") format("woff2");
+  src: url("/fonts/golos/golos-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Design tokens, taken from the Core Health & Fitness storefront (the brand
-   this site distributes): Montserrat throughout, Core cyan #0AADF0 for action,
-   charcoal #2E2E38 for structure, orange #FF7F38 for headline figures and a
-   navy→blue gradient for the stats band. Corners are square on buttons and
-   barely rounded on cards.
-
-   The token names (brand / navy / ink) are kept so every existing component
-   picks the new palette up without being rewritten.
+   Design tokens. The two colours come from the logo: indigo #363084 ("brand")
+   for structure, links and buttons, red #DE1E24 ("signal") for the one action
+   that matters and for accents. "navy" is the indigo darkened for dark
+   sections, "ink" the near-black text greys.
    ───────────────────────────────────────────────────────────────────────── */
 @theme {
-  --color-brand-50: #ecf9ff;
-  --color-brand-100: #d5f2fe;
-  --color-brand-200: #b0e6fd;
-  --color-brand-300: #7ad6fb;
-  --color-brand-400: #3fc3f6;
-  --color-brand-500: #1db6f3;
-  --color-brand-600: #0aadf0;
-  --color-brand-700: #0092cf;
-  --color-brand-800: #0776a7;
-  --color-brand-900: #0b5f86;
+  --color-brand-50: #f2f1fa;
+  --color-brand-100: #e4e2f4;
+  --color-brand-200: #cbc8ea;
+  --color-brand-300: #aaa6db;
+  --color-brand-400: #8f8ad0;
+  --color-brand-500: #544da8;
+  --color-brand-600: #363084;
+  --color-brand-700: #2c276d;
+  --color-brand-800: #252059;
+  --color-brand-900: #1b1745;
 
-  /* "navy" is Core's charcoal, used for dark sections and secondary buttons. */
-  --color-navy-50: #f5f6f8;
-  --color-navy-100: #eceef2;
-  --color-navy-200: #d1d2d6;
-  --color-navy-300: #a7a8ad;
-  --color-navy-400: #808285;
-  --color-navy-500: #56565d;
-  --color-navy-600: #4a4a53;
-  --color-navy-700: #363640;
-  --color-navy-800: #2e2e38;
-  --color-navy-900: #202027;
+  --color-signal-50: #fef2f2;
+  --color-signal-100: #fde2e3;
+  --color-signal-400: #ff8386;
+  --color-signal-600: #de1e24;
+  --color-signal-700: #b8151b;
 
-  --color-ink-50: #f5f5f5;
-  --color-ink-100: #ececec;
-  --color-ink-200: #dadada;
-  --color-ink-300: #bdbdbf;
-  --color-ink-400: #929295;
-  --color-ink-500: #707072;
-  --color-ink-600: #56565a;
-  --color-ink-700: #424245;
-  --color-ink-800: #2e2e30;
-  --color-ink-900: #121212;
+  --color-navy-50: #f4f4f9;
+  --color-navy-100: #e8e8f1;
+  --color-navy-200: #dcdbea;
+  --color-navy-300: #b5b3cf;
+  --color-navy-400: #7f7ca3;
+  --color-navy-500: #57547c;
+  --color-navy-600: #3b3862;
+  --color-navy-700: #2c2955;
+  --color-navy-800: #211d4c;
+  --color-navy-900: #171438;
 
-  --color-accent-500: #ff7f38;
-  --color-ocean-900: #0b1f3f;
-  --color-ocean-600: #0c82c8;
+  --color-ink-50: #f5f5f7;
+  --color-ink-100: #e9e9ed;
+  --color-ink-200: #d6d6dd;
+  --color-ink-300: #b4b4bd;
+  --color-ink-400: #85858f;
+  --color-ink-500: #66666f;
+  --color-ink-600: #4b4b54;
+  --color-ink-700: #35353d;
+  --color-ink-800: #222228;
+  --color-ink-900: #0f0f14;
 
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Golos Text", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 0.5rem;
 
@@ -132,10 +129,12 @@
      under 14px, no pale grey text. The admin keeps the compact sizes. */
   .storefront {
     --text-xs: 0.875rem;
-    --text-sm: 0.9375rem;
-    --color-ink-400: #6b6b6e;
-    --color-ink-500: #56565a;
-    --color-ink-600: #424245;
+    --text-sm: 1rem;
+    --color-ink-400: #5c5c66;
+    --color-ink-500: #45454e;
+    --color-ink-600: #33333b;
+    --color-ink-700: #222228;
+    --color-ink-800: #18181d;
   }
 
   /* Height of the phone tab bar (BottomNav); the page keeps this much clear. */
@@ -150,15 +149,12 @@
     background: #fff;
     color: var(--color-ink-900);
     font-family: var(--font-sans);
-    /* Core sets its copy with a little air between the letters. */
-    letter-spacing: 0.02em;
     /* Keeps long Russian compound words from blowing out narrow phone cards. */
     overflow-wrap: break-word;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: 0.01em;
     text-wrap: balance;
   }
 
@@ -179,7 +175,14 @@
   }
 }
 
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: none; }
+}
+
 @layer components {
+  .menu-sheet { animation: menu-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
   /* Page gutter: 16px on phones, growing to a centred 1280px track. */
   .container-page {
     width: 100%;
@@ -246,25 +249,41 @@
     clip-path: polygon(100% 0, 100% 100%, 0 100%);
   }
 
+  /* The logo's slanted ends, for tags and the wedge on product cards. */
+  .slant { clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%); }
+
+  /* Product photos stand on a pale indigo slope that turns the brand colour's
+     stronger tint on hover. The photo is multiplied onto it. */
+  .product-stage { background: linear-gradient(180deg, #fff 30%, var(--color-brand-50)); }
+  .product-stage::before {
+    content: "";
+    position: absolute;
+    inset: 58% 0 0;
+    background: var(--color-brand-100);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 62%);
+    transition: background-color 300ms, inset 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .group:hover .product-stage::before { background: var(--color-brand-200); inset: 46% 0 0; }
+
   .eyebrow {
     font-family: var(--font-display);
     font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-brand-800);
+    color: var(--color-signal-600);
   }
 
   /* Core's section titles: bold, upper-case, a touch of tracking. */
   .h-display {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0;
     line-height: 1.15;
   }
 
-  /* Upper-case text link with a cyan chevron — "LEARN MORE ›". */
+  /* Upper-case text link with a red chevron — "LEARN MORE ›". */
   .link-more {
     display: inline-flex;
     align-items: center;
@@ -273,9 +292,9 @@
     font-size: 0.875rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.02em;
   }
-  .link-more svg { color: var(--color-brand-600); transition: transform 200ms; }
+  .link-more svg { color: var(--color-signal-600); transition: transform 200ms; }
   .link-more:hover svg { transform: translateX(3px); }
 
   /* The diagonal photo edge Core uses on its split sections (desktop only). */

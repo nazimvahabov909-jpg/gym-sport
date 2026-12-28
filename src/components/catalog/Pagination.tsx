@@ -45,7 +45,7 @@ export async function Pagination({
   return (
     <nav aria-label={t("common.page")} className="mt-10 flex flex-wrap items-center justify-center gap-1.5">
       {page > 1 ? (
-        <Link href={href(page - 1)} aria-label={t("common.prev")} className={`${cell} border-ink-200 text-ink-700 hover:border-ink-900`}>
+        <Link href={href(page - 1)} aria-label={t("common.prev")} className={`${cell} border-ink-200 text-ink-700 hover:border-brand-600 hover:text-brand-600`}>
           <ChevronLeft className="size-4" aria-hidden />
         </Link>
       ) : null}
@@ -54,11 +54,11 @@ export async function Pagination({
         <span key={p} className="flex items-center gap-1.5">
           {i > 0 && p - pages[i - 1] > 1 ? <span className="px-1 text-ink-400">…</span> : null}
           {p === page ? (
-            <span aria-current="page" className={`${cell} border-brand-800 bg-brand-800 text-white`}>
+            <span aria-current="page" className={`${cell} border-brand-600 bg-brand-600 text-white`}>
               {p}
             </span>
           ) : (
-            <Link href={href(p)} className={`${cell} border-ink-200 text-ink-700 hover:border-ink-900`}>
+            <Link href={href(p)} className={`${cell} border-ink-200 text-ink-700 hover:border-brand-600 hover:text-brand-600`}>
               {p}
             </Link>
           )}
@@ -66,7 +66,7 @@ export async function Pagination({
       ))}
 
       {page < pageCount ? (
-        <Link href={href(page + 1)} aria-label={t("common.next")} className={`${cell} border-ink-200 text-ink-700 hover:border-ink-900`}>
+        <Link href={href(page + 1)} aria-label={t("common.next")} className={`${cell} border-ink-200 text-ink-700 hover:border-brand-600 hover:text-brand-600`}>
           <ChevronRight className="size-4" aria-hidden />
         </Link>
       ) : null}

@@ -15,7 +15,7 @@ import "@/app/globals.css";
 
 
 export const viewport: Viewport = {
-  themeColor: "#0aadf0",
+  themeColor: "#363084",
   colorScheme: "light",
 };
 
@@ -62,10 +62,10 @@ export default async function StorefrontLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  // The two Montserrat subsets almost every page needs (Latin for EN/UZ,
+  // The two Golos Text subsets almost every page needs (Latin for EN/UZ,
   // Cyrillic for RU); the rest load on demand through unicode-range.
   for (const subset of ["latin", "cyrillic"]) {
-    preload(`/fonts/montserrat/montserrat-${subset}.woff2`, {
+    preload(`/fonts/golos/golos-${subset}.woff2`, {
       as: "font",
       type: "font/woff2",
       crossOrigin: "anonymous",
@@ -87,7 +87,7 @@ export default async function StorefrontLayout({
           still reported. */}
       <body
         suppressHydrationWarning
-        className="flex min-h-dvh flex-col bg-white pb-[calc(var(--bottom-nav)+env(safe-area-inset-bottom))] text-ink-900 antialiased lg:pb-0"
+        className="flex min-h-dvh flex-col bg-white pb-[calc(var(--bottom-nav)+env(safe-area-inset-bottom))] text-ink-900 lg:pb-0"
       >
         {/* Client components get their labels as props; only error.tsx reads
             messages itself, so the rest stays out of every page's HTML. */}

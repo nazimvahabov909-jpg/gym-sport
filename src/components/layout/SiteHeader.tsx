@@ -5,16 +5,30 @@ import { ChevronDown, Phone, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import type { SiteSettings } from "@/lib/settings";
+import { db } from "@/lib/db";
 import { getCategoryTree } from "@/lib/queries/catalog";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { SearchForm } from "./SearchForm";
 import { SocialLinks, socialLinks } from "./SocialLinks";
 
+/** Page slugs differ per language, so the link is looked up, not written out. */
+async function getAboutHref(locale: Locale) {
+  try {
+    const page = await db.pageTranslation.findFirst({
+      where: { locale, page: { key: "about", isActive: true } },
+      select: { slug: true },
+    });
+    return page && `/info/${page.slug}`;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Laid out like Core Health & Fitness: the logo holds the left edge across two
  * rows; to its right search and language, and below them the upper-case
- * grey navigation. On phones: menu, logo, then call,
+ * navigation. On phones: menu, logo, then call,
  * search and language. The
  * brand logos live in their own carousel under the home hero.
  */
@@ -27,7 +41,11 @@ export async function SiteHeader({
 }) {
   // Nothing here touches cookies: the header must stay cacheable so the pages
   // that embed it can be statically rendered.
-  const [t, tree] = await Promise.all([getTranslations(), getCategoryTree(locale)]);
+  const [t, tree, aboutHref] = await Promise.all([
+    getTranslations(),
+    getCategoryTree(locale),
+    getAboutHref(locale),
+  ]);
   // "Показывать в меню" in admin.
   const categories = tree
     .filter((c) => c.showInMenu)
@@ -62,6 +80,7 @@ export async function SiteHeader({
           categories={categories}
           phone={settings.phone}
           email={settings.email}
+          aboutHref={aboutHref}
           socials={<SocialLinks links={socials} variant="menu" />}
           labels={{
             menu: t("common.menu"),
@@ -75,6 +94,7 @@ export async function SiteHeader({
             about: t("nav.about"),
             contacts: t("nav.contacts"),
             viewAll: t("common.viewAll"),
+            allProducts: t("catalog.allProducts"),
           }}
         />
         <Link
@@ -113,7 +133,7 @@ export async function SiteHeader({
                 <li key={category.id} className="group relative">
                   <Link
                     href={`/catalog/${category.slug}`}
-                    className="flex h-full items-center gap-1 whitespace-nowrap px-2.5 font-display text-xs font-semibold uppercase tracking-[0.02em] text-navy-600 transition group-hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
+                    className="flex h-full items-center gap-1 whitespace-nowrap px-2.5 font-display text-xs font-bold uppercase text-ink-900 xl:text-[15px] transition group-hover:text-signal-600 2xl:px-3.5 2xl:text-base"
                   >
                     {category.name}
                     {category.children.length ? (
@@ -124,13 +144,13 @@ export async function SiteHeader({
                     ) : null}
                   </Link>
                   {category.children.length ? (
-                    <div className="invisible absolute left-0 top-full z-40 w-72 translate-y-1 border-t-2 border-brand-600 bg-white py-2 opacity-0 shadow-pop transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="invisible absolute left-0 top-full z-40 w-72 translate-y-1 border-t-[3px] border-signal-600 bg-white py-2 opacity-0 shadow-pop transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                       <ul>
                         {category.children.map((child) => (
                           <li key={child.id}>
                             <Link
                               href={`/catalog/${child.slug}`}
-                              className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-ink-700 transition hover:bg-ink-50 hover:text-brand-600"
+                              className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-ink-700 transition hover:bg-ink-50 hover:text-signal-600"
                             >
                               {child.name}
                               <span className="text-xs text-ink-400">{child.productCount}</span>
@@ -148,7 +168,7 @@ export async function SiteHeader({
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="flex h-full items-center whitespace-nowrap px-2.5 font-display text-xs font-semibold uppercase tracking-[0.02em] text-navy-600 transition hover:text-brand-600 2xl:px-3.5 2xl:text-[15px]"
+                    className="flex h-full items-center whitespace-nowrap px-2.5 font-display text-xs font-bold uppercase text-ink-900 xl:text-[15px] transition hover:text-signal-600 2xl:px-3.5 2xl:text-base"
                   >
                     {item.label}
                   </Link>

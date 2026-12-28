@@ -143,15 +143,15 @@ export default async function HomePage({ params }: Props) {
 
       <BrandCarousel brands={brands} label={t("home.brandsTitle")} />
 
-      {/* ── Stats band: navy→blue over a photo, orange figures ───────── */}
+      {/* ── Stats band: logo indigo over a photo, white figures ───────── */}
       <section className="relative isolate overflow-hidden px-5 py-16 text-center text-white md:py-20">
         {statsImage ? (
           <Image src={statsImage} alt="" fill sizes="100vw" className="-z-20 object-cover" />
         ) : null}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ocean-900 to-ocean-600 opacity-[0.88]" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-900 to-brand-600 opacity-[0.9]" />
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h2 className="mx-auto max-w-3xl text-[1.75rem] font-light leading-tight md:text-[2.5rem]">
+            <h2 className="mx-auto max-w-3xl text-[1.75rem] font-semibold leading-tight md:text-[2.5rem]">
               {t("home.statsTitle")}
             </h2>
           </Reveal>
@@ -160,9 +160,10 @@ export default async function HomePage({ params }: Props) {
               <Reveal key={stat.label} delay={i * 80}>
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
-                  <span className="block font-display text-6xl font-bold tracking-[-0.01em] text-accent-500 md:text-[5rem] md:leading-none">
+                  <span className="block font-display text-6xl font-extrabold tracking-[-0.01em] text-white md:text-[5rem] md:leading-none">
                     {stat.value}
                   </span>
+                  <span aria-hidden className="slant mx-auto mt-3 block h-1.5 w-16 bg-signal-600" />
                   <span className="mt-2 block font-display text-xl font-semibold first-letter:uppercase md:mt-4 md:text-[1.75rem] md:leading-tight">
                     {stat.label}
                   </span>
@@ -176,7 +177,7 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── Charcoal split with a diagonal photo edge ────────────────── */}
+      {/* ── Dark split with a diagonal photo edge ────────────────── */}
       <section className="bg-navy-800 text-white">
         <div className="grid lg:grid-cols-2">
           <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[34rem]">
@@ -192,7 +193,7 @@ export default async function HomePage({ params }: Props) {
           </div>
           <div className="px-5 py-14 sm:px-8 lg:py-20 lg:pl-6 lg:pr-[max(2rem,calc((100vw-82rem)/2+1.5rem))]">
             <Reveal>
-              <p className="eyebrow text-brand-400!">{t("home.turnkeyEyebrow")}</p>
+              <p className="eyebrow text-signal-400!">{t("home.turnkeyEyebrow")}</p>
               <h2 className="h-display mt-3 text-[1.75rem] md:text-[2.5rem]">
                 {t("home.turnkeyTitle")}
               </h2>
@@ -203,7 +204,7 @@ export default async function HomePage({ params }: Props) {
               <ul className="mt-8 grid gap-5 sm:grid-cols-2">
                 {benefits.map(({ Icon, title, text }) => (
                   <li key={title} className="flex gap-3">
-                    <Icon className="mt-0.5 size-6 shrink-0 text-brand-600" aria-hidden />
+                    <Icon className="mt-0.5 size-6 shrink-0 text-signal-400" aria-hidden />
                     <span>
                       <span className="block text-sm font-semibold uppercase tracking-wide">
                         {title}
@@ -262,7 +263,7 @@ export default async function HomePage({ params }: Props) {
 
       {/* ── Articles: dark list, image left, "Read more ›" right ─────── */}
       {posts.length ? (
-        <section className="bg-[#1f1f1f] py-16 text-white md:py-20">
+        <section className="bg-navy-900 py-16 text-white md:py-20">
           <div className="container-page max-w-6xl">
             <h2 className="h-display text-center text-2xl md:text-[2rem]">{t("home.blogTitle")}</h2>
             <ul className="mt-10 space-y-8 md:mt-14 md:space-y-10">
@@ -284,7 +285,7 @@ export default async function HomePage({ params }: Props) {
                       ) : null}
                     </div>
                     <div>
-                      <h3 className="clamp-2 text-lg font-semibold leading-snug transition group-hover:text-brand-400 md:text-2xl">
+                      <h3 className="clamp-2 text-lg font-semibold leading-snug transition group-hover:text-signal-400 md:text-2xl">
                         {post.title}
                       </h3>
                       <p className="mt-3 text-sm uppercase tracking-wide text-white/85 md:mt-6">
@@ -316,9 +317,9 @@ export default async function HomePage({ params }: Props) {
       <section className="py-16 text-center md:py-24">
         <div className="container-page max-w-3xl">
           <Reveal>
-            <BadgeCheck className="mx-auto size-10 text-brand-600" aria-hidden />
+            <BadgeCheck className="mx-auto size-10 text-signal-600" aria-hidden />
             <h2 className="h-display mt-4 text-2xl md:text-[2rem]">{t("home.ctaTitle")}</h2>
-            <ButtonLink href="/contacts" variant="outline" size="md" className="mt-7">
+            <ButtonLink href="/contacts" variant="primary" size="md" className="mt-7">
               {t("home.ctaButton")}
             </ButtonLink>
           </Reveal>

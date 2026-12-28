@@ -45,7 +45,7 @@ export function LocaleSwitcher({ current }: { current: Locale }) {
       {open ? (
         <ul
           role="menu"
-          className="absolute right-0 top-full z-50 mt-1 min-w-44 overflow-hidden border-t-2 border-brand-600 bg-white py-1 shadow-pop"
+          className="absolute right-0 top-full z-50 mt-1 min-w-44 overflow-hidden border-t-[3px] border-signal-600 bg-white py-1 shadow-pop"
         >
           {locales.map((locale) => (
             <li key={locale} role="none">
@@ -54,7 +54,7 @@ export function LocaleSwitcher({ current }: { current: Locale }) {
                 href={hrefFor(locale)}
                 aria-current={locale === current ? "true" : undefined}
                 className={`flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm transition hover:bg-ink-50 ${
-                  locale === current ? "font-semibold text-brand-800" : "text-ink-700"
+                  locale === current ? "font-semibold text-brand-600" : "text-ink-700"
                 }`}
               >
                 {localeLabels[locale]}

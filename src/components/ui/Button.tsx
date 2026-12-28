@@ -4,22 +4,22 @@ import { Link } from "@/i18n/navigation";
 type Variant = "primary" | "secondary" | "ghost" | "outline" | "light" | "danger";
 type Size = "sm" | "md" | "lg";
 
-// Core's buttons: square corners, upper-case Montserrat, a little tracking.
+// Logo colours: red for the main action, indigo for the rest.
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-none font-display font-semibold " +
-  "uppercase tracking-[0.06em] transition " +
+  "inline-flex items-center justify-center gap-2 rounded-lg font-display font-bold " +
+  "uppercase tracking-[0.02em] transition " +
   "disabled:cursor-not-allowed disabled:opacity-55 active:scale-[0.98] " +
   "whitespace-nowrap";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
-  secondary: "bg-navy-800 text-white hover:bg-navy-900",
-  /** Core's signature: cyan 2px frame, dark label, fills on hover. */
-  outline: "border-2 border-brand-600 bg-transparent text-ink-900 hover:bg-brand-600 hover:text-white",
+  primary: "bg-signal-600 text-white hover:bg-signal-700",
+  secondary: "bg-brand-600 text-white hover:bg-brand-700",
+  /** Indigo frame that fills on hover. */
+  outline: "border-2 border-brand-600 bg-transparent text-brand-600 hover:bg-brand-600 hover:text-white",
   /** White frame for dark or photographic backgrounds. */
-  light: "border-2 border-white bg-transparent text-white hover:bg-white hover:text-ocean-900",
+  light: "border-2 border-white bg-transparent text-white hover:bg-white hover:text-brand-600",
   ghost: "text-ink-700 hover:bg-ink-50",
-  danger: "bg-white text-brand-700 border border-brand-200 hover:bg-brand-50",
+  danger: "bg-white text-signal-700 border border-signal-100 hover:bg-signal-50",
 };
 
 const SIZES: Record<Size, string> = {

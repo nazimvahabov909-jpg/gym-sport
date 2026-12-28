@@ -43,7 +43,7 @@ export async function SiteFooter({
 
   const heading = "text-base font-bold text-white";
   const link =
-    "inline-block py-1.5 text-base leading-snug text-navy-200 transition hover:text-brand-400";
+    "inline-block py-1.5 text-base leading-snug text-navy-200 transition hover:text-white";
 
   const contacts = [
     {
@@ -86,14 +86,14 @@ export async function SiteFooter({
               }`;
               return (
                 <li key={label} className="flex min-h-10 items-center gap-3">
-                  <Icon className="size-5 shrink-0 text-brand-500" strokeWidth={1.75} aria-hidden />
+                  <Icon className="size-5 shrink-0 text-signal-400" strokeWidth={1.75} aria-hidden />
                   {href ? (
                     <a
                       href={href}
                       {...(href.startsWith("http")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className={`${text} transition hover:text-brand-400`}
+                      className={`${text} transition hover:text-white`}
                     >
                       {label}
                     </a>
@@ -152,7 +152,7 @@ export async function SiteFooter({
           <ul className="flex flex-col gap-x-6 gap-y-2 pr-16 sm:flex-row">
             {legal.map((page) => (
               <li key={page.slug}>
-                <Link href={`/info/${page.slug}`} className="transition hover:text-brand-400">
+                <Link href={`/info/${page.slug}`} className="transition hover:text-white">
                   {page.title}
                 </Link>
               </li>

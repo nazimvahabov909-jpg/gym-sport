@@ -87,7 +87,7 @@ export function HeroVideo({
   }
 
   return (
-    <section className="relative isolate overflow-hidden bg-ocean-900 text-white">
+    <section className="relative isolate overflow-hidden bg-brand-900 text-white">
       {/* ── Background: video, or crossfading slide photos ─────────────── */}
       <div aria-hidden className="absolute inset-0 -z-10">
         {hasVideo ? (
@@ -147,7 +147,7 @@ export function HeroVideo({
                   aria-label={`${i + 1}`}
                   aria-current={i === index}
                   className={`h-1 transition-all ${
-                    i === index ? "w-10 bg-brand-600" : "w-5 bg-white/40 hover:bg-white/70"
+                    i === index ? "w-10 bg-signal-600" : "w-5 bg-white/40 hover:bg-white/70"
                   }`}
                 />
               ))}
