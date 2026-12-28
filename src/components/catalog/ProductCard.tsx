@@ -47,7 +47,7 @@ export async function ProductCard({
                 new
               </span>
             ) : null}
-            {!product.inStock ? (
+            {product.outOfStock ? (
               <span className="slant bg-ink-800 px-3.5 py-1 font-display text-[12px] font-bold uppercase text-white">
                 {t("product.outOfStock")}
               </span>

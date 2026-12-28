@@ -12,7 +12,7 @@ export type ProductCardData = {
   brand: string | null;
   image: string | null;
   imageAlt: string;
-  inStock: boolean;
+  outOfStock: boolean;
   isNew: boolean;
 };
 
@@ -51,7 +51,8 @@ function toCard(row: CardRow): ProductCardData {
     brand: row.brand?.name ?? null,
     image: row.images[0]?.url ?? null,
     imageAlt: row.images[0]?.alt ?? name,
-    inStock: row.stockStatus === "IN_STOCK",
+    // Items sold to order are available, so only this status earns the tag.
+    outOfStock: row.stockStatus === "OUT_OF_STOCK",
     isNew: row.isNew,
   };
 }
@@ -322,19 +323,30 @@ export const getProductBySlug = cache(async (locale: Locale, slug: string) => {
   return translation;
 });
 
-export async function getRelatedProducts(locale: Locale, productId: number, categoryIds: number[], take = 8) {
+export async function getRelatedProducts(
+  locale: Locale,
+  product: { id: number; brandId: number | null },
+  categoryIds: number[],
+  take = 8,
+) {
   if (categoryIds.length === 0) return [];
-  const rows = await db.product.findMany({
-    where: {
-      isActive: true,
-      id: { not: productId },
-      categories: { some: { categoryId: { in: categoryIds } } },
-    },
-    orderBy: { sortOrder: "asc" },
-    take,
-    select: cardSelect(locale),
-  });
-  return rows.map(toCard);
+  const find = (where: Prisma.ProductWhereInput, count: number) =>
+    db.product.findMany({
+      where: {
+        isActive: true,
+        id: { not: product.id },
+        categories: { some: { categoryId: { in: categoryIds } } },
+        ...where,
+      },
+      orderBy: { sortOrder: "asc" },
+      take: count,
+      select: cardSelect(locale),
+    });
+  // The same brand first: sections now hold up to a hundred products.
+  const same = product.brandId ? await find({ brandId: product.brandId }, take) : [];
+  const seen = [product.id, ...same.map((row) => row.id)];
+  const rest = same.length < take ? await find({ id: { notIn: seen } }, take - same.length) : [];
+  return [...same, ...rest].map(toCard);
 }
 
 /** Every locale's slug for one product — needed for hreflang alternates. */

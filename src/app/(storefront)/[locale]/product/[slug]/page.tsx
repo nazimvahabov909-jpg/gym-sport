@@ -116,7 +116,7 @@ export default async function ProductPage({ params }: Props) {
   const [t, { path, category, text }, related] = await Promise.all([
     getTranslations(),
     describe(locale, translation),
-    getRelatedProducts(locale, product.id, categoryIds, 8),
+    getRelatedProducts(locale, product, categoryIds, 8),
   ]);
 
   const inStock = product.stockStatus === "IN_STOCK";
@@ -172,10 +172,10 @@ export default async function ProductPage({ params }: Props) {
               <dt className="sr-only">{t("product.availability")}</dt>
               <dd
                 className={`flex items-center gap-1.5 font-semibold ${
-                  inStock ? "text-emerald-700" : "text-ink-500"
+                  inStock ? "text-emerald-700" : "text-ink-700"
                 }`}
               >
-                {inStock ? (
+                {product.stockStatus !== "OUT_OF_STOCK" ? (
                   <PackageCheck className="size-4" aria-hidden />
                 ) : (
                   <PackageX className="size-4" aria-hidden />

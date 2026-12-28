@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { DEVICE_SIZES, IMAGE_SIZES } from "./src/lib/image-sizes";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -7,10 +8,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    formats: ["image/avif", "image/webp"],
+    // See the loader for why the built-in optimizer is not used.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     // Tight ladder tuned for the card/gallery sizes the storefront actually uses.
-    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
-    imageSizes: [64, 96, 128, 200, 256, 384],
+    deviceSizes: DEVICE_SIZES,
+    imageSizes: IMAGE_SIZES,
   },
   experimental: {
     optimizePackageImports: ["lucide-react"],

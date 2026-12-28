@@ -57,6 +57,8 @@ async function main() {
         console.log(`[sql] ✓ ${file} (${rows} row(s) affected)`);
       } catch (error) {
         console.warn(`[sql] ✗ ${file}: ${error.message}`);
+        // A patch that opened a transaction must not leave it to the next file.
+        await conn.query("ROLLBACK").catch(() => {});
       }
     }
   } finally {

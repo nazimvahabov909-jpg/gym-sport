@@ -26,9 +26,9 @@ async function getAboutHref(locale: Locale) {
 }
 
 /**
- * Laid out like Core Health & Fitness: the logo holds the left edge across two
- * rows; to its right search and language, and below them the upper-case
- * navigation. On phones: menu, logo, then call,
+ * Desktop has two rows: logo, site links, search and language on top, and the
+ * catalogue sections below at full width, so a fourth section still fits at
+ * 1024px. On phones: menu, logo, then call,
  * search and language. The
  * brand logos live in their own carousel under the home hero.
  */
@@ -75,7 +75,7 @@ export async function SiteHeader({
           </div>
         </div>
       ) : null}
-      <div className="container-page flex h-[4.25rem] items-center gap-2 min-[360px]:gap-3 lg:h-auto lg:items-stretch lg:gap-10 xl:gap-14">
+      <div className="container-page flex h-[4.25rem] items-center gap-2 min-[360px]:gap-3 lg:gap-6 xl:gap-10">
         <MobileMenu
           categories={categories}
           phone={settings.phone}
@@ -98,7 +98,7 @@ export async function SiteHeader({
         />
         <Link
           href="/"
-          className="shrink-0 lg:flex lg:items-center lg:py-4"
+          className="shrink-0"
           aria-label={t("common.siteName")}
         >
           <Image
@@ -107,74 +107,31 @@ export async function SiteHeader({
             width={299}
             height={63}
             priority
-            className="h-8 w-auto sm:h-9 lg:h-12"
+            className="h-8 w-auto sm:h-9 lg:h-11"
           />
         </Link>
 
-        {/* ── Desktop: two stacked rows ───────────────────────────────── */}
-        <div className="hidden min-w-0 flex-1 flex-col lg:flex">
-          <div className="flex h-[4.25rem] items-center gap-6 border-b border-ink-100">
-            <SocialLinks links={socials} variant="header" className="ml-auto shrink-0" />
-            <div className={`${socials.length ? "" : "ml-auto "}w-60 shrink-0 xl:w-96`}>
-              <SearchForm label={t("common.search")} placeholder={t("common.searchPlaceholder")} />
-            </div>
-
-            <div className="flex shrink-0 items-center gap-0.5">
-              <Suspense fallback={<div className="size-9" />}>
-                <LocaleSwitcher current={locale} />
-              </Suspense>
-            </div>
+        {/* ── Desktop, top row ────────────────────────────────────────── */}
+        <div className="hidden min-w-0 flex-1 items-center gap-4 lg:flex xl:gap-6">
+          <ul className="flex shrink-0 items-center">
+            {secondary.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="flex h-11 items-center whitespace-nowrap px-2.5 font-display text-sm font-bold uppercase text-ink-900 transition hover:text-signal-600 xl:px-3.5 xl:text-[15px]"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <SocialLinks links={socials} variant="header" className="ml-auto shrink-0 max-xl:hidden" />
+          <div className={`${socials.length ? "max-xl:ml-auto " : "ml-auto "}w-56 shrink-0 xl:w-96`}>
+            <SearchForm label={t("common.search")} placeholder={t("common.searchPlaceholder")} />
           </div>
-
-          <nav aria-label={t("nav.catalog")} className="flex h-14 items-stretch">
-            <ul className="flex flex-1 items-stretch">
-              {categories.map((category) => (
-                <li key={category.id} className="group relative">
-                  <Link
-                    href={`/catalog/${category.slug}`}
-                    className="flex h-full items-center gap-1 whitespace-nowrap px-2.5 font-display text-xs font-bold uppercase text-ink-900 xl:text-[15px] transition group-hover:text-signal-600 2xl:px-3.5 2xl:text-base"
-                  >
-                    {category.name}
-                    {category.children.length ? (
-                      <ChevronDown
-                        className="size-3.5 transition group-hover:rotate-180"
-                        aria-hidden
-                      />
-                    ) : null}
-                  </Link>
-                  {category.children.length ? (
-                    <div className="invisible absolute left-0 top-full z-40 w-72 translate-y-1 border-t-[3px] border-signal-600 bg-white py-2 opacity-0 shadow-pop transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                      <ul>
-                        {category.children.map((child) => (
-                          <li key={child.id}>
-                            <Link
-                              href={`/catalog/${child.slug}`}
-                              className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-ink-700 transition hover:bg-ink-50 hover:text-signal-600"
-                            >
-                              {child.name}
-                              <span className="text-xs text-ink-400">{child.productCount}</span>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-            <ul className="hidden shrink-0 items-stretch xl:flex">
-              {secondary.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="flex h-full items-center whitespace-nowrap px-2.5 font-display text-xs font-bold uppercase text-ink-900 xl:text-[15px] transition hover:text-signal-600 2xl:px-3.5 2xl:text-base"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <Suspense fallback={<div className="size-9" />}>
+            <LocaleSwitcher current={locale} />
+          </Suspense>
         </div>
 
         {/* ── Phone / tablet actions ──────────────────────────────────── */}
@@ -199,6 +156,44 @@ export async function SiteHeader({
         </div>
       </div>
 
+      {/* ── Desktop, catalogue sections ───────────────────────────────── */}
+      <nav aria-label={t("nav.catalog")} className="hidden border-t border-ink-100 lg:block">
+        <ul className="container-page flex h-14 items-stretch">
+          {categories.map((category) => (
+            <li key={category.id} className="group relative first:-ml-1.5 xl:first:-ml-2.5 2xl:first:-ml-3.5">
+              <Link
+                href={`/catalog/${category.slug}`}
+                className="flex h-full items-center gap-1 whitespace-nowrap px-1.5 xl:px-2.5 font-display text-sm font-bold uppercase text-ink-900 xl:text-[15px] transition group-hover:text-signal-600 2xl:px-3.5 2xl:text-base"
+              >
+                {category.name}
+                {category.children.length ? (
+                  <ChevronDown
+                    className="size-3.5 transition group-hover:rotate-180"
+                    aria-hidden
+                  />
+                ) : null}
+              </Link>
+              {category.children.length ? (
+                <div className="invisible absolute left-0 top-full z-40 w-72 translate-y-1 border-t-[3px] border-signal-600 bg-white py-2 opacity-0 shadow-pop transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <ul>
+                    {category.children.map((child) => (
+                      <li key={child.id}>
+                        <Link
+                          href={`/catalog/${child.slug}`}
+                          className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm font-medium uppercase tracking-wide text-ink-700 transition hover:bg-ink-50 hover:text-signal-600"
+                        >
+                          {child.name}
+                          <span className="text-xs text-ink-400">{child.productCount}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }
