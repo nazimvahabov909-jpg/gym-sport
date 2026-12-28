@@ -9,7 +9,7 @@ import { UPLOAD_DIR } from "@/lib/uploads";
 const MEDIA_DIR = path.join(process.cwd(), "public", "media");
 const CACHE_DIR = path.join(process.cwd(), ".next", "cache", "img");
 const WIDTHS = new Set([...IMAGE_SIZES, ...DEVICE_SIZES]);
-const SOURCES = /\.(jpe?g|png|webp|avif)$/i;
+const SOURCE = /_(jpe?g|png|webp|avif)\.webp$/i;
 
 /** Work under way, shared by everyone asking for the same size. */
 const running = new Map<string, Promise<Buffer>>();
@@ -45,13 +45,14 @@ async function resized(file: string, width: number, mtime: number) {
 const notFound = () =>
   new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
 
-/** `/img/products/20.jpg?w=360` → public/media/products/20.jpg as a 360px WebP. */
-export async function GET(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
-  const parts = (await params).path;
-  const width = Number(request.nextUrl.searchParams.get("w"));
+/** `/img/360/products/20_jpg.webp` → public/media/products/20.jpg as a 360px WebP. */
+export async function GET(_: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
+  const [size, ...parts] = (await params).path;
+  const width = Number(size);
   const [root, rest] = parts[0] === "uploads" ? [UPLOAD_DIR, parts.slice(1)] : [MEDIA_DIR, parts];
-  const file = path.resolve(root, ...rest);
-  if (!WIDTHS.has(width) || !SOURCES.test(file) || !file.startsWith(root + path.sep)) return notFound();
+  const address = path.resolve(root, ...rest);
+  const file = address.replace(SOURCE, ".$1");
+  if (!WIDTHS.has(width) || file === address || !file.startsWith(root + path.sep)) return notFound();
 
   const info = await stat(file).catch(() => null);
   if (!info?.isFile()) return notFound();
