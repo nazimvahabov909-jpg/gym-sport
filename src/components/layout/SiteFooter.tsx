@@ -63,16 +63,13 @@ export async function SiteFooter({
     <footer className="mt-16 bg-navy-900 text-navy-200">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-10 md:py-14 lg:grid-cols-[1.3fr_1fr_1fr_1.35fr] lg:gap-x-10">
         <div className="col-span-2 md:col-span-1">
-          {/* The logo's navy half needs a light ground. */}
-          <span className="inline-block rounded bg-white px-3 py-2">
-            <Image
-              src="/media/site/logo.png"
-              alt="United Sport"
-              width={299}
-              height={63}
-              className="h-9 w-auto"
-            />
-          </span>
+          <Image
+            src="/media/site/logo-dark.png"
+            alt="United Sport"
+            width={299}
+            height={63}
+            className="h-10 w-auto"
+          />
           <p className="mt-4 max-w-xs text-base leading-relaxed">{t("common.tagline")}</p>
           <SocialLinks links={socials} variant="footer" className="mt-5" />
         </div>

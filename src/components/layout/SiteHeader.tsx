@@ -94,7 +94,6 @@ export async function SiteHeader({
             about: t("nav.about"),
             contacts: t("nav.contacts"),
             viewAll: t("common.viewAll"),
-            allProducts: t("catalog.allProducts"),
           }}
         />
         <Link
